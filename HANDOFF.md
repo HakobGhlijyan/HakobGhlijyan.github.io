@@ -1,47 +1,26 @@
 # Session Handoff — Noir Studio Website & Portfolio Update
 
 **Date:** December 21, 2026  
-**Active Branch:** `dev/FeaturesUpdateAndAddNewFilterStudio`  
-**Current Status:** ✅ `NoirStudio/` site built as a full structural twin of `FilterStudio/` with neutral grey palette and `#BB5756` accent. `Project-4/` renamed to `Project-7/`. Root `index.html` updated with Noir Studio as App #4 and stat updated to `4`.
+**Active Branch:** `dev/MyPortfolio2026_12_New_Noir_Studio`  
+**Current Status:** ✅ `NoirStudio/` site built and verified as an exact structural twin of `FilterStudio/` (`Journal.md`, `PLAN.md`, `privacy/`, `support/`, `assets/`, `css/`, `js/`, `i18n/`, `demo_video/`). `Project-4/` renamed to `Project-7/`. Root `index.html` updated with Noir Studio in slot #4 (`images/project-4.jpg` cover, `icon-1024.png` app icon, `4` Scaled Production Apps, all 4 apps listed in Experience).
 
 ---
 
-## 1. What Was Done in This Session
-
-### Noir Studio Showcase (`NoirStudio/`)
-- **Design & Palette:** Replicated `FilterStudio/` split-screen architecture (`assets/split-style.css`) with neutral charcoal-grey background (`#121316`, `--surface-solid: #18191d`, `--surface2: #222429`) and **`#BB5756`** Noir Crimson accent across all accent variables, borders, hover states, and canvas pedestals.
-- **Branding & Pre-release State:**
-  - App icon wired to `images/site media/icon-1024.png`.
-  - Coming Soon buttons preserved in header, mobile nav overlay, hero `.live-card`, and panel footer (ready to swap when App Store ID is live).
-  - Black rounded 72×72 SVG QR placeholder (`assets/qr-placeholder.svg`) installed in `.live-card`.
-- **6 Panels Implemented (`NoirStudio/index.html` & `assets/main.js`):**
-  1. **Features (`#panel-features`):** 7-step Welcome Tour (`Noir Onboarding 1..7.png`) + 12 Profile Achievements strip (`01_Collector_Level_3.png` … `12_Supporter_Level_3.png`).
-  2. **Screens (`#panel-screens`):** 24 device screenshots across `iPhone Duo` (8), `iPhone 18 Pro Max` (8), and `iPad Pro` (8) with interactive model filter pills (`All Devices`, `iPhone Duo`, `iPhone 18 Pro Max`, `iPad Pro`).
-  3. **Overview (`#panel-guide`):** Complete 18-step Full Guide (`Noir Guide 1..18.png`) parsed directly from `Marketing/v_1.0.0/ONBOARDING_TEXTS.md`.
-  4. **About (`#panel-about`):** Philosophy, 4 paragraphs from `texts.json`, 3 Pillars, Architecture Highlights, and Stats (`100% On-Device Native`, `0 Data Trackers`, `iCloud Private SwiftData Sync`).
-  5. **Support (`#panel-support`):** Web3Forms wired with Noir Studio key `dcb5a37e-085c-4e1c-8ebc-bd7e29968098` + 9 FAQ accordions.
-  6. **Privacy (`#panel-privacy`):** All 15 numbered privacy sections from `texts.json` (`Last updated: December 2026`, `Zero Personal Data Collection`).
-- **Localization:** Full 6-language support (`en`, `ru`, `fr`, `de`, `es`, `it`) generated from `texts.json` and `ONBOARDING_TEXTS.md`.
-- **Anti-FOUC:** Included `body.preload` + double `requestAnimationFrame` stabilization.
-
-### Portfolio & Templates (`index.html`, `Project-7/`)
-- Renamed `Project-4/` → `Project-7/` (updated internal titles/URLs to Project 7).
-- Updated root `index.html`:
-  - Stat `Scaled Production Apps`: `3` → `4`.
-  - Work grid cell `04` and Apps card `04`: replaced `Project 04` with **Noir Studio** (`NoirStudio/`, `Coming soon` badge, `icon-1024.png`).
-  - Footer Applications list: `Project 04` → `Noir Studio`.
-- Existing sites (`CentSweep/`, `Nightwell/`, `FilterStudio/`) left untouched.
+## 1. What Was Done
+- **NoirStudio Website (`NoirStudio/`):**
+  - Charcoal grey palette (`#121316`, `#18191d`, `#222429`) + `#BB5756` Noir Crimson accent.
+  - **Features:** 7-step Welcome Tour + 12 Achievements list (4 levels in a row + `2×2` right-canvas preview; all 48 PNGs normalized to uniform `1024×1024` squares in `assets/achievements/`).
+  - **Screens:** 24 device screenshots (`iPhone Duo`, `iPhone 18 Pro Max`, `iPad Pro`) with spaced `.filter-bar` pills.
+  - **Overview:** 18-step Full Guide (`Noir Guide 1..18.png`).
+  - **About / Support / Privacy:** Unified `images/site media/cover.png` on right canvas; Web3Forms key `dcb5a37e-085c-4e1c-8ebc-bd7e29968098`; 9 FAQ; 15 Privacy sections; standalone `privacy/index.html` & `support/index.html`.
+  - **Localization:** 6 languages (`en`, `ru`, `fr`, `de`, `es`, `it`).
+  - **Pre-release state:** `Coming Soon` buttons and black `72×72` QR placeholder (`assets/qr-placeholder.svg`).
+- **Documentation:** `NoirStudio/PLAN.md` (with full Phase 2 App Store release checklist), `NoirStudio/Journal.md`, root `HANDOFF.md`, and `Journal.md`.
+- **Existing Sites:** `CentSweep/`, `Nightwell/`, `FilterStudio/` untouched.
 
 ---
 
-## 2. Verification
-- `node --check NoirStudio/assets/main.js` & `contact-form.js`: Syntax OK ✓
-- Link audit: All 86 asset links in `NoirStudio/index.html` resolved (0 missing) ✓
-- Local dev server (`http://127.0.0.1:5500/`): Root `/`, `/NoirStudio/`, CSS, and JS all return `200 OK` ✓
-
----
-
-## 3. Next Steps (After App Store Release)
-1. Replace `Coming Soon` links (`#features`) in `NoirStudio/index.html` and `index.html` with the live App Store URL.
-2. Replace `assets/qr-placeholder.svg` with the real App Store QR code image.
-3. Update `comingSoon`, `getOnAppStore`, and `liveTitle` keys in `NoirStudio/assets/main.js` (6 languages) to live App Store wording.
+## 2. Next Steps (See `NoirStudio/PLAN.md`)
+When Noir Studio is published on the App Store:
+1. Follow Phase 2 in `NoirStudio/PLAN.md` to swap all `Coming Soon` buttons, `.live-card` badge, clickable QR code, `apple-itunes-app` meta tag, `main.js` 6-language strings, and root `index.html` App Store badge (matching `FilterStudio/`).
+2. Add demo videos to `NoirStudio/demo_video/` and wire them into `Screens`.
