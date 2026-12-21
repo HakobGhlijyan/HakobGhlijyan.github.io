@@ -722,11 +722,12 @@ body.menu-open { overflow: hidden; }
 	border-bottom: 1px solid var(--line);
 }
 
-.model-filter-nav {
+.model-filter-nav,
+.filter-bar {
 	display: flex;
-	gap: 0.45rem;
+	gap: 0.5rem;
 	flex-wrap: wrap;
-	margin-top: 0.6rem;
+	margin-top: 0.85rem;
 }
 
 .filter-pill {
@@ -1789,10 +1790,10 @@ body.menu-open { overflow: hidden; }
 }
 
 /* =========================================================================
-   MARK: - 14. ACHIEVEMENTS STRIP (12 значков достижений Noir Studio)
+   MARK: - 14. ACHIEVEMENTS LIST & 2x2 CANVAS (12 достижений Noir Studio)
    ========================================================================= */
 .achievements-strip {
-	padding: 1.5rem 2.8rem 0.4rem;
+	padding-top: 1.4rem;
 	border-top: 1px solid var(--line);
 }
 
@@ -1801,7 +1802,7 @@ body.menu-open { overflow: hidden; }
 	align-items: baseline;
 	justify-content: space-between;
 	gap: 0.75rem;
-	margin-bottom: 0.9rem;
+	padding: 0 2.8rem 0.75rem;
 }
 
 .achievements-strip-title {
@@ -1821,53 +1822,151 @@ body.menu-open { overflow: hidden; }
 	color: var(--text-secondary);
 }
 
-.achievements-grid {
-	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
-	gap: 0.65rem;
+.achievements-list {
+	list-style: none;
+	border-top: 1px solid var(--line);
+	margin-bottom: 1.2rem;
 }
 
-.achievement-chip {
+.achievement-row .interactive-link {
+	align-items: center;
+	padding: 0.78rem 2.8rem;
+	gap: 1rem;
+}
+
+.achievement-row .item-title {
+	font-family: var(--font-serif);
+	font-weight: 800;
+	font-size: clamp(0.95rem, 1.25vw, 1.15rem);
+	text-transform: uppercase;
+	letter-spacing: 0.02em;
+	line-height: 1.15;
+}
+
+.achievement-row:hover .item-title,
+.achievement-row.active .item-title {
+	color: #FFFFFF;
+}
+
+.achievement-levels {
+	display: flex;
+	align-items: center;
+	gap: 0.45rem;
+	margin-left: auto;
+	flex-shrink: 0;
+}
+
+.achievement-levels img {
+	width: 30px;
+	height: 30px;
+	object-fit: contain;
+	display: block;
+	border-radius: 6px;
+	transition: transform 0.2s ease;
+}
+
+.achievement-levels img.lvl-locked {
+	opacity: 0.48;
+	filter: grayscale(0.45);
+}
+
+.achievement-row:hover .achievement-levels img,
+.achievement-row.active .achievement-levels img {
+	transform: scale(1.06);
+}
+
+/* Right Canvas 2x2 Grid for Achievement Levels */
+.canvas-image.canvas-achievement {
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	padding: 2rem 2rem 5.5rem;
+}
+
+.canvas-achievement-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1.25rem;
+	width: 100%;
+	max-width: 440px;
+}
+
+.canvas-ach-card {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	text-align: center;
-	gap: 0.4rem;
-	padding: 0.65rem 0.4rem;
-	border-radius: 10px;
-	background: var(--surface-card);
-	border: 1px solid var(--line);
-	transition: border-color 0.22s ease, background 0.22s ease, transform 0.22s ease;
+	justify-content: center;
+	gap: 0.6rem;
+	padding: 1.35rem 1rem;
+	border-radius: 16px;
+	background: rgba(255, 255, 255, 0.03);
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
 }
 
-.achievement-chip:hover {
-	border-color: var(--line-strong);
-	background: var(--surface-hover);
-	transform: translateY(-2px);
+.canvas-ach-card.is-gold {
+	border-color: rgba(187, 87, 86, 0.45);
+	background: rgba(187, 87, 86, 0.08);
 }
 
-.achievement-chip img {
-	width: 38px;
-	height: 38px;
+.canvas-ach-card img {
+	width: 96px;
+	height: 96px;
+	max-width: 96px;
+	max-height: 96px;
 	object-fit: contain;
-	display: block;
+	border-radius: 0;
+	box-shadow: none;
 }
 
-.achievement-chip span {
+.canvas-ach-card.is-locked img {
+	opacity: 0.55;
+	filter: grayscale(0.4);
+}
+
+.canvas-ach-lvl {
 	font-family: var(--font-mono);
-	font-size: 0.62rem;
-	letter-spacing: 0.04em;
+	font-size: 0.66rem;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
 	color: var(--text-secondary);
-	line-height: 1.25;
+}
+
+.canvas-ach-card.is-gold .canvas-ach-lvl {
+	color: var(--green);
+	font-weight: 600;
 }
 
 @media (max-width: 640px) {
-	.achievements-strip {
-		padding: 1.2rem 1.4rem 0.2rem;
+	.achievements-strip-header {
+		padding: 0 1.4rem 0.65rem;
 	}
 
-	.achievements-grid {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 0.5rem;
+	.achievement-row .interactive-link {
+		padding: 0.72rem 1.4rem;
+		gap: 0.65rem;
+	}
+
+	.achievement-levels {
+		gap: 0.3rem;
+	}
+
+	.achievement-levels img {
+		width: 24px;
+		height: 24px;
+	}
+
+	.canvas-achievement-grid {
+		gap: 0.75rem;
+		max-width: 300px;
+	}
+
+	.canvas-ach-card {
+		padding: 0.9rem 0.6rem;
+	}
+
+	.canvas-ach-card img {
+		width: 64px;
+		height: 64px;
 	}
 }

@@ -6,3 +6,8 @@
 - Wired Web3Forms (`dcb5a37e-085c-4e1c-8ebc-bd7e29968098`) in `#panel-support` and standalone `support/index.html`.
 - Added 15-section Privacy Policy in `#panel-privacy` and standalone `privacy/index.html`.
 - Generated 6-language localizations (`en`, `ru`, `fr`, `de`, `es`, `it`) from `Marketing/v_1.0.0/site/texts.json` and `ONBOARDING_TEXTS.md`.
+
+### Refinement Pass
+- Replaced `.live-card` App Store SVG badge with `Coming Soon` button.
+- Added spacing to `.filter-bar` in `Screens`.
+- Converted 12 achievements into a 12-row interactive list (4 levels per row) + `2×2` canvas preview with localized descriptions in 6 languages.

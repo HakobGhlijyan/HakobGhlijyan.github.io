@@ -501,3 +501,9 @@ FilterStudio → App Store. When that happens: swap `#features` href → real Ap
    - Renamed `Project-4/` → `Project-7/` to keep templates intact without colliding with slot #4.
    - Updated root `index.html` slot `04` (both work grid and Apps grid) to Noir Studio (`Coming soon` state) and incremented `Scaled Production Apps` from `3` to `4`.
    - Left `CentSweep/`, `Nightwell/`, and `FilterStudio/` untouched.
+
+### Update (Refinements)
+- **Work Grid Cover (`index.html`):** Restored `images/project-4.jpg` as the Work grid cover for slot `04` (Noir Studio), keeping `icon-1024.png` as the App Card icon in `Apps on the App Store`.
+- **Coming Soon Button (`NoirStudio/index.html`):** Replaced the SVG App Store badge inside `.live-card` with a consistent `Coming Soon` button matching header and footer.
+- **Screens Filter Gap (`NoirStudio/assets/split-style.css`):** Added `margin-top: 0.85rem; gap: 0.5rem;` to `.filter-bar` so filter buttons have clean spacing below the `Screens` title.
+- **Achievements List & 2×2 Canvas (`NoirStudio/`):** Converted the `4×3` icon grid into a 12-row interactive list (`01..12`), each showing the title and all 4 level icons (`Locked`, `Bronze`, `Silver`, `Gold`) in a row. Hovering or clicking any row displays a `2×2` showcase grid of all 4 levels with localized title and description on the right canvas across all 6 languages.

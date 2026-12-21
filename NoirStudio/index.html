@@ -146,8 +146,9 @@
           <div class="live-text">
             <strong id="liveTitle" data-i18n="liveTitle">Coming Soon on the App Store</strong>
             <span data-i18n="liveDesc">A calm photo studio for iPhone and iPad: shoot with a swipe, edit with live filters, keep every version — in your own black-and-white style.</span>
-            <a class="live-badge" href="#features" aria-label="Coming Soon on the App Store">
-              <img src="assets/app-store-badge.svg" alt="Coming Soon on the App Store" height="38">
+            <a class="header-appstore-btn" href="#features" aria-label="Coming Soon on App Store" style="margin-top:0.2rem; width:fit-content;">
+              <img src="assets/apple.logo@1x.png" alt="Apple" class="header-apple-logo">
+              <span data-i18n="comingSoon">Coming Soon</span>
             </a>
           </div>
           <figure class="live-qr">
@@ -235,56 +236,152 @@
             <span class="achievements-strip-title" data-i18n="achTitle">12 Achievements · Bronze to Gold</span>
             <span class="achievements-strip-sub" data-i18n="achSub">Profile Badges</span>
           </div>
-          <div class="achievements-grid">
-            <div class="achievement-chip">
-              <img src="images/site%20media/achievements%20assets/01_Collector_Level_3.png" alt="Collector" loading="lazy">
-              <span>Collector</span>
-            </div>
-            <div class="achievement-chip">
-              <img src="images/site%20media/achievements%20assets/02_Curator_Level_3.png" alt="Curator" loading="lazy">
-              <span>Curator</span>
-            </div>
-            <div class="achievement-chip">
-              <img src="images/site%20media/achievements%20assets/03_Favorites_Level_3.png" alt="Favorites" loading="lazy">
-              <span>Favorites</span>
-            </div>
-            <div class="achievement-chip">
-              <img src="images/site%20media/achievements%20assets/04_Veteran_Level_3.png" alt="Veteran" loading="lazy">
-              <span>Veteran</span>
-            </div>
-            <div class="achievement-chip">
-              <img src="images/site%20media/achievements%20assets/05_Retoucher_Level_3.png" alt="Retoucher" loading="lazy">
-              <span>Retoucher</span>
-            </div>
-            <div class="achievement-chip">
-              <img src="images/site%20media/achievements%20assets/06_Explorer_Level_3.png" alt="Explorer" loading="lazy">
-              <span>Explorer</span>
-            </div>
-            <div class="achievement-chip">
-              <img src="images/site%20media/achievements%20assets/07_Signature_Level_3.png" alt="Signature" loading="lazy">
-              <span>Signature</span>
-            </div>
-            <div class="achievement-chip">
-              <img src="images/site%20media/achievements%20assets/08_Composition_Level_3.png" alt="Composition" loading="lazy">
-              <span>Composition</span>
-            </div>
-            <div class="achievement-chip">
-              <img src="images/site%20media/achievements%20assets/09_Photographer_Level_3.png" alt="Photographer" loading="lazy">
-              <span>Photographer</span>
-            </div>
-            <div class="achievement-chip">
-              <img src="images/site%20media/achievements%20assets/10_Streak_Level_3.png" alt="Streak" loading="lazy">
-              <span>Streak</span>
-            </div>
-            <div class="achievement-chip">
-              <img src="images/site%20media/achievements%20assets/11_Night_Owl_Level_3.png" alt="Night Owl" loading="lazy">
-              <span>Night Owl</span>
-            </div>
-            <div class="achievement-chip">
-              <img src="images/site%20media/achievements%20assets/12_Supporter_Level_3.png" alt="Supporter" loading="lazy">
-              <span>Supporter</span>
-            </div>
-          </div>
+          <ul class="achievements-list">
+            <li class="interactive-item achievement-row" data-slide="ach-1">
+              <div class="interactive-link">
+                <span class="item-num">01</span>
+                <span class="item-title" data-i18n="ach1Title">Collector</span>
+                <div class="achievement-levels" aria-label="4 achievement levels">
+                  <img src="images/site%20media/achievements%20assets/01_Collector_Level_0.png" alt="Collector Locked" class="lvl-locked" loading="lazy">
+                  <img src="images/site%20media/achievements%20assets/01_Collector_Level_1.png" alt="Collector Bronze" loading="lazy">
+                  <img src="images/site%20media/achievements%20assets/01_Collector_Level_2.png" alt="Collector Silver" loading="lazy">
+                  <img src="images/site%20media/achievements%20assets/01_Collector_Level_3.png" alt="Collector Gold" loading="lazy">
+                </div>
+              </div>
+            </li>
+            <li class="interactive-item achievement-row" data-slide="ach-2">
+              <div class="interactive-link">
+                <span class="item-num">02</span>
+                <span class="item-title" data-i18n="ach2Title">Curator</span>
+                <div class="achievement-levels" aria-label="4 achievement levels">
+                  <img src="images/site%20media/achievements%20assets/02_Curator_Level_0.png" alt="Curator Locked" class="lvl-locked" loading="lazy">
+                  <img src="images/site%20media/achievements%20assets/02_Curator_Level_1.png" alt="Curator Bronze" loading="lazy">
+                  <img src="images/site%20media/achievements%20assets/02_Curator_Level_2.png" alt="Curator Silver" loading="lazy">
+                  <img src="images/site%20media/achievements%20assets/02_Curator_Level_3.png" alt="Curator Gold" loading="lazy">
+                </div>
+              </div>
+            </li>
+            <li class="interactive-item achievement-row" data-slide="ach-3">
+              <div class="interactive-link">
+                <span class="item-num">03</span>
+                <span class="item-title" data-i18n="ach3Title">Favorites</span>
+                <div class="achievement-levels" aria-label="4 achievement levels">
+                  <img src="images/site%20media/achievements%20assets/03_Favorites_Level_0.png" alt="Favorites Locked" class="lvl-locked" loading="lazy">
+                  <img src="images/site%20media/achievements%20assets/03_Favorites_Level_1.png" alt="Favorites Bronze" loading="lazy">
+                  <img src="images/site%20media/achievements%20assets/03_Favorites_Level_1-1.png" alt="Favorites Silver" loading="lazy">
+                  <img src="images/site%20media/achievements%20assets/03_Favorites_Level_3.png" alt="Favorites Gold" loading="lazy">
+                </div>
+              </div>
+            </li>
+            <li class="interactive-item achievement-row" data-slide="ach-4">
+              <div class="interactive-link">
+                <span class="item-num">04</span>
+                <span class="item-title" data-i18n="ach4Title">Veteran</span>
+                <div class="achievement-levels" aria-label="4 achievement levels">
+                  <img src="images/site%20media/achievements%20assets/04_Veteran_Level_0.png" alt="Veteran Locked" class="lvl-locked" loading="lazy">
+                  <img src="images/site%20media/achievements%20assets/04_Veteran_Level_1.png" alt="Veteran Bronze" loading="lazy">
+                  <img src="images/site%20media/achievements%20assets/04_Veteran_Level_2.png" alt="Veteran Silver" loading="lazy">
+                  <img src="images/site%20media/achievements%20assets/04_Veteran_Level_3.png" alt="Veteran Gold" loading="lazy">
+                </div>
+              </div>
+            </li>
+            <li class="interactive-item achievement-row" data-slide="ach-5">
+              <div class="interactive-link">
+                <span class="item-num">05</span>
+                <span class="item-title" data-i18n="ach5Title">Retoucher</span>
+                <div class="achievement-levels" aria-label="4 achievement levels">
+                  <img src="images/site%20media/achievements%20assets/05_Retoucher_Level_0.png" alt="Retoucher Locked" class="lvl-locked" loading="lazy">
+                  <img src="images/site%20media/achievements%20assets/05_Retoucher_Level_1.png" alt="Retoucher Bronze" loading="lazy">
+                  <img src="images/site%20media/achievements%20assets/05_Retoucher_Level_2.png" alt="Retoucher Silver" loading="lazy">
+                  <img src="images/site%20media/achievements%20assets/05_Retoucher_Level_3.png" alt="Retoucher Gold" loading="lazy">
+                </div>
+              </div>
+            </li>
+            <li class="interactive-item achievement-row" data-slide="ach-6">
+              <div class="interactive-link">
+                <span class="item-num">06</span>
+                <span class="item-title" data-i18n="ach6Title">Explorer</span>
+                <div class="achievement-levels" aria-label="4 achievement levels">
+                  <img src="images/site%20media/achievements%20assets/06_Explorer_Level_0.png" alt="Explorer Locked" class="lvl-locked" loading="lazy">
+                  <img src="images/site%20media/achievements%20assets/06_Explorer_Level_1.png" alt="Explorer Bronze" loading="lazy">
+                  <img src="images/site%20media/achievements%20assets/06_Explorer_Level_2.png" alt="Explorer Silver" loading="lazy">
+                  <img src="images/site%20media/achievements%20assets/06_Explorer_Level_3.png" alt="Explorer Gold" loading="lazy">
+                </div>
+              </div>
+            </li>
+            <li class="interactive-item achievement-row" data-slide="ach-7">
+              <div class="interactive-link">
+                <span class="item-num">07</span>
+                <span class="item-title" data-i18n="ach7Title">Signature</span>
+                <div class="achievement-levels" aria-label="4 achievement levels">
+                  <img src="images/site%20media/achievements%20assets/07_Signature_Level_0.png" alt="Signature Locked" class="lvl-locked" loading="lazy">
+                  <img src="images/site%20media/achievements%20assets/07_Signature_Level_1.png" alt="Signature Bronze" loading="lazy">
+                  <img src="images/site%20media/achievements%20assets/07_Signature_Level_2.png" alt="Signature Silver" loading="lazy">
+                  <img src="images/site%20media/achievements%20assets/07_Signature_Level_3.png" alt="Signature Gold" loading="lazy">
+                </div>
+              </div>
+            </li>
+            <li class="interactive-item achievement-row" data-slide="ach-8">
+              <div class="interactive-link">
+                <span class="item-num">08</span>
+                <span class="item-title" data-i18n="ach8Title">Composition</span>
+                <div class="achievement-levels" aria-label="4 achievement levels">
+                  <img src="images/site%20media/achievements%20assets/08_Composition_Level_0.png" alt="Composition Locked" class="lvl-locked" loading="lazy">
+                  <img src="images/site%20media/achievements%20assets/08_Composition_Level_1.png" alt="Composition Bronze" loading="lazy">
+                  <img src="images/site%20media/achievements%20assets/08_Composition_Level_2.png" alt="Composition Silver" loading="lazy">
+                  <img src="images/site%20media/achievements%20assets/08_Composition_Level_3.png" alt="Composition Gold" loading="lazy">
+                </div>
+              </div>
+            </li>
+            <li class="interactive-item achievement-row" data-slide="ach-9">
+              <div class="interactive-link">
+                <span class="item-num">09</span>
+                <span class="item-title" data-i18n="ach9Title">Photographer</span>
+                <div class="achievement-levels" aria-label="4 achievement levels">
+                  <img src="images/site%20media/achievements%20assets/09_Photographer_Level_0.png" alt="Photographer Locked" class="lvl-locked" loading="lazy">
+                  <img src="images/site%20media/achievements%20assets/09_Photographer_Level_1.png" alt="Photographer Bronze" loading="lazy">
+                  <img src="images/site%20media/achievements%20assets/09_Photographer_Level_2.png" alt="Photographer Silver" loading="lazy">
+                  <img src="images/site%20media/achievements%20assets/09_Photographer_Level_3.png" alt="Photographer Gold" loading="lazy">
+                </div>
+              </div>
+            </li>
+            <li class="interactive-item achievement-row" data-slide="ach-10">
+              <div class="interactive-link">
+                <span class="item-num">10</span>
+                <span class="item-title" data-i18n="ach10Title">Streak</span>
+                <div class="achievement-levels" aria-label="4 achievement levels">
+                  <img src="images/site%20media/achievements%20assets/10_Streak_Level_0.png" alt="Streak Locked" class="lvl-locked" loading="lazy">
+                  <img src="images/site%20media/achievements%20assets/10_Streak_Level_1.png" alt="Streak Bronze" loading="lazy">
+                  <img src="images/site%20media/achievements%20assets/10_Streak_Level_2.png" alt="Streak Silver" loading="lazy">
+                  <img src="images/site%20media/achievements%20assets/10_Streak_Level_3.png" alt="Streak Gold" loading="lazy">
+                </div>
+              </div>
+            </li>
+            <li class="interactive-item achievement-row" data-slide="ach-11">
+              <div class="interactive-link">
+                <span class="item-num">11</span>
+                <span class="item-title" data-i18n="ach11Title">Night Owl</span>
+                <div class="achievement-levels" aria-label="4 achievement levels">
+                  <img src="images/site%20media/achievements%20assets/11_Night_Owl_Level_0.png" alt="Night Owl Locked" class="lvl-locked" loading="lazy">
+                  <img src="images/site%20media/achievements%20assets/11_Night_Owl_Level_1.png" alt="Night Owl Bronze" loading="lazy">
+                  <img src="images/site%20media/achievements%20assets/11_Night_Owl_Level_2.png" alt="Night Owl Silver" loading="lazy">
+                  <img src="images/site%20media/achievements%20assets/11_Night_Owl_Level_3.png" alt="Night Owl Gold" loading="lazy">
+                </div>
+              </div>
+            </li>
+            <li class="interactive-item achievement-row" data-slide="ach-12">
+              <div class="interactive-link">
+                <span class="item-num">12</span>
+                <span class="item-title" data-i18n="ach12Title">Supporter</span>
+                <div class="achievement-levels" aria-label="4 achievement levels">
+                  <img src="images/site%20media/achievements%20assets/12_Supporter_Level_0.png" alt="Supporter Locked" class="lvl-locked" loading="lazy">
+                  <img src="images/site%20media/achievements%20assets/12_Supporter_Level_1.png" alt="Supporter Bronze" loading="lazy">
+                  <img src="images/site%20media/achievements%20assets/12_Supporter_Level_2.png" alt="Supporter Silver" loading="lazy">
+                  <img src="images/site%20media/achievements%20assets/12_Supporter_Level_3.png" alt="Supporter Gold" loading="lazy">
+                </div>
+              </div>
+            </li>
+          </ul>
         </section>
 
         <div class="panel-footer">
@@ -942,6 +1039,308 @@
         <div class="canvas-caption">
           <div class="canvas-caption-title" data-i18n="feat7Title">Settings and shortcuts</div>
           <div class="canvas-caption-sub" data-i18n="feat7Sub"></div>
+        </div>
+      </div>
+
+      <!-- Achievements Canvas Slides (12 Badges, 2x2 Grid) -->
+      <!-- Achievement 01: Collector (2x2 Grid) -->
+      <div class="canvas-image canvas-achievement" data-slide="ach-1">
+        <div class="canvas-achievement-grid">
+          <div class="canvas-ach-card is-locked">
+            <img src="images/site%20media/achievements%20assets/01_Collector_Level_0.png" alt="Collector Locked" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl0">Locked</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="images/site%20media/achievements%20assets/01_Collector_Level_1.png" alt="Collector Bronze" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl1">Bronze</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="images/site%20media/achievements%20assets/01_Collector_Level_2.png" alt="Collector Silver" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl2">Silver</span>
+          </div>
+          <div class="canvas-ach-card is-gold">
+            <img src="images/site%20media/achievements%20assets/01_Collector_Level_3.png" alt="Collector Gold" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl3">Gold</span>
+          </div>
+        </div>
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="ach1Title">Collector</div>
+          <div class="canvas-caption-sub" data-i18n="ach1Desc">Save edited photos to grow your black-and-white collection.</div>
+        </div>
+      </div>
+      <!-- Achievement 02: Curator (2x2 Grid) -->
+      <div class="canvas-image canvas-achievement" data-slide="ach-2">
+        <div class="canvas-achievement-grid">
+          <div class="canvas-ach-card is-locked">
+            <img src="images/site%20media/achievements%20assets/02_Curator_Level_0.png" alt="Curator Locked" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl0">Locked</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="images/site%20media/achievements%20assets/02_Curator_Level_1.png" alt="Curator Bronze" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl1">Bronze</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="images/site%20media/achievements%20assets/02_Curator_Level_2.png" alt="Curator Silver" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl2">Silver</span>
+          </div>
+          <div class="canvas-ach-card is-gold">
+            <img src="images/site%20media/achievements%20assets/02_Curator_Level_3.png" alt="Curator Gold" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl3">Gold</span>
+          </div>
+        </div>
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="ach2Title">Curator</div>
+          <div class="canvas-caption-sub" data-i18n="ach2Desc">Organise your shots into albums and keep your library tidy.</div>
+        </div>
+      </div>
+      <!-- Achievement 03: Favorites (2x2 Grid) -->
+      <div class="canvas-image canvas-achievement" data-slide="ach-3">
+        <div class="canvas-achievement-grid">
+          <div class="canvas-ach-card is-locked">
+            <img src="images/site%20media/achievements%20assets/03_Favorites_Level_0.png" alt="Favorites Locked" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl0">Locked</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="images/site%20media/achievements%20assets/03_Favorites_Level_1.png" alt="Favorites Bronze" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl1">Bronze</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="images/site%20media/achievements%20assets/03_Favorites_Level_1-1.png" alt="Favorites Silver" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl2">Silver</span>
+          </div>
+          <div class="canvas-ach-card is-gold">
+            <img src="images/site%20media/achievements%20assets/03_Favorites_Level_3.png" alt="Favorites Gold" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl3">Gold</span>
+          </div>
+        </div>
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="ach3Title">Favorites</div>
+          <div class="canvas-caption-sub" data-i18n="ach3Desc">Mark your best monochrome frames as favorites.</div>
+        </div>
+      </div>
+      <!-- Achievement 04: Veteran (2x2 Grid) -->
+      <div class="canvas-image canvas-achievement" data-slide="ach-4">
+        <div class="canvas-achievement-grid">
+          <div class="canvas-ach-card is-locked">
+            <img src="images/site%20media/achievements%20assets/04_Veteran_Level_0.png" alt="Veteran Locked" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl0">Locked</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="images/site%20media/achievements%20assets/04_Veteran_Level_1.png" alt="Veteran Bronze" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl1">Bronze</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="images/site%20media/achievements%20assets/04_Veteran_Level_2.png" alt="Veteran Silver" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl2">Silver</span>
+          </div>
+          <div class="canvas-ach-card is-gold">
+            <img src="images/site%20media/achievements%20assets/04_Veteran_Level_3.png" alt="Veteran Gold" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl3">Gold</span>
+          </div>
+        </div>
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="ach4Title">Veteran</div>
+          <div class="canvas-caption-sub" data-i18n="ach4Desc">Keep creating and editing across multiple sessions over time.</div>
+        </div>
+      </div>
+      <!-- Achievement 05: Retoucher (2x2 Grid) -->
+      <div class="canvas-image canvas-achievement" data-slide="ach-5">
+        <div class="canvas-achievement-grid">
+          <div class="canvas-ach-card is-locked">
+            <img src="images/site%20media/achievements%20assets/05_Retoucher_Level_0.png" alt="Retoucher Locked" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl0">Locked</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="images/site%20media/achievements%20assets/05_Retoucher_Level_1.png" alt="Retoucher Bronze" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl1">Bronze</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="images/site%20media/achievements%20assets/05_Retoucher_Level_2.png" alt="Retoucher Silver" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl2">Silver</span>
+          </div>
+          <div class="canvas-ach-card is-gold">
+            <img src="images/site%20media/achievements%20assets/05_Retoucher_Level_3.png" alt="Retoucher Gold" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl3">Gold</span>
+          </div>
+        </div>
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="ach5Title">Retoucher</div>
+          <div class="canvas-caption-sub" data-i18n="ach5Desc">Fine-tune brightness, contrast and tone across your edits.</div>
+        </div>
+      </div>
+      <!-- Achievement 06: Explorer (2x2 Grid) -->
+      <div class="canvas-image canvas-achievement" data-slide="ach-6">
+        <div class="canvas-achievement-grid">
+          <div class="canvas-ach-card is-locked">
+            <img src="images/site%20media/achievements%20assets/06_Explorer_Level_0.png" alt="Explorer Locked" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl0">Locked</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="images/site%20media/achievements%20assets/06_Explorer_Level_1.png" alt="Explorer Bronze" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl1">Bronze</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="images/site%20media/achievements%20assets/06_Explorer_Level_2.png" alt="Explorer Silver" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl2">Silver</span>
+          </div>
+          <div class="canvas-ach-card is-gold">
+            <img src="images/site%20media/achievements%20assets/06_Explorer_Level_3.png" alt="Explorer Gold" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl3">Gold</span>
+          </div>
+        </div>
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="ach6Title">Explorer</div>
+          <div class="canvas-caption-sub" data-i18n="ach6Desc">Try different Core Image filters from Noir and Mono to Chrome.</div>
+        </div>
+      </div>
+      <!-- Achievement 07: Signature (2x2 Grid) -->
+      <div class="canvas-image canvas-achievement" data-slide="ach-7">
+        <div class="canvas-achievement-grid">
+          <div class="canvas-ach-card is-locked">
+            <img src="images/site%20media/achievements%20assets/07_Signature_Level_0.png" alt="Signature Locked" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl0">Locked</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="images/site%20media/achievements%20assets/07_Signature_Level_1.png" alt="Signature Bronze" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl1">Bronze</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="images/site%20media/achievements%20assets/07_Signature_Level_2.png" alt="Signature Silver" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl2">Silver</span>
+          </div>
+          <div class="canvas-ach-card is-gold">
+            <img src="images/site%20media/achievements%20assets/07_Signature_Level_3.png" alt="Signature Gold" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl3">Gold</span>
+          </div>
+        </div>
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="ach7Title">Signature</div>
+          <div class="canvas-caption-sub" data-i18n="ach7Desc">Stamp your photos with camera metadata, location or signature.</div>
+        </div>
+      </div>
+      <!-- Achievement 08: Composition (2x2 Grid) -->
+      <div class="canvas-image canvas-achievement" data-slide="ach-8">
+        <div class="canvas-achievement-grid">
+          <div class="canvas-ach-card is-locked">
+            <img src="images/site%20media/achievements%20assets/08_Composition_Level_0.png" alt="Composition Locked" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl0">Locked</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="images/site%20media/achievements%20assets/08_Composition_Level_1.png" alt="Composition Bronze" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl1">Bronze</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="images/site%20media/achievements%20assets/08_Composition_Level_2.png" alt="Composition Silver" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl2">Silver</span>
+          </div>
+          <div class="canvas-ach-card is-gold">
+            <img src="images/site%20media/achievements%20assets/08_Composition_Level_3.png" alt="Composition Gold" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl3">Gold</span>
+          </div>
+        </div>
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="ach8Title">Composition</div>
+          <div class="canvas-caption-sub" data-i18n="ach8Desc">Crop, rotate and mirror frames with precision aspect ratios.</div>
+        </div>
+      </div>
+      <!-- Achievement 09: Photographer (2x2 Grid) -->
+      <div class="canvas-image canvas-achievement" data-slide="ach-9">
+        <div class="canvas-achievement-grid">
+          <div class="canvas-ach-card is-locked">
+            <img src="images/site%20media/achievements%20assets/09_Photographer_Level_0.png" alt="Photographer Locked" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl0">Locked</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="images/site%20media/achievements%20assets/09_Photographer_Level_1.png" alt="Photographer Bronze" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl1">Bronze</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="images/site%20media/achievements%20assets/09_Photographer_Level_2.png" alt="Photographer Silver" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl2">Silver</span>
+          </div>
+          <div class="canvas-ach-card is-gold">
+            <img src="images/site%20media/achievements%20assets/09_Photographer_Level_3.png" alt="Photographer Gold" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl3">Gold</span>
+          </div>
+        </div>
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="ach9Title">Photographer</div>
+          <div class="canvas-caption-sub" data-i18n="ach9Desc">Capture shots straight through the swipe-to-open camera.</div>
+        </div>
+      </div>
+      <!-- Achievement 10: Streak (2x2 Grid) -->
+      <div class="canvas-image canvas-achievement" data-slide="ach-10">
+        <div class="canvas-achievement-grid">
+          <div class="canvas-ach-card is-locked">
+            <img src="images/site%20media/achievements%20assets/10_Streak_Level_0.png" alt="Streak Locked" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl0">Locked</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="images/site%20media/achievements%20assets/10_Streak_Level_1.png" alt="Streak Bronze" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl1">Bronze</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="images/site%20media/achievements%20assets/10_Streak_Level_2.png" alt="Streak Silver" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl2">Silver</span>
+          </div>
+          <div class="canvas-ach-card is-gold">
+            <img src="images/site%20media/achievements%20assets/10_Streak_Level_3.png" alt="Streak Gold" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl3">Gold</span>
+          </div>
+        </div>
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="ach10Title">Streak</div>
+          <div class="canvas-caption-sub" data-i18n="ach10Desc">Stay consistent with daily shooting and editing streaks.</div>
+        </div>
+      </div>
+      <!-- Achievement 11: Night Owl (2x2 Grid) -->
+      <div class="canvas-image canvas-achievement" data-slide="ach-11">
+        <div class="canvas-achievement-grid">
+          <div class="canvas-ach-card is-locked">
+            <img src="images/site%20media/achievements%20assets/11_Night_Owl_Level_0.png" alt="Night Owl Locked" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl0">Locked</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="images/site%20media/achievements%20assets/11_Night_Owl_Level_1.png" alt="Night Owl Bronze" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl1">Bronze</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="images/site%20media/achievements%20assets/11_Night_Owl_Level_2.png" alt="Night Owl Silver" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl2">Silver</span>
+          </div>
+          <div class="canvas-ach-card is-gold">
+            <img src="images/site%20media/achievements%20assets/11_Night_Owl_Level_3.png" alt="Night Owl Gold" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl3">Gold</span>
+          </div>
+        </div>
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="ach11Title">Night Owl</div>
+          <div class="canvas-caption-sub" data-i18n="ach11Desc">Create and edit atmospheric monochrome shots late at night.</div>
+        </div>
+      </div>
+      <!-- Achievement 12: Supporter (2x2 Grid) -->
+      <div class="canvas-image canvas-achievement" data-slide="ach-12">
+        <div class="canvas-achievement-grid">
+          <div class="canvas-ach-card is-locked">
+            <img src="images/site%20media/achievements%20assets/12_Supporter_Level_0.png" alt="Supporter Locked" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl0">Locked</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="images/site%20media/achievements%20assets/12_Supporter_Level_1.png" alt="Supporter Bronze" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl1">Bronze</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="images/site%20media/achievements%20assets/12_Supporter_Level_2.png" alt="Supporter Silver" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl2">Silver</span>
+          </div>
+          <div class="canvas-ach-card is-gold">
+            <img src="images/site%20media/achievements%20assets/12_Supporter_Level_3.png" alt="Supporter Gold" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl3">Gold</span>
+          </div>
+        </div>
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="ach12Title">Supporter</div>
+          <div class="canvas-caption-sub" data-i18n="ach12Desc">Support independent development of Noir Studio.</div>
         </div>
       </div>
 
