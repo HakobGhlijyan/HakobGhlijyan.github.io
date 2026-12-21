@@ -11,3 +11,4 @@
 - Replaced `.live-card` App Store SVG badge with `Coming Soon` button.
 - Added spacing to `.filter-bar` in `Screens`.
 - Converted 12 achievements into a 12-row interactive list (4 levels per row) + `2×2` canvas preview with localized descriptions in 6 languages.
+- **Context Canvas (`About`, `Support`, `Privacy`):** Switched right-side `.canvas-context` images from individual iPhone screenshots to `images/site media/cover.png` across all three panels.
