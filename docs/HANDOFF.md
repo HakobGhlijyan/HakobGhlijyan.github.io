@@ -1,8 +1,8 @@
 # Session Handoff — Repository Restructuring (`resource/`, `docs/`) & Asset Cleanup
 
 **Date:** December 21, 2026  
-**Active Branch:** `dev/MyPortfolio2026_12_New_Noir_Studio`  
-**Current Status:** ✅ Root repository reorganized cleanly: portfolio assets/styles/scripts moved to `resource/`, all root markdown documentation (`PLAN.md`, `HANDOFF.md`, `Journal.md`, `TEMPLATE.md`) consolidated into `docs/`, `Project-7/` deletion committed, and ~29 MB of unused screenshots, masks, and duplicates removed across sites.
+**Active Branch:** `dev/MyPortfolio2026_12_New_Noir_Studio_Realize`  
+**Current Status:** ✅ Repository restructured (`resource/`, `docs/`), unused assets cleaned, and **App Store Connect** creative assets (`Header 5244×2950` + `Search Results 3840×2560`) finalized and approved in `resource/banner/`: `CentSweep/v3`, `Nightwell/v3`, `FilterStudio/v2`, `NoirStudio/v2` (with deterministic Swift renderer `resource/banner/render_banners.swift` and prompt plan `resource/banner/BANNER-PROMPT-PLAN.md`). Currently used for App Store Connect; kept as a planned asset pool for future website integration when requested.
 
 ---
 
