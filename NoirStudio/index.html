@@ -1,0 +1,1620 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- MARK: - Meta & SEO / Метаданные -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121316">
+  <meta name="description" content="Noir Studio — Photo Camera &amp; Black-and-White Editor for iPhone &amp; iPad. Shoot with a swipe, apply live Core Image filters, keep every version, and sync privately via iCloud.">
+  <meta name="author" content="Hakob Ghlijyan">
+
+  <!-- Canonical & Favicon -->
+  <link rel="canonical" href="https://hakobghlijyan.github.io/NoirStudio/">
+  <link rel="icon" type="image/png" href="images/site%20media/icon-1024.png">
+  <link rel="apple-touch-icon" href="images/site%20media/icon-1024.png">
+
+  <!-- Google Fonts: DM Mono, Instrument Sans, Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+
+  <!-- Open Graph & Twitter Cards -->
+  <meta property="og:title" content="Noir Studio — Photo Camera &amp; Black-and-White Editor">
+  <meta property="og:description" content="A calm photo studio for iPhone and iPad: shoot with a swipe, edit with live filters, keep every version — in your own black-and-white style.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hakobghlijyan.github.io/NoirStudio/">
+  <meta property="og:image" content="images/site%20media/device/iPhone%2018%20Pro%20Max/p1ai-store-black.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="images/site%20media/device/iPhone%2018%20Pro%20Max/p1ai-store-black.png">
+
+  <title>Noir Studio — Photo Camera &amp; Black-and-White Editor</title>
+
+  <!-- MARK: - Stylesheets -->
+  <link rel="stylesheet" href="assets/split-style.css">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Noir Studio",
+    "operatingSystem": "iOS 18.0+",
+    "applicationCategory": "PhotographyApplication",
+    "offers": {
+      "@type": "Offer",
+      "price": "0"
+    }
+  }
+  </script>
+</head>
+<body class="preload">
+
+  <!-- =========================================================================
+       MARK: - SITE HEADER & BRAND (Шапка и переключатели)
+       ========================================================================= -->
+  <header class="site-header">
+    <!-- Header Left: Site Brand Logo & Name -->
+    <div class="site-header-left">
+      <a class="site-brand" data-nav="features">
+        <img class="site-brand-icon" src="images/site%20media/icon-1024.png" alt="Noir Studio">
+        <span>Noir Studio</span>
+      </a>
+    </div>
+
+    <!-- Header Center: Navigation & Portfolio Back -->
+    <div class="site-header-center">
+      <!-- Return to Portfolio Link / Возврат в портфолио -->
+      <a href="../index.html" class="portfolio-back-link" title="Return to Hakob Ghlijyan Portfolio">
+        &larr; <span data-i18n="portfolio">Portfolio</span>
+      </a>
+
+      <!-- Navigation Tabs / Вкладки разделов -->
+      <nav class="site-nav-tabs">
+        <a data-nav="features" class="nav-active" data-i18n="features">Features</a>
+        <a data-nav="screens" data-i18n="screens">Screens</a>
+        <a data-nav="guide" data-i18n="guideLabel">Overview</a>
+        <a data-nav="about" data-i18n="about">About</a>
+        <a data-nav="support" data-i18n="support">Support</a>
+        <a data-nav="privacy" data-i18n="privacy">Privacy</a>
+      </nav>
+    </div>
+
+    <!-- Actions: Language & Mobile Menu -->
+    <div class="site-actions">
+      <!-- Coming Soon App Store button -->
+      <a href="#features" class="header-appstore-btn" title="Noir Studio Coming Soon to App Store" aria-label="Coming Soon on App Store">
+        <img src="assets/apple.logo@1x.png" alt="Apple" class="header-apple-logo">
+        <span data-i18n="comingSoon">Coming Soon</span>
+      </a>
+
+      <!-- 6-Language Switcher Dropdown (en, ru, fr, de, es, it) -->
+      <div class="custom-lang">
+        <button class="lang-btn" aria-label="Select language">
+          <span class="lang-label">EN</span>
+          <svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1L5 5L9 1"/></svg>
+        </button>
+        <div class="lang-menu">
+          <button data-val="en">🇬🇧 English</button>
+          <button data-val="ru">🇷🇺 Русский</button>
+          <button data-val="fr">🇫🇷 Français</button>
+          <button data-val="de">🇩🇪 Deutsch</button>
+          <button data-val="es">🇪🇸 Español</button>
+          <button data-val="it">🇮🇹 Italiano</button>
+        </div>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button type="button" class="hamburger-btn" id="navBurger" aria-label="Open menu" aria-controls="mobileNav" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Overlay / Мобильное меню -->
+  <div class="mobile-nav-overlay" id="mobileNav" role="dialog" aria-modal="true" aria-label="Menu">
+    <button type="button" class="mobile-nav-close" id="navClose" aria-label="Close menu">&times;</button>
+    <a href="../index.html">&larr; <span data-i18n="portfolio">Portfolio</span></a>
+    <a data-nav="features" data-i18n="features">Features</a>
+    <a data-nav="screens" data-i18n="screens">Screens</a>
+    <a data-nav="guide" data-i18n="guideLabel">Overview</a>
+    <a data-nav="about" data-i18n="about">About</a>
+    <a data-nav="support" data-i18n="support">Support</a>
+    <a data-nav="privacy" data-i18n="privacy">Privacy</a>
+    <a class="mobile-nav-soon" data-i18n="comingSoon">Coming Soon</a>
+  </div>
+
+  <!-- =========================================================================
+       MARK: - MAIN SPLIT CONTAINER (Двухпанельный интерфейс)
+       Left: Interactive Content Panels | Right: Live Visual Canvas Showcase
+       ========================================================================= -->
+  <div class="split-container">
+
+    <!-- LEFT SIDE: Swappable Panels -->
+    <div class="left-side">
+
+      <!-- =====================================================================
+           PANEL 1: FEATURES (7-Step Onboarding Tour + 12 Achievements Strip)
+           ===================================================================== -->
+      <div class="panel panel-active" id="panel-features">
+        <div class="panel-header">
+          <span data-i18n="featuresHeader">Noir Studio for iPhone &amp; iPad · Core Image &amp; SwiftData</span>
+        </div>
+
+        <!-- Coming Soon Card: иконка, бейдж и чёрный QR-плейсхолдер -->
+        <aside class="live-card" aria-labelledby="liveTitle">
+          <img class="live-icon" src="images/site%20media/icon-1024.png" alt="Noir Studio app icon" width="64" height="64" decoding="async">
+          <div class="live-text">
+            <strong id="liveTitle" data-i18n="liveTitle">Coming Soon on the App Store</strong>
+            <span data-i18n="liveDesc">A calm photo studio for iPhone and iPad: shoot with a swipe, edit with live filters, keep every version — in your own black-and-white style.</span>
+            <a class="header-appstore-btn" href="#features" aria-label="Coming Soon on App Store" style="margin-top:0.2rem; width:fit-content;">
+              <img src="assets/apple.logo@1x.png" alt="Apple" class="header-apple-logo">
+              <span data-i18n="comingSoon">Coming Soon</span>
+            </a>
+          </div>
+          <figure class="live-qr">
+            <img src="assets/qr-placeholder.svg" alt="QR code placeholder" width="72" height="72" decoding="async">
+            <figcaption data-i18n="liveQr">Scan to download</figcaption>
+          </figure>
+        </aside>
+
+        <ul class="interactive-list" id="featuresList">
+          <li class="interactive-item" data-slide="feat-1">
+            <div class="interactive-link">
+              <span class="item-num">01</span>
+              <span class="item-title" data-i18n="feat1Title">Shoot with a swipe</span>
+              <span class="item-tag" data-i18n="feat1Tag">Camera</span>
+              <span class="item-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </span>
+            </div>
+          </li>
+          <li class="interactive-item" data-slide="feat-2">
+            <div class="interactive-link">
+              <span class="item-num">02</span>
+              <span class="item-title" data-i18n="feat2Title">Everything for your photo</span>
+              <span class="item-tag" data-i18n="feat2Tag">Editor</span>
+              <span class="item-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </span>
+            </div>
+          </li>
+          <li class="interactive-item" data-slide="feat-3">
+            <div class="interactive-link">
+              <span class="item-num">03</span>
+              <span class="item-title" data-i18n="feat3Title">Your photo library</span>
+              <span class="item-tag" data-i18n="feat3Tag">Library</span>
+              <span class="item-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </span>
+            </div>
+          </li>
+          <li class="interactive-item" data-slide="feat-4">
+            <div class="interactive-link">
+              <span class="item-num">04</span>
+              <span class="item-title" data-i18n="feat4Title">Profile and achievements</span>
+              <span class="item-tag" data-i18n="feat4Tag">Profile</span>
+              <span class="item-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </span>
+            </div>
+          </li>
+          <li class="interactive-item" data-slide="feat-5">
+            <div class="interactive-link">
+              <span class="item-num">05</span>
+              <span class="item-title" data-i18n="feat5Title">Keep it in iCloud</span>
+              <span class="item-tag" data-i18n="feat5Tag">CloudKit</span>
+              <span class="item-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </span>
+            </div>
+          </li>
+          <li class="interactive-item" data-slide="feat-6">
+            <div class="interactive-link">
+              <span class="item-num">06</span>
+              <span class="item-title" data-i18n="feat6Title">Free and Pro</span>
+              <span class="item-tag" data-i18n="feat6Tag">StoreKit 2</span>
+              <span class="item-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </span>
+            </div>
+          </li>
+          <li class="interactive-item" data-slide="feat-7">
+            <div class="interactive-link">
+              <span class="item-num">07</span>
+              <span class="item-title" data-i18n="feat7Title">Settings and shortcuts</span>
+              <span class="item-tag" data-i18n="feat7Tag">Shortcuts</span>
+              <span class="item-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </span>
+            </div>
+          </li>
+        </ul>
+
+        <!-- 12 Achievements Gallery Strip -->
+        <section class="achievements-strip" aria-label="Profile Achievements">
+          <div class="achievements-strip-header">
+            <span class="achievements-strip-title" data-i18n="achTitle">12 Achievements · Bronze to Gold</span>
+            <span class="achievements-strip-sub" data-i18n="achSub">Profile Badges</span>
+          </div>
+          <ul class="achievements-list">
+            <li class="interactive-item achievement-row" data-slide="ach-1">
+              <div class="interactive-link">
+                <span class="item-num">01</span>
+                <span class="item-title" data-i18n="ach1Title">Collector</span>
+                <div class="achievement-levels" aria-label="4 achievement levels">
+                  <img src="assets/achievements/01_Collector_Level_0.png" alt="Collector Locked" class="lvl-locked" loading="lazy">
+                  <img src="assets/achievements/01_Collector_Level_1.png" alt="Collector Bronze" loading="lazy">
+                  <img src="assets/achievements/01_Collector_Level_2.png" alt="Collector Silver" loading="lazy">
+                  <img src="assets/achievements/01_Collector_Level_3.png" alt="Collector Gold" loading="lazy">
+                </div>
+              </div>
+            </li>
+            <li class="interactive-item achievement-row" data-slide="ach-2">
+              <div class="interactive-link">
+                <span class="item-num">02</span>
+                <span class="item-title" data-i18n="ach2Title">Curator</span>
+                <div class="achievement-levels" aria-label="4 achievement levels">
+                  <img src="assets/achievements/02_Curator_Level_0.png" alt="Curator Locked" class="lvl-locked" loading="lazy">
+                  <img src="assets/achievements/02_Curator_Level_1.png" alt="Curator Bronze" loading="lazy">
+                  <img src="assets/achievements/02_Curator_Level_2.png" alt="Curator Silver" loading="lazy">
+                  <img src="assets/achievements/02_Curator_Level_3.png" alt="Curator Gold" loading="lazy">
+                </div>
+              </div>
+            </li>
+            <li class="interactive-item achievement-row" data-slide="ach-3">
+              <div class="interactive-link">
+                <span class="item-num">03</span>
+                <span class="item-title" data-i18n="ach3Title">Favorites</span>
+                <div class="achievement-levels" aria-label="4 achievement levels">
+                  <img src="assets/achievements/03_Favorites_Level_0.png" alt="Favorites Locked" class="lvl-locked" loading="lazy">
+                  <img src="assets/achievements/03_Favorites_Level_1.png" alt="Favorites Bronze" loading="lazy">
+                  <img src="assets/achievements/03_Favorites_Level_1-1.png" alt="Favorites Silver" loading="lazy">
+                  <img src="assets/achievements/03_Favorites_Level_3.png" alt="Favorites Gold" loading="lazy">
+                </div>
+              </div>
+            </li>
+            <li class="interactive-item achievement-row" data-slide="ach-4">
+              <div class="interactive-link">
+                <span class="item-num">04</span>
+                <span class="item-title" data-i18n="ach4Title">Veteran</span>
+                <div class="achievement-levels" aria-label="4 achievement levels">
+                  <img src="assets/achievements/04_Veteran_Level_0.png" alt="Veteran Locked" class="lvl-locked" loading="lazy">
+                  <img src="assets/achievements/04_Veteran_Level_1.png" alt="Veteran Bronze" loading="lazy">
+                  <img src="assets/achievements/04_Veteran_Level_2.png" alt="Veteran Silver" loading="lazy">
+                  <img src="assets/achievements/04_Veteran_Level_3.png" alt="Veteran Gold" loading="lazy">
+                </div>
+              </div>
+            </li>
+            <li class="interactive-item achievement-row" data-slide="ach-5">
+              <div class="interactive-link">
+                <span class="item-num">05</span>
+                <span class="item-title" data-i18n="ach5Title">Retoucher</span>
+                <div class="achievement-levels" aria-label="4 achievement levels">
+                  <img src="assets/achievements/05_Retoucher_Level_0.png" alt="Retoucher Locked" class="lvl-locked" loading="lazy">
+                  <img src="assets/achievements/05_Retoucher_Level_1.png" alt="Retoucher Bronze" loading="lazy">
+                  <img src="assets/achievements/05_Retoucher_Level_2.png" alt="Retoucher Silver" loading="lazy">
+                  <img src="assets/achievements/05_Retoucher_Level_3.png" alt="Retoucher Gold" loading="lazy">
+                </div>
+              </div>
+            </li>
+            <li class="interactive-item achievement-row" data-slide="ach-6">
+              <div class="interactive-link">
+                <span class="item-num">06</span>
+                <span class="item-title" data-i18n="ach6Title">Explorer</span>
+                <div class="achievement-levels" aria-label="4 achievement levels">
+                  <img src="assets/achievements/06_Explorer_Level_0.png" alt="Explorer Locked" class="lvl-locked" loading="lazy">
+                  <img src="assets/achievements/06_Explorer_Level_1.png" alt="Explorer Bronze" loading="lazy">
+                  <img src="assets/achievements/06_Explorer_Level_2.png" alt="Explorer Silver" loading="lazy">
+                  <img src="assets/achievements/06_Explorer_Level_3.png" alt="Explorer Gold" loading="lazy">
+                </div>
+              </div>
+            </li>
+            <li class="interactive-item achievement-row" data-slide="ach-7">
+              <div class="interactive-link">
+                <span class="item-num">07</span>
+                <span class="item-title" data-i18n="ach7Title">Signature</span>
+                <div class="achievement-levels" aria-label="4 achievement levels">
+                  <img src="assets/achievements/07_Signature_Level_0.png" alt="Signature Locked" class="lvl-locked" loading="lazy">
+                  <img src="assets/achievements/07_Signature_Level_1.png" alt="Signature Bronze" loading="lazy">
+                  <img src="assets/achievements/07_Signature_Level_2.png" alt="Signature Silver" loading="lazy">
+                  <img src="assets/achievements/07_Signature_Level_3.png" alt="Signature Gold" loading="lazy">
+                </div>
+              </div>
+            </li>
+            <li class="interactive-item achievement-row" data-slide="ach-8">
+              <div class="interactive-link">
+                <span class="item-num">08</span>
+                <span class="item-title" data-i18n="ach8Title">Composition</span>
+                <div class="achievement-levels" aria-label="4 achievement levels">
+                  <img src="assets/achievements/08_Composition_Level_0.png" alt="Composition Locked" class="lvl-locked" loading="lazy">
+                  <img src="assets/achievements/08_Composition_Level_1.png" alt="Composition Bronze" loading="lazy">
+                  <img src="assets/achievements/08_Composition_Level_2.png" alt="Composition Silver" loading="lazy">
+                  <img src="assets/achievements/08_Composition_Level_3.png" alt="Composition Gold" loading="lazy">
+                </div>
+              </div>
+            </li>
+            <li class="interactive-item achievement-row" data-slide="ach-9">
+              <div class="interactive-link">
+                <span class="item-num">09</span>
+                <span class="item-title" data-i18n="ach9Title">Photographer</span>
+                <div class="achievement-levels" aria-label="4 achievement levels">
+                  <img src="assets/achievements/09_Photographer_Level_0.png" alt="Photographer Locked" class="lvl-locked" loading="lazy">
+                  <img src="assets/achievements/09_Photographer_Level_1.png" alt="Photographer Bronze" loading="lazy">
+                  <img src="assets/achievements/09_Photographer_Level_2.png" alt="Photographer Silver" loading="lazy">
+                  <img src="assets/achievements/09_Photographer_Level_3.png" alt="Photographer Gold" loading="lazy">
+                </div>
+              </div>
+            </li>
+            <li class="interactive-item achievement-row" data-slide="ach-10">
+              <div class="interactive-link">
+                <span class="item-num">10</span>
+                <span class="item-title" data-i18n="ach10Title">Streak</span>
+                <div class="achievement-levels" aria-label="4 achievement levels">
+                  <img src="assets/achievements/10_Streak_Level_0.png" alt="Streak Locked" class="lvl-locked" loading="lazy">
+                  <img src="assets/achievements/10_Streak_Level_1.png" alt="Streak Bronze" loading="lazy">
+                  <img src="assets/achievements/10_Streak_Level_2.png" alt="Streak Silver" loading="lazy">
+                  <img src="assets/achievements/10_Streak_Level_3.png" alt="Streak Gold" loading="lazy">
+                </div>
+              </div>
+            </li>
+            <li class="interactive-item achievement-row" data-slide="ach-11">
+              <div class="interactive-link">
+                <span class="item-num">11</span>
+                <span class="item-title" data-i18n="ach11Title">Night Owl</span>
+                <div class="achievement-levels" aria-label="4 achievement levels">
+                  <img src="assets/achievements/11_Night_Owl_Level_0.png" alt="Night Owl Locked" class="lvl-locked" loading="lazy">
+                  <img src="assets/achievements/11_Night_Owl_Level_1.png" alt="Night Owl Bronze" loading="lazy">
+                  <img src="assets/achievements/11_Night_Owl_Level_2.png" alt="Night Owl Silver" loading="lazy">
+                  <img src="assets/achievements/11_Night_Owl_Level_3.png" alt="Night Owl Gold" loading="lazy">
+                </div>
+              </div>
+            </li>
+            <li class="interactive-item achievement-row" data-slide="ach-12">
+              <div class="interactive-link">
+                <span class="item-num">12</span>
+                <span class="item-title" data-i18n="ach12Title">Supporter</span>
+                <div class="achievement-levels" aria-label="4 achievement levels">
+                  <img src="assets/achievements/12_Supporter_Level_0.png" alt="Supporter Locked" class="lvl-locked" loading="lazy">
+                  <img src="assets/achievements/12_Supporter_Level_1.png" alt="Supporter Bronze" loading="lazy">
+                  <img src="assets/achievements/12_Supporter_Level_2.png" alt="Supporter Silver" loading="lazy">
+                  <img src="assets/achievements/12_Supporter_Level_3.png" alt="Supporter Gold" loading="lazy">
+                </div>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <div class="panel-footer">
+          <a href="#features" class="header-appstore-btn" aria-label="Coming Soon on App Store">
+            <img src="assets/apple.logo@1x.png" alt="Apple" class="header-apple-logo">
+            <span data-i18n="getOnAppStore">Coming Soon to App Store</span>
+          </a>
+          <span style="font-family:var(--font-mono); font-size:0.65rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-secondary);" data-i18n="hoverInspect">Hover module to inspect</span>
+        </div>
+      </div>
+
+      <!-- =====================================================================
+           PANEL 2: SCREENS GALLERY (24 Device Screenshots: Duo / iPhone / iPad)
+           ===================================================================== -->
+      <div class="panel" id="panel-screens">
+        <div class="screens-sticky-header">
+          <span class="panel-eyebrow" data-i18n="screenLabel">Showcase &amp; Screens</span>
+          <h2 class="panel-title" style="font-size:1.3rem; margin-bottom:0.2rem;" data-i18n="screenTitle">Explore Noir Studio across iPhone &amp; iPad</h2>
+          <div class="filter-bar">
+            <button class="filter-pill active" data-filter="all" data-i18n="filterAll">All Devices</button>
+            <button class="filter-pill" data-filter="duo" data-i18n="filterDuo">iPhone Duo</button>
+            <button class="filter-pill" data-filter="iphone" data-i18n="filterIphone">iPhone 18 Pro Max</button>
+            <button class="filter-pill" data-filter="ipad" data-i18n="filterIpad">iPad Pro</button>
+          </div>
+        </div>
+
+        <ul class="interactive-list">
+          <li class="interactive-item" data-model="duo" data-slide="duo-1">
+            <div class="interactive-link">
+              <span class="item-num">01</span>
+              <span class="item-title">Calm black-and-white studio</span>
+              <span class="item-tag">Duo · Noir Editor</span>
+            </div>
+          </li>
+          <li class="interactive-item" data-model="duo" data-slide="duo-2">
+            <div class="interactive-link">
+              <span class="item-num">02</span>
+              <span class="item-title">Shoot with a swipe</span>
+              <span class="item-tag">Duo · Camera</span>
+            </div>
+          </li>
+          <li class="interactive-item" data-model="duo" data-slide="duo-3">
+            <div class="interactive-link">
+              <span class="item-num">03</span>
+              <span class="item-title">Filters with live preview</span>
+              <span class="item-tag">Duo · Core Image</span>
+            </div>
+          </li>
+          <li class="interactive-item" data-model="duo" data-slide="duo-4">
+            <div class="interactive-link">
+              <span class="item-num">04</span>
+              <span class="item-title">Crop, rotate, mirror</span>
+              <span class="item-tag">Duo · Precision</span>
+            </div>
+          </li>
+          <li class="interactive-item" data-model="duo" data-slide="duo-5">
+            <div class="interactive-link">
+              <span class="item-num">05</span>
+              <span class="item-title">Light, colour &amp; your signature</span>
+              <span class="item-tag">Duo · Watermark</span>
+            </div>
+          </li>
+          <li class="interactive-item" data-model="duo" data-slide="duo-6">
+            <div class="interactive-link">
+              <span class="item-num">06</span>
+              <span class="item-title">Every edit is a version</span>
+              <span class="item-tag">Duo · Versions</span>
+            </div>
+          </li>
+          <li class="interactive-item" data-model="duo" data-slide="duo-7">
+            <div class="interactive-link">
+              <span class="item-num">07</span>
+              <span class="item-title">See your library grow</span>
+              <span class="item-tag">Duo · Collections</span>
+            </div>
+          </li>
+          <li class="interactive-item" data-model="duo" data-slide="duo-8">
+            <div class="interactive-link">
+              <span class="item-num">08</span>
+              <span class="item-title">Collect 12 achievements</span>
+              <span class="item-tag">Duo · Achievements</span>
+            </div>
+          </li>
+          <li class="interactive-item" data-model="iphone" data-slide="iphone-1">
+            <div class="interactive-link">
+              <span class="item-num">09</span>
+              <span class="item-title">Calm black-and-white studio</span>
+              <span class="item-tag">iPhone · Noir Editor</span>
+            </div>
+          </li>
+          <li class="interactive-item" data-model="iphone" data-slide="iphone-2">
+            <div class="interactive-link">
+              <span class="item-num">10</span>
+              <span class="item-title">Shoot with a swipe</span>
+              <span class="item-tag">iPhone · Camera</span>
+            </div>
+          </li>
+          <li class="interactive-item" data-model="iphone" data-slide="iphone-3">
+            <div class="interactive-link">
+              <span class="item-num">11</span>
+              <span class="item-title">Filters with live preview</span>
+              <span class="item-tag">iPhone · Core Image</span>
+            </div>
+          </li>
+          <li class="interactive-item" data-model="iphone" data-slide="iphone-4">
+            <div class="interactive-link">
+              <span class="item-num">12</span>
+              <span class="item-title">Crop, rotate, mirror</span>
+              <span class="item-tag">iPhone · Precision</span>
+            </div>
+          </li>
+          <li class="interactive-item" data-model="iphone" data-slide="iphone-5">
+            <div class="interactive-link">
+              <span class="item-num">13</span>
+              <span class="item-title">Light, colour &amp; your signature</span>
+              <span class="item-tag">iPhone · Watermark</span>
+            </div>
+          </li>
+          <li class="interactive-item" data-model="iphone" data-slide="iphone-6">
+            <div class="interactive-link">
+              <span class="item-num">14</span>
+              <span class="item-title">Every edit is a version</span>
+              <span class="item-tag">iPhone · Versions</span>
+            </div>
+          </li>
+          <li class="interactive-item" data-model="iphone" data-slide="iphone-7">
+            <div class="interactive-link">
+              <span class="item-num">15</span>
+              <span class="item-title">See your library grow</span>
+              <span class="item-tag">iPhone · Collections</span>
+            </div>
+          </li>
+          <li class="interactive-item" data-model="iphone" data-slide="iphone-8">
+            <div class="interactive-link">
+              <span class="item-num">16</span>
+              <span class="item-title">Collect 12 achievements</span>
+              <span class="item-tag">iPhone · Achievements</span>
+            </div>
+          </li>
+          <li class="interactive-item" data-model="ipad" data-slide="pad-1">
+            <div class="interactive-link">
+              <span class="item-num">17</span>
+              <span class="item-title">Calm black-and-white studio</span>
+              <span class="item-tag">iPad · Noir Editor</span>
+            </div>
+          </li>
+          <li class="interactive-item" data-model="ipad" data-slide="pad-2">
+            <div class="interactive-link">
+              <span class="item-num">18</span>
+              <span class="item-title">Shoot with a swipe</span>
+              <span class="item-tag">iPad · Camera</span>
+            </div>
+          </li>
+          <li class="interactive-item" data-model="ipad" data-slide="pad-3">
+            <div class="interactive-link">
+              <span class="item-num">19</span>
+              <span class="item-title">Filters with live preview</span>
+              <span class="item-tag">iPad · Core Image</span>
+            </div>
+          </li>
+          <li class="interactive-item" data-model="ipad" data-slide="pad-4">
+            <div class="interactive-link">
+              <span class="item-num">20</span>
+              <span class="item-title">Crop, rotate, mirror</span>
+              <span class="item-tag">iPad · Precision</span>
+            </div>
+          </li>
+          <li class="interactive-item" data-model="ipad" data-slide="pad-5">
+            <div class="interactive-link">
+              <span class="item-num">21</span>
+              <span class="item-title">Light, colour &amp; your signature</span>
+              <span class="item-tag">iPad · Watermark</span>
+            </div>
+          </li>
+          <li class="interactive-item" data-model="ipad" data-slide="pad-6">
+            <div class="interactive-link">
+              <span class="item-num">22</span>
+              <span class="item-title">Every edit is a version</span>
+              <span class="item-tag">iPad · Versions</span>
+            </div>
+          </li>
+          <li class="interactive-item" data-model="ipad" data-slide="pad-7">
+            <div class="interactive-link">
+              <span class="item-num">23</span>
+              <span class="item-title">See your library grow</span>
+              <span class="item-tag">iPad · Collections</span>
+            </div>
+          </li>
+          <li class="interactive-item" data-model="ipad" data-slide="pad-8">
+            <div class="interactive-link">
+              <span class="item-num">24</span>
+              <span class="item-title">Collect 12 achievements</span>
+              <span class="item-tag">iPad · Achievements</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- =====================================================================
+           PANEL 3: OVERVIEW / FULL GUIDE (18-Step Full Guide from App Settings)
+           ===================================================================== -->
+      <div class="panel" id="panel-guide">
+        <div class="panel-hero">
+          <span class="panel-eyebrow" data-i18n="guideLabel">Overview</span>
+          <h2 class="panel-title" data-i18n="guideTitle">Complete Onboarding Tour</h2>
+          <p class="panel-lead" data-i18n="guideDesc">The full guide from Settings → Help, step by step.</p>
+        </div>
+
+        <div class="panel-body-content" style="padding-top:1.2rem;">
+          <div class="guide-cards">
+            <div class="guide-step-card active" data-slide="guide-1">
+              <div class="guide-step-header">
+                <span class="guide-step-badge">STEP 01</span>
+                <span class="guide-step-title" data-i18n="guide1Title">Step 1</span>
+              </div>
+              <p class="guide-step-desc" data-i18n="guide1Text"></p>
+            </div>
+            <div class="guide-step-card" data-slide="guide-2">
+              <div class="guide-step-header">
+                <span class="guide-step-badge">STEP 02</span>
+                <span class="guide-step-title" data-i18n="guide2Title">Step 2</span>
+              </div>
+              <p class="guide-step-desc" data-i18n="guide2Text"></p>
+            </div>
+            <div class="guide-step-card" data-slide="guide-3">
+              <div class="guide-step-header">
+                <span class="guide-step-badge">STEP 03</span>
+                <span class="guide-step-title" data-i18n="guide3Title">Step 3</span>
+              </div>
+              <p class="guide-step-desc" data-i18n="guide3Text"></p>
+            </div>
+            <div class="guide-step-card" data-slide="guide-4">
+              <div class="guide-step-header">
+                <span class="guide-step-badge">STEP 04</span>
+                <span class="guide-step-title" data-i18n="guide4Title">Step 4</span>
+              </div>
+              <p class="guide-step-desc" data-i18n="guide4Text"></p>
+            </div>
+            <div class="guide-step-card" data-slide="guide-5">
+              <div class="guide-step-header">
+                <span class="guide-step-badge">STEP 05</span>
+                <span class="guide-step-title" data-i18n="guide5Title">Step 5</span>
+              </div>
+              <p class="guide-step-desc" data-i18n="guide5Text"></p>
+            </div>
+            <div class="guide-step-card" data-slide="guide-6">
+              <div class="guide-step-header">
+                <span class="guide-step-badge">STEP 06</span>
+                <span class="guide-step-title" data-i18n="guide6Title">Step 6</span>
+              </div>
+              <p class="guide-step-desc" data-i18n="guide6Text"></p>
+            </div>
+            <div class="guide-step-card" data-slide="guide-7">
+              <div class="guide-step-header">
+                <span class="guide-step-badge">STEP 07</span>
+                <span class="guide-step-title" data-i18n="guide7Title">Step 7</span>
+              </div>
+              <p class="guide-step-desc" data-i18n="guide7Text"></p>
+            </div>
+            <div class="guide-step-card" data-slide="guide-8">
+              <div class="guide-step-header">
+                <span class="guide-step-badge">STEP 08</span>
+                <span class="guide-step-title" data-i18n="guide8Title">Step 8</span>
+              </div>
+              <p class="guide-step-desc" data-i18n="guide8Text"></p>
+            </div>
+            <div class="guide-step-card" data-slide="guide-9">
+              <div class="guide-step-header">
+                <span class="guide-step-badge">STEP 09</span>
+                <span class="guide-step-title" data-i18n="guide9Title">Step 9</span>
+              </div>
+              <p class="guide-step-desc" data-i18n="guide9Text"></p>
+            </div>
+            <div class="guide-step-card" data-slide="guide-10">
+              <div class="guide-step-header">
+                <span class="guide-step-badge">STEP 10</span>
+                <span class="guide-step-title" data-i18n="guide10Title">Step 10</span>
+              </div>
+              <p class="guide-step-desc" data-i18n="guide10Text"></p>
+            </div>
+            <div class="guide-step-card" data-slide="guide-11">
+              <div class="guide-step-header">
+                <span class="guide-step-badge">STEP 11</span>
+                <span class="guide-step-title" data-i18n="guide11Title">Step 11</span>
+              </div>
+              <p class="guide-step-desc" data-i18n="guide11Text"></p>
+            </div>
+            <div class="guide-step-card" data-slide="guide-12">
+              <div class="guide-step-header">
+                <span class="guide-step-badge">STEP 12</span>
+                <span class="guide-step-title" data-i18n="guide12Title">Step 12</span>
+              </div>
+              <p class="guide-step-desc" data-i18n="guide12Text"></p>
+            </div>
+            <div class="guide-step-card" data-slide="guide-13">
+              <div class="guide-step-header">
+                <span class="guide-step-badge">STEP 13</span>
+                <span class="guide-step-title" data-i18n="guide13Title">Step 13</span>
+              </div>
+              <p class="guide-step-desc" data-i18n="guide13Text"></p>
+            </div>
+            <div class="guide-step-card" data-slide="guide-14">
+              <div class="guide-step-header">
+                <span class="guide-step-badge">STEP 14</span>
+                <span class="guide-step-title" data-i18n="guide14Title">Step 14</span>
+              </div>
+              <p class="guide-step-desc" data-i18n="guide14Text"></p>
+            </div>
+            <div class="guide-step-card" data-slide="guide-15">
+              <div class="guide-step-header">
+                <span class="guide-step-badge">STEP 15</span>
+                <span class="guide-step-title" data-i18n="guide15Title">Step 15</span>
+              </div>
+              <p class="guide-step-desc" data-i18n="guide15Text"></p>
+            </div>
+            <div class="guide-step-card" data-slide="guide-16">
+              <div class="guide-step-header">
+                <span class="guide-step-badge">STEP 16</span>
+                <span class="guide-step-title" data-i18n="guide16Title">Step 16</span>
+              </div>
+              <p class="guide-step-desc" data-i18n="guide16Text"></p>
+            </div>
+            <div class="guide-step-card" data-slide="guide-17">
+              <div class="guide-step-header">
+                <span class="guide-step-badge">STEP 17</span>
+                <span class="guide-step-title" data-i18n="guide17Title">Step 17</span>
+              </div>
+              <p class="guide-step-desc" data-i18n="guide17Text"></p>
+            </div>
+            <div class="guide-step-card" data-slide="guide-18">
+              <div class="guide-step-header">
+                <span class="guide-step-badge">STEP 18</span>
+                <span class="guide-step-title" data-i18n="guide18Title">Step 18</span>
+              </div>
+              <p class="guide-step-desc" data-i18n="guide18Text"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =====================================================================
+           PANEL 4: ABOUT / STORY (Философия и архитектура продукта)
+           ===================================================================== -->
+      <div class="panel" id="panel-about">
+        <div class="panel-hero">
+          <span class="panel-eyebrow" data-i18n="ideaLabel">The philosophy</span>
+          <h2 class="panel-title" data-i18n="storyTitle">Calm creative flow. Zero compromise.</h2>
+          <p class="panel-lead" data-i18n="storyLead">A fast, private studio with live Core Image filters, non-destructive versions and your own watermark — no account, no ads, no tracking.</p>
+        </div>
+
+        <div class="panel-body-content" style="padding-top:1.2rem;">
+          <h3 style="font-family:var(--font-serif); font-size:1.15rem; color:var(--text); margin-bottom:0.4rem;" data-i18n="storyCardTitle">About Noir Studio</h3>
+          <p style="font-size:0.84rem; line-height:1.65; color:var(--text-secondary); margin-bottom:1.2rem;" data-i18n="storyText">
+            Noir Studio is an independent photo studio for iPhone and iPad, made by Hakob Ghlijyan. It started with one idea: a calm place to shoot, edit and keep photos with a strong black-and-white look.<br><br>Shoot with a swipe, apply live filters, crop, tune the light and sign your work. Every save is a separate version, so the original stays untouched. Saved photos live in Photos and Collections, where insights show how your library grows.<br><br>Your profile is only a name and a photo to keep your achievements — there is no account. Twelve badges, from Bronze to Gold, reward shooting, editing and organising. Sync through iCloud is optional and uses your own private iCloud.<br><br>Start free with the Original, Noir and Mono filters, crop and up to 50 saved photos. Pro unlocks every filter and tool, Pro accent colours, iCloud sync and unlimited photos — monthly, yearly, lifetime, or a pack of Pro uses with no subscription.
+          </p>
+
+          <!-- 3 Pillars -->
+          <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:0.6rem; margin-bottom:1.5rem;">
+            <div style="background:var(--surface-card); border:1px solid var(--line); border-radius:8px; padding:0.8rem; text-align:center;">
+              <span style="font-family:var(--font-mono); font-size:0.85rem; font-weight:700; color:var(--green); display:block;">01</span>
+              <span style="font-size:0.75rem; font-weight:600; color:var(--text);" data-i18n="pillar1">Shoot &amp; Filter</span>
+            </div>
+            <div style="background:var(--surface-card); border:1px solid var(--line); border-radius:8px; padding:0.8rem; text-align:center;">
+              <span style="font-family:var(--font-mono); font-size:0.85rem; font-weight:700; color:var(--green); display:block;">02</span>
+              <span style="font-size:0.75rem; font-weight:600; color:var(--text);" data-i18n="pillar2">Version &amp; Keep</span>
+            </div>
+            <div style="background:var(--surface-card); border:1px solid var(--line); border-radius:8px; padding:0.8rem; text-align:center;">
+              <span style="font-family:var(--font-mono); font-size:0.85rem; font-weight:700; color:var(--green); display:block;">03</span>
+              <span style="font-size:0.75rem; font-weight:600; color:var(--text);" data-i18n="pillar3">Achieve &amp; Sync</span>
+            </div>
+          </div>
+
+          <!-- Architecture Highlights -->
+          <div style="background:var(--surface-card); border:1px solid var(--line); border-radius:12px; padding:1.2rem; margin-bottom:1.4rem;">
+            <span style="font-family:var(--font-mono); font-size:0.68rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--green); display:block; margin-bottom:0.4rem;" data-i18n="archTitle">Architecture Highlights</span>
+            <h4 style="font-family:var(--font-serif); font-size:1.05rem; color:var(--text); margin-bottom:0.8rem;" data-i18n="archSub">Engineered for iOS &amp; iPadOS 18+</h4>
+
+            <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:0.6rem;">
+              <div style="background:var(--surface2); border:1px solid var(--line); border-radius:8px; padding:0.65rem 0.8rem;">
+                <span style="font-weight:700; font-size:0.78rem; color:var(--text); display:block;" data-i18n="arch1">Core Image filters and a custom camera pipeline</span>
+              </div>
+              <div style="background:var(--surface2); border:1px solid var(--line); border-radius:8px; padding:0.65rem 0.8rem;">
+                <span style="font-weight:700; font-size:0.78rem; color:var(--text); display:block;" data-i18n="arch2">Non-destructive versions</span>
+              </div>
+              <div style="background:var(--surface2); border:1px solid var(--line); border-radius:8px; padding:0.65rem 0.8rem;">
+                <span style="font-weight:700; font-size:0.78rem; color:var(--text); display:block;" data-i18n="arch3">SwiftData with CloudKit private database</span>
+              </div>
+              <div style="background:var(--surface2); border:1px solid var(--line); border-radius:8px; padding:0.65rem 0.8rem;">
+                <span style="font-weight:700; font-size:0.78rem; color:var(--text); display:block;" data-i18n="arch4">StoreKit 2 with Free and Pro, widgets and Control Center</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stats Grid -->
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span class="stat-val" data-i18n="stat1Val">100%</span>
+              <span class="stat-lbl" data-i18n="stat1Lbl">On-Device Native</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val" data-i18n="stat2Val">0</span>
+              <span class="stat-lbl" data-i18n="stat2Lbl">Data Trackers</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val" data-i18n="stat3Val">iCloud</span>
+              <span class="stat-lbl" data-i18n="stat3Lbl">Private SwiftData Sync</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =====================================================================
+           PANEL 5: SUPPORT & FAQ (Поддержка, форма Web3Forms и 9 вопросов)
+           ===================================================================== -->
+      <div class="panel" id="panel-support">
+        <div class="panel-hero">
+          <span class="panel-eyebrow" data-i18n="support">Support</span>
+          <h2 class="panel-title" data-i18n="supportTitle">How can we help?</h2>
+          <p class="panel-lead" data-i18n="supportLead">Send a question, bug report, suggestion, or privacy request. We respond directly by email.</p>
+        </div>
+
+        <div class="panel-body-content" style="padding-top:1.2rem;">
+          <!-- Contact Card -->
+          <div style="background:var(--surface-card); border:1px solid var(--line); border-radius:10px; padding:1.1rem; margin-bottom:1.4rem;">
+            <p style="font-size:0.85rem; font-weight:700; color:var(--text); margin-bottom:0.3rem;" data-i18n="talk">Talk to the developer.</p>
+            <p style="font-size:0.78rem; line-height:1.5; color:var(--text-secondary);" data-i18n="supportContact">
+              Use the form or email <a href="mailto:hakobghlijyan@gmail.com" style="color:var(--green); text-decoration:underline;">hakobghlijyan@gmail.com</a>.
+            </p>
+          </div>
+
+          <!-- Live Web3Forms Form (Keys strictly bound to Noir Studio) -->
+          <form class="support-form" data-contact-form
+                action="https://api.web3forms.com/submit" method="POST"
+                data-subject="[Noir Studio] Support request"
+                data-fallback-email="hakobghlijyan@gmail.com">
+            <input type="hidden" name="access_key" value="dcb5a37e-085c-4e1c-8ebc-bd7e29968098">
+            <input type="hidden" name="from_name" value="Noir Studio Support">
+            <input type="hidden" name="subject" value="[Noir Studio] Support request">
+            <input type="checkbox" name="botcheck" class="hidden" style="display:none;" tabindex="-1" autocomplete="off">
+
+            <div class="form-field">
+              <label data-i18n="supportName">Name</label>
+              <input type="text" name="name" required placeholder="Your name">
+            </div>
+
+            <div class="form-field">
+              <label data-i18n="supportEmail">Email</label>
+              <input type="email" name="email" required placeholder="your.email@example.com">
+            </div>
+
+            <div class="form-field">
+              <label data-i18n="supportMessage">Message</label>
+              <textarea name="message" required placeholder="Describe your question, idea or bug report..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit" data-i18n="supportSend">Send Message &rarr;</button>
+          </form>
+
+          <!-- FAQ Accordions (9 Questions) -->
+          <div class="faq-container">
+            <p style="font-family:var(--font-mono); font-size:0.68rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--green); margin-bottom:0.4rem;" data-i18n="faqTitle">Frequently Asked Questions</p>
+            <details class="faq-card">
+              <summary data-i18n="faq1q">What is Noir Studio?</summary>
+              <div class="faq-body" data-i18n="faq1a">A photo studio for iPhone and iPad: a swipe-to-open camera, live filters, crop, light and colour tools, watermarks, versions, collections, achievements and optional iCloud sync.</div>
+            </details>
+            <details class="faq-card">
+              <summary data-i18n="faq2q">Are my photos ever uploaded to external servers?</summary>
+              <div class="faq-body" data-i18n="faq2a">No. Photos are processed on your device. If you turn on iCloud sync, data goes to your own private iCloud (CloudKit), which the developer cannot access.</div>
+            </details>
+            <details class="faq-card">
+              <summary data-i18n="faq3q">Do I need an account?</summary>
+              <div class="faq-body" data-i18n="faq3a">No. Your profile is just a name and a photo kept on your device (and in your iCloud if you sync). Signing in with Apple is optional and only fills in your details.</div>
+            </details>
+            <details class="faq-card">
+              <summary data-i18n="faq4q">How does non-destructive versioning work?</summary>
+              <div class="faq-body" data-i18n="faq4a">The original is never changed. Each save creates a new version with its filter, crop, adjustments and watermark; you can open, compare and share any version.</div>
+            </details>
+            <details class="faq-card">
+              <summary data-i18n="faq5q">What is free and what is Pro?</summary>
+              <div class="faq-body" data-i18n="faq5a">Free: the camera, Original, Noir and Mono filters, crop and flip, Photos, Collections, widgets, themes and up to 50 saved photos. Pro: every filter, brightness, contrast, saturation, watermark, Pro accent colours, iCloud sync and unlimited photos.</div>
+            </details>
+            <details class="faq-card">
+              <summary data-i18n="faq6q">What are Pro uses?</summary>
+              <div class="faq-body" data-i18n="faq6a">A pack of Pro uses lets you use Pro filters and tools without a subscription: one use is one Pro filter or tool in a saved photo. Packs of 25, 50 and 100 never expire.</div>
+            </details>
+            <details class="faq-card">
+              <summary data-i18n="faq7q">How do I cancel, restore or redeem a code?</summary>
+              <div class="faq-body" data-i18n="faq7a">Cancel in Settings → Apple Account → Subscriptions. Restore purchases and redeem App Store offer codes in the app: Settings → Purchases.</div>
+            </details>
+            <details class="faq-card">
+              <summary data-i18n="faq8q">Which devices and iOS versions are supported?</summary>
+              <div class="faq-body" data-i18n="faq8a">iPhone and iPad with iOS or iPadOS 18.0 or later. The app also runs on Mac with Apple silicon as an iPad app.</div>
+            </details>
+            <details class="faq-card">
+              <summary data-i18n="faq9q">How do I request a feature or report a bug?</summary>
+              <div class="faq-body" data-i18n="faq9a">Write to hakobghlijyan@gmail.com or use the form on this page. Tell us your device, iOS version and what happened.</div>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <!-- =====================================================================
+           PANEL 6: PRIVACY POLICY (15 разделов политики приватности)
+           ===================================================================== -->
+      <div class="panel" id="panel-privacy">
+        <div class="panel-hero">
+          <span class="panel-eyebrow" data-i18n="privacyEyebrow">YOUR PRIVACY MATTERS</span>
+          <h2 class="panel-title" data-i18n="privacyTitle">Your privacy matters</h2>
+          <p class="panel-lead" data-i18n="privacyLead">Last updated: December 2026 · Native iOS 18+ Architecture</p>
+        </div>
+
+        <div class="panel-body-content" style="padding-top:1.2rem;">
+          <div style="background:var(--surface-card); border:1px solid var(--line); border-radius:10px; padding:1.1rem; margin-bottom:1.4rem;">
+            <h4 style="font-size:0.88rem; color:var(--text); margin-bottom:0.4rem;" data-i18n="privacyBannerTitle">Zero Personal Data Collection</h4>
+            <p style="font-size:0.78rem; line-height:1.6; color:var(--text-secondary);" data-i18n="privacyBannerText">
+              Noir Studio has no accounts, no ads, no analytics and no tracking. Your photos, edits and profile stay on your device or in your own iCloud.
+            </p>
+          </div>
+
+          <div class="faq-container policy-container">
+            <details class="faq-card policy-card">
+              <summary data-i18n="policyTitle1">1. Summary</summary>
+              <div class="faq-body" data-i18n="policyBody1">Noir Studio has no accounts, no ads, no analytics and no tracking. Your photos, edits and profile stay on your device or in your own iCloud.</div>
+            </details>
+            <details class="faq-card policy-card">
+              <summary data-i18n="policyTitle2">2. Who We Are</summary>
+              <div class="faq-body" data-i18n="policyBody2">Noir Studio is made by Hakob Ghlijyan, an independent developer. Contact: hakobghlijyan@gmail.com.</div>
+            </details>
+            <details class="faq-card policy-card">
+              <summary data-i18n="policyTitle3">3. What the App Stores</summary>
+              <div class="faq-body" data-i18n="policyBody3">On your device: photos you save, their versions and edits, your profile (name, nickname, photo, optional e-mail from Sign in with Apple), achievements, settings and a purchase-status cache in the Keychain. The developer receives none of it.</div>
+            </details>
+            <details class="faq-card policy-card">
+              <summary data-i18n="policyTitle4">4. iCloud</summary>
+              <div class="faq-body" data-i18n="policyBody4">If you choose iCloud, this data syncs through your private CloudKit database. It is tied to your Apple Account and is not accessible to the developer.</div>
+            </details>
+            <details class="faq-card policy-card">
+              <summary data-i18n="policyTitle5">5. Camera and Photos</summary>
+              <div class="faq-body" data-i18n="policyBody5">The camera is used only to take the photos you choose to take. Photos access is used to import the photos you pick and to save your edits. Both are optional and can be changed in Settings.</div>
+            </details>
+            <details class="faq-card policy-card">
+              <summary data-i18n="policyTitle6">6. Location</summary>
+              <div class="faq-body" data-i18n="policyBody6">If a photo has location data, the app can show it in Info and in a watermark. Place names are looked up through Apple’s geocoding service. Location is never sent to the developer.</div>
+            </details>
+            <details class="faq-card policy-card">
+              <summary data-i18n="policyTitle7">7. Notifications</summary>
+              <div class="faq-body" data-i18n="policyBody7">The app can send one local reminder before a free trial ends. It is created on your device and can be turned off in Settings.</div>
+            </details>
+            <details class="faq-card policy-card">
+              <summary data-i18n="policyTitle8">8. Purchases</summary>
+              <div class="faq-body" data-i18n="policyBody8">Payments are handled by Apple. The app only learns whether you have Pro and keeps the balance of your Pro uses in the Keychain on your device.</div>
+            </details>
+            <details class="faq-card policy-card">
+              <summary data-i18n="policyTitle9">9. What We Do NOT Do</summary>
+              <div class="faq-body" data-i18n="policyBody9">No tracking, no advertising, no third-party analytics or SDKs, no selling or sharing of data, no profiling.</div>
+            </details>
+            <details class="faq-card policy-card">
+              <summary data-i18n="policyTitle10">10. Diagnostic Logs</summary>
+              <div class="faq-body" data-i18n="policyBody10">Logs stay on your device and contain no personal data or secrets. Nothing is uploaded.</div>
+            </details>
+            <details class="faq-card policy-card">
+              <summary data-i18n="policyTitle11">11. Data Export and Deletion</summary>
+              <div class="faq-body" data-i18n="policyBody11">Export and share keep your photo data. Recently Deleted keeps removed photos for 3 days. In Settings you can delete all data or reset preferences, and in Profile you can reset your profile.</div>
+            </details>
+            <details class="faq-card policy-card">
+              <summary data-i18n="policyTitle12">12. Children</summary>
+              <div class="faq-body" data-i18n="policyBody12">The app does not knowingly collect data from anyone, including children.</div>
+            </details>
+            <details class="faq-card policy-card">
+              <summary data-i18n="policyTitle13">13. Security</summary>
+              <div class="faq-body" data-i18n="policyBody13">Data stays in the app sandbox, the Keychain and your private iCloud, protected by Apple’s security.</div>
+            </details>
+            <details class="faq-card policy-card">
+              <summary data-i18n="policyTitle14">14. This Website</summary>
+              <div class="faq-body" data-i18n="policyBody14">This site is static. It has no tracking cookies and no analytics.</div>
+            </details>
+            <details class="faq-card policy-card">
+              <summary data-i18n="policyTitle15">15. Contact</summary>
+              <div class="faq-body" data-i18n="policyBody15">Questions about privacy: hakobghlijyan@gmail.com.</div>
+            </details>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Divider / Разделитель между левой панелью и правым холстом -->
+    <div class="split-divider"></div>
+
+    <!-- =========================================================================
+       RIGHT SIDE: Visual Canvas Showcase (Динамический интерактивный холст)
+       ========================================================================= -->
+    <div class="canvas-side">
+
+      <!-- Clean Initial Placeholder -->
+      <div class="canvas-placeholder" id="placeholder">
+        <div class="placeholder-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4m-10-10h4m12 0h4m-3.3-6.7-2.8 2.8m-5.8 5.8-2.8 2.8m0-11.3 2.8 2.8m5.8 5.8 2.8 2.8"/></svg>
+        </div>
+        <span class="placeholder-label" data-i18n="hoverInspect">Hover module to inspect</span>
+      </div>
+
+      <!-- Features Canvas Slides (7 Onboarding Screens) -->
+      <!-- Feature 01: Shoot with a swipe -->
+      <div class="canvas-image" data-slide="feat-1">
+        <img src="images/site%20media/features/Noir%20Onboarding%201.png" alt="Shoot with a swipe" loading="eager">
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="feat1Title">Shoot with a swipe</div>
+          <div class="canvas-caption-sub" data-i18n="feat1Sub"></div>
+        </div>
+      </div>
+      <!-- Feature 02: Everything for your photo -->
+      <div class="canvas-image" data-slide="feat-2">
+        <img src="images/site%20media/features/Noir%20Onboarding%202.png" alt="Everything for your photo" loading="eager">
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="feat2Title">Everything for your photo</div>
+          <div class="canvas-caption-sub" data-i18n="feat2Sub"></div>
+        </div>
+      </div>
+      <!-- Feature 03: Your photo library -->
+      <div class="canvas-image" data-slide="feat-3">
+        <img src="images/site%20media/features/Noir%20Onboarding%203.png" alt="Your photo library" loading="eager">
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="feat3Title">Your photo library</div>
+          <div class="canvas-caption-sub" data-i18n="feat3Sub"></div>
+        </div>
+      </div>
+      <!-- Feature 04: Profile and achievements -->
+      <div class="canvas-image" data-slide="feat-4">
+        <img src="images/site%20media/features/Noir%20Onboarding%204.png" alt="Profile and achievements" loading="eager">
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="feat4Title">Profile and achievements</div>
+          <div class="canvas-caption-sub" data-i18n="feat4Sub"></div>
+        </div>
+      </div>
+      <!-- Feature 05: Keep it in iCloud -->
+      <div class="canvas-image" data-slide="feat-5">
+        <img src="images/site%20media/features/Noir%20Onboarding%205.png" alt="Keep it in iCloud" loading="eager">
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="feat5Title">Keep it in iCloud</div>
+          <div class="canvas-caption-sub" data-i18n="feat5Sub"></div>
+        </div>
+      </div>
+      <!-- Feature 06: Free and Pro -->
+      <div class="canvas-image" data-slide="feat-6">
+        <img src="images/site%20media/features/Noir%20Onboarding%206.png" alt="Free and Pro" loading="eager">
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="feat6Title">Free and Pro</div>
+          <div class="canvas-caption-sub" data-i18n="feat6Sub"></div>
+        </div>
+      </div>
+      <!-- Feature 07: Settings and shortcuts -->
+      <div class="canvas-image" data-slide="feat-7">
+        <img src="images/site%20media/features/Noir%20Onboarding%207.png" alt="Settings and shortcuts" loading="eager">
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="feat7Title">Settings and shortcuts</div>
+          <div class="canvas-caption-sub" data-i18n="feat7Sub"></div>
+        </div>
+      </div>
+
+      <!-- Achievements Canvas Slides (12 Badges, 2x2 Grid) -->
+      <!-- Achievement 01: Collector (2x2 Grid) -->
+      <div class="canvas-image canvas-achievement" data-slide="ach-1">
+        <div class="canvas-achievement-grid">
+          <div class="canvas-ach-card is-locked">
+            <img src="assets/achievements/01_Collector_Level_0.png" alt="Collector Locked" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl0">Locked</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="assets/achievements/01_Collector_Level_1.png" alt="Collector Bronze" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl1">Bronze</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="assets/achievements/01_Collector_Level_2.png" alt="Collector Silver" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl2">Silver</span>
+          </div>
+          <div class="canvas-ach-card is-gold">
+            <img src="assets/achievements/01_Collector_Level_3.png" alt="Collector Gold" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl3">Gold</span>
+          </div>
+        </div>
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="ach1Title">Collector</div>
+          <div class="canvas-caption-sub" data-i18n="ach1Desc">Save edited photos to grow your black-and-white collection.</div>
+        </div>
+      </div>
+      <!-- Achievement 02: Curator (2x2 Grid) -->
+      <div class="canvas-image canvas-achievement" data-slide="ach-2">
+        <div class="canvas-achievement-grid">
+          <div class="canvas-ach-card is-locked">
+            <img src="assets/achievements/02_Curator_Level_0.png" alt="Curator Locked" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl0">Locked</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="assets/achievements/02_Curator_Level_1.png" alt="Curator Bronze" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl1">Bronze</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="assets/achievements/02_Curator_Level_2.png" alt="Curator Silver" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl2">Silver</span>
+          </div>
+          <div class="canvas-ach-card is-gold">
+            <img src="assets/achievements/02_Curator_Level_3.png" alt="Curator Gold" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl3">Gold</span>
+          </div>
+        </div>
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="ach2Title">Curator</div>
+          <div class="canvas-caption-sub" data-i18n="ach2Desc">Organise your shots into albums and keep your library tidy.</div>
+        </div>
+      </div>
+      <!-- Achievement 03: Favorites (2x2 Grid) -->
+      <div class="canvas-image canvas-achievement" data-slide="ach-3">
+        <div class="canvas-achievement-grid">
+          <div class="canvas-ach-card is-locked">
+            <img src="assets/achievements/03_Favorites_Level_0.png" alt="Favorites Locked" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl0">Locked</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="assets/achievements/03_Favorites_Level_1.png" alt="Favorites Bronze" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl1">Bronze</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="assets/achievements/03_Favorites_Level_1-1.png" alt="Favorites Silver" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl2">Silver</span>
+          </div>
+          <div class="canvas-ach-card is-gold">
+            <img src="assets/achievements/03_Favorites_Level_3.png" alt="Favorites Gold" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl3">Gold</span>
+          </div>
+        </div>
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="ach3Title">Favorites</div>
+          <div class="canvas-caption-sub" data-i18n="ach3Desc">Mark your best monochrome frames as favorites.</div>
+        </div>
+      </div>
+      <!-- Achievement 04: Veteran (2x2 Grid) -->
+      <div class="canvas-image canvas-achievement" data-slide="ach-4">
+        <div class="canvas-achievement-grid">
+          <div class="canvas-ach-card is-locked">
+            <img src="assets/achievements/04_Veteran_Level_0.png" alt="Veteran Locked" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl0">Locked</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="assets/achievements/04_Veteran_Level_1.png" alt="Veteran Bronze" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl1">Bronze</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="assets/achievements/04_Veteran_Level_2.png" alt="Veteran Silver" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl2">Silver</span>
+          </div>
+          <div class="canvas-ach-card is-gold">
+            <img src="assets/achievements/04_Veteran_Level_3.png" alt="Veteran Gold" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl3">Gold</span>
+          </div>
+        </div>
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="ach4Title">Veteran</div>
+          <div class="canvas-caption-sub" data-i18n="ach4Desc">Keep creating and editing across multiple sessions over time.</div>
+        </div>
+      </div>
+      <!-- Achievement 05: Retoucher (2x2 Grid) -->
+      <div class="canvas-image canvas-achievement" data-slide="ach-5">
+        <div class="canvas-achievement-grid">
+          <div class="canvas-ach-card is-locked">
+            <img src="assets/achievements/05_Retoucher_Level_0.png" alt="Retoucher Locked" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl0">Locked</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="assets/achievements/05_Retoucher_Level_1.png" alt="Retoucher Bronze" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl1">Bronze</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="assets/achievements/05_Retoucher_Level_2.png" alt="Retoucher Silver" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl2">Silver</span>
+          </div>
+          <div class="canvas-ach-card is-gold">
+            <img src="assets/achievements/05_Retoucher_Level_3.png" alt="Retoucher Gold" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl3">Gold</span>
+          </div>
+        </div>
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="ach5Title">Retoucher</div>
+          <div class="canvas-caption-sub" data-i18n="ach5Desc">Fine-tune brightness, contrast and tone across your edits.</div>
+        </div>
+      </div>
+      <!-- Achievement 06: Explorer (2x2 Grid) -->
+      <div class="canvas-image canvas-achievement" data-slide="ach-6">
+        <div class="canvas-achievement-grid">
+          <div class="canvas-ach-card is-locked">
+            <img src="assets/achievements/06_Explorer_Level_0.png" alt="Explorer Locked" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl0">Locked</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="assets/achievements/06_Explorer_Level_1.png" alt="Explorer Bronze" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl1">Bronze</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="assets/achievements/06_Explorer_Level_2.png" alt="Explorer Silver" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl2">Silver</span>
+          </div>
+          <div class="canvas-ach-card is-gold">
+            <img src="assets/achievements/06_Explorer_Level_3.png" alt="Explorer Gold" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl3">Gold</span>
+          </div>
+        </div>
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="ach6Title">Explorer</div>
+          <div class="canvas-caption-sub" data-i18n="ach6Desc">Try different Core Image filters from Noir and Mono to Chrome.</div>
+        </div>
+      </div>
+      <!-- Achievement 07: Signature (2x2 Grid) -->
+      <div class="canvas-image canvas-achievement" data-slide="ach-7">
+        <div class="canvas-achievement-grid">
+          <div class="canvas-ach-card is-locked">
+            <img src="assets/achievements/07_Signature_Level_0.png" alt="Signature Locked" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl0">Locked</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="assets/achievements/07_Signature_Level_1.png" alt="Signature Bronze" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl1">Bronze</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="assets/achievements/07_Signature_Level_2.png" alt="Signature Silver" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl2">Silver</span>
+          </div>
+          <div class="canvas-ach-card is-gold">
+            <img src="assets/achievements/07_Signature_Level_3.png" alt="Signature Gold" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl3">Gold</span>
+          </div>
+        </div>
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="ach7Title">Signature</div>
+          <div class="canvas-caption-sub" data-i18n="ach7Desc">Stamp your photos with camera metadata, location or signature.</div>
+        </div>
+      </div>
+      <!-- Achievement 08: Composition (2x2 Grid) -->
+      <div class="canvas-image canvas-achievement" data-slide="ach-8">
+        <div class="canvas-achievement-grid">
+          <div class="canvas-ach-card is-locked">
+            <img src="assets/achievements/08_Composition_Level_0.png" alt="Composition Locked" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl0">Locked</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="assets/achievements/08_Composition_Level_1.png" alt="Composition Bronze" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl1">Bronze</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="assets/achievements/08_Composition_Level_2.png" alt="Composition Silver" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl2">Silver</span>
+          </div>
+          <div class="canvas-ach-card is-gold">
+            <img src="assets/achievements/08_Composition_Level_3.png" alt="Composition Gold" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl3">Gold</span>
+          </div>
+        </div>
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="ach8Title">Composition</div>
+          <div class="canvas-caption-sub" data-i18n="ach8Desc">Crop, rotate and mirror frames with precision aspect ratios.</div>
+        </div>
+      </div>
+      <!-- Achievement 09: Photographer (2x2 Grid) -->
+      <div class="canvas-image canvas-achievement" data-slide="ach-9">
+        <div class="canvas-achievement-grid">
+          <div class="canvas-ach-card is-locked">
+            <img src="assets/achievements/09_Photographer_Level_0.png" alt="Photographer Locked" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl0">Locked</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="assets/achievements/09_Photographer_Level_1.png" alt="Photographer Bronze" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl1">Bronze</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="assets/achievements/09_Photographer_Level_2.png" alt="Photographer Silver" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl2">Silver</span>
+          </div>
+          <div class="canvas-ach-card is-gold">
+            <img src="assets/achievements/09_Photographer_Level_3.png" alt="Photographer Gold" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl3">Gold</span>
+          </div>
+        </div>
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="ach9Title">Photographer</div>
+          <div class="canvas-caption-sub" data-i18n="ach9Desc">Capture shots straight through the swipe-to-open camera.</div>
+        </div>
+      </div>
+      <!-- Achievement 10: Streak (2x2 Grid) -->
+      <div class="canvas-image canvas-achievement" data-slide="ach-10">
+        <div class="canvas-achievement-grid">
+          <div class="canvas-ach-card is-locked">
+            <img src="assets/achievements/10_Streak_Level_0.png" alt="Streak Locked" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl0">Locked</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="assets/achievements/10_Streak_Level_1.png" alt="Streak Bronze" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl1">Bronze</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="assets/achievements/10_Streak_Level_2.png" alt="Streak Silver" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl2">Silver</span>
+          </div>
+          <div class="canvas-ach-card is-gold">
+            <img src="assets/achievements/10_Streak_Level_3.png" alt="Streak Gold" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl3">Gold</span>
+          </div>
+        </div>
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="ach10Title">Streak</div>
+          <div class="canvas-caption-sub" data-i18n="ach10Desc">Stay consistent with daily shooting and editing streaks.</div>
+        </div>
+      </div>
+      <!-- Achievement 11: Night Owl (2x2 Grid) -->
+      <div class="canvas-image canvas-achievement" data-slide="ach-11">
+        <div class="canvas-achievement-grid">
+          <div class="canvas-ach-card is-locked">
+            <img src="assets/achievements/11_Night_Owl_Level_0.png" alt="Night Owl Locked" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl0">Locked</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="assets/achievements/11_Night_Owl_Level_1.png" alt="Night Owl Bronze" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl1">Bronze</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="assets/achievements/11_Night_Owl_Level_2.png" alt="Night Owl Silver" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl2">Silver</span>
+          </div>
+          <div class="canvas-ach-card is-gold">
+            <img src="assets/achievements/11_Night_Owl_Level_3.png" alt="Night Owl Gold" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl3">Gold</span>
+          </div>
+        </div>
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="ach11Title">Night Owl</div>
+          <div class="canvas-caption-sub" data-i18n="ach11Desc">Create and edit atmospheric monochrome shots late at night.</div>
+        </div>
+      </div>
+      <!-- Achievement 12: Supporter (2x2 Grid) -->
+      <div class="canvas-image canvas-achievement" data-slide="ach-12">
+        <div class="canvas-achievement-grid">
+          <div class="canvas-ach-card is-locked">
+            <img src="assets/achievements/12_Supporter_Level_0.png" alt="Supporter Locked" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl0">Locked</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="assets/achievements/12_Supporter_Level_1.png" alt="Supporter Bronze" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl1">Bronze</span>
+          </div>
+          <div class="canvas-ach-card">
+            <img src="assets/achievements/12_Supporter_Level_2.png" alt="Supporter Silver" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl2">Silver</span>
+          </div>
+          <div class="canvas-ach-card is-gold">
+            <img src="assets/achievements/12_Supporter_Level_3.png" alt="Supporter Gold" loading="lazy">
+            <span class="canvas-ach-lvl" data-i18n="lvl3">Gold</span>
+          </div>
+        </div>
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="ach12Title">Supporter</div>
+          <div class="canvas-caption-sub" data-i18n="ach12Desc">Support independent development of Noir Studio.</div>
+        </div>
+      </div>
+
+      <!-- Screens Canvas Slides (24 Device Mockups: Duo, iPhone, iPad) -->
+      <div class="canvas-image" data-slide="duo-1">
+        <img src="images/site%20media/device/iPhone%20Duo/duo1ai-store-black.png" alt="Calm black-and-white studio — iPhone Duo" loading="lazy">
+        <div class="canvas-caption"><div class="canvas-caption-title">Calm black-and-white studio</div><div class="canvas-caption-sub">iPhone Duo · Noir Editor &middot; Noir Studio</div></div>
+      </div>
+      <div class="canvas-image" data-slide="duo-2">
+        <img src="images/site%20media/device/iPhone%20Duo/duo2ai-store-black.png" alt="Shoot with a swipe — iPhone Duo" loading="lazy">
+        <div class="canvas-caption"><div class="canvas-caption-title">Shoot with a swipe</div><div class="canvas-caption-sub">iPhone Duo · Camera &middot; Noir Studio</div></div>
+      </div>
+      <div class="canvas-image" data-slide="duo-3">
+        <img src="images/site%20media/device/iPhone%20Duo/duo3ai-store-black.png" alt="Filters with live preview — iPhone Duo" loading="lazy">
+        <div class="canvas-caption"><div class="canvas-caption-title">Filters with live preview</div><div class="canvas-caption-sub">iPhone Duo · Core Image &middot; Noir Studio</div></div>
+      </div>
+      <div class="canvas-image" data-slide="duo-4">
+        <img src="images/site%20media/device/iPhone%20Duo/duo4ai-store-black.png" alt="Crop, rotate, mirror — iPhone Duo" loading="lazy">
+        <div class="canvas-caption"><div class="canvas-caption-title">Crop, rotate, mirror</div><div class="canvas-caption-sub">iPhone Duo · Precision &middot; Noir Studio</div></div>
+      </div>
+      <div class="canvas-image" data-slide="duo-5">
+        <img src="images/site%20media/device/iPhone%20Duo/duo5ai-store-black.png" alt="Light, colour &amp; your signature — iPhone Duo" loading="lazy">
+        <div class="canvas-caption"><div class="canvas-caption-title">Light, colour &amp; your signature</div><div class="canvas-caption-sub">iPhone Duo · Watermark &middot; Noir Studio</div></div>
+      </div>
+      <div class="canvas-image" data-slide="duo-6">
+        <img src="images/site%20media/device/iPhone%20Duo/duo6ai-store-black.png" alt="Every edit is a version — iPhone Duo" loading="lazy">
+        <div class="canvas-caption"><div class="canvas-caption-title">Every edit is a version</div><div class="canvas-caption-sub">iPhone Duo · Versions &middot; Noir Studio</div></div>
+      </div>
+      <div class="canvas-image" data-slide="duo-7">
+        <img src="images/site%20media/device/iPhone%20Duo/duo7ai-store-black.png" alt="See your library grow — iPhone Duo" loading="lazy">
+        <div class="canvas-caption"><div class="canvas-caption-title">See your library grow</div><div class="canvas-caption-sub">iPhone Duo · Collections &middot; Noir Studio</div></div>
+      </div>
+      <div class="canvas-image" data-slide="duo-8">
+        <img src="images/site%20media/device/iPhone%20Duo/duo8ai-store-black.png" alt="Collect 12 achievements — iPhone Duo" loading="lazy">
+        <div class="canvas-caption"><div class="canvas-caption-title">Collect 12 achievements</div><div class="canvas-caption-sub">iPhone Duo · Achievements &middot; Noir Studio</div></div>
+      </div>
+      <div class="canvas-image" data-slide="iphone-1">
+        <img src="images/site%20media/device/iPhone%2018%20Pro%20Max/p1ai-store-black.png" alt="Calm black-and-white studio — iPhone 18 Pro Max" loading="lazy">
+        <div class="canvas-caption"><div class="canvas-caption-title">Calm black-and-white studio</div><div class="canvas-caption-sub">iPhone 18 Pro Max · Noir Editor &middot; Noir Studio</div></div>
+      </div>
+      <div class="canvas-image" data-slide="iphone-2">
+        <img src="images/site%20media/device/iPhone%2018%20Pro%20Max/p2ai-store-black.png" alt="Shoot with a swipe — iPhone 18 Pro Max" loading="lazy">
+        <div class="canvas-caption"><div class="canvas-caption-title">Shoot with a swipe</div><div class="canvas-caption-sub">iPhone 18 Pro Max · Camera &middot; Noir Studio</div></div>
+      </div>
+      <div class="canvas-image" data-slide="iphone-3">
+        <img src="images/site%20media/device/iPhone%2018%20Pro%20Max/p3ai-store-black.png" alt="Filters with live preview — iPhone 18 Pro Max" loading="lazy">
+        <div class="canvas-caption"><div class="canvas-caption-title">Filters with live preview</div><div class="canvas-caption-sub">iPhone 18 Pro Max · Core Image &middot; Noir Studio</div></div>
+      </div>
+      <div class="canvas-image" data-slide="iphone-4">
+        <img src="images/site%20media/device/iPhone%2018%20Pro%20Max/p4ai-store-black.png" alt="Crop, rotate, mirror — iPhone 18 Pro Max" loading="lazy">
+        <div class="canvas-caption"><div class="canvas-caption-title">Crop, rotate, mirror</div><div class="canvas-caption-sub">iPhone 18 Pro Max · Precision &middot; Noir Studio</div></div>
+      </div>
+      <div class="canvas-image" data-slide="iphone-5">
+        <img src="images/site%20media/device/iPhone%2018%20Pro%20Max/p5ai-store-black.png" alt="Light, colour &amp; your signature — iPhone 18 Pro Max" loading="lazy">
+        <div class="canvas-caption"><div class="canvas-caption-title">Light, colour &amp; your signature</div><div class="canvas-caption-sub">iPhone 18 Pro Max · Watermark &middot; Noir Studio</div></div>
+      </div>
+      <div class="canvas-image" data-slide="iphone-6">
+        <img src="images/site%20media/device/iPhone%2018%20Pro%20Max/p6ai-store-black.png" alt="Every edit is a version — iPhone 18 Pro Max" loading="lazy">
+        <div class="canvas-caption"><div class="canvas-caption-title">Every edit is a version</div><div class="canvas-caption-sub">iPhone 18 Pro Max · Versions &middot; Noir Studio</div></div>
+      </div>
+      <div class="canvas-image" data-slide="iphone-7">
+        <img src="images/site%20media/device/iPhone%2018%20Pro%20Max/p7ai-store-black.png" alt="See your library grow — iPhone 18 Pro Max" loading="lazy">
+        <div class="canvas-caption"><div class="canvas-caption-title">See your library grow</div><div class="canvas-caption-sub">iPhone 18 Pro Max · Collections &middot; Noir Studio</div></div>
+      </div>
+      <div class="canvas-image" data-slide="iphone-8">
+        <img src="images/site%20media/device/iPhone%2018%20Pro%20Max/p8ai-store-black.png" alt="Collect 12 achievements — iPhone 18 Pro Max" loading="lazy">
+        <div class="canvas-caption"><div class="canvas-caption-title">Collect 12 achievements</div><div class="canvas-caption-sub">iPhone 18 Pro Max · Achievements &middot; Noir Studio</div></div>
+      </div>
+      <div class="canvas-image" data-slide="pad-1">
+        <img src="images/site%20media/device/iPad%20Pro/pad1ai-store-black.png" alt="Calm black-and-white studio — iPad Pro" loading="lazy">
+        <div class="canvas-caption"><div class="canvas-caption-title">Calm black-and-white studio</div><div class="canvas-caption-sub">iPad Pro · Noir Editor &middot; Noir Studio</div></div>
+      </div>
+      <div class="canvas-image" data-slide="pad-2">
+        <img src="images/site%20media/device/iPad%20Pro/pad2ai-store-black.png" alt="Shoot with a swipe — iPad Pro" loading="lazy">
+        <div class="canvas-caption"><div class="canvas-caption-title">Shoot with a swipe</div><div class="canvas-caption-sub">iPad Pro · Camera &middot; Noir Studio</div></div>
+      </div>
+      <div class="canvas-image" data-slide="pad-3">
+        <img src="images/site%20media/device/iPad%20Pro/pad3ai-store-black.png" alt="Filters with live preview — iPad Pro" loading="lazy">
+        <div class="canvas-caption"><div class="canvas-caption-title">Filters with live preview</div><div class="canvas-caption-sub">iPad Pro · Core Image &middot; Noir Studio</div></div>
+      </div>
+      <div class="canvas-image" data-slide="pad-4">
+        <img src="images/site%20media/device/iPad%20Pro/pad4ai-store-black.png" alt="Crop, rotate, mirror — iPad Pro" loading="lazy">
+        <div class="canvas-caption"><div class="canvas-caption-title">Crop, rotate, mirror</div><div class="canvas-caption-sub">iPad Pro · Precision &middot; Noir Studio</div></div>
+      </div>
+      <div class="canvas-image" data-slide="pad-5">
+        <img src="images/site%20media/device/iPad%20Pro/pad5ai-store-black.png" alt="Light, colour &amp; your signature — iPad Pro" loading="lazy">
+        <div class="canvas-caption"><div class="canvas-caption-title">Light, colour &amp; your signature</div><div class="canvas-caption-sub">iPad Pro · Watermark &middot; Noir Studio</div></div>
+      </div>
+      <div class="canvas-image" data-slide="pad-6">
+        <img src="images/site%20media/device/iPad%20Pro/pad6ai-store-black.png" alt="Every edit is a version — iPad Pro" loading="lazy">
+        <div class="canvas-caption"><div class="canvas-caption-title">Every edit is a version</div><div class="canvas-caption-sub">iPad Pro · Versions &middot; Noir Studio</div></div>
+      </div>
+      <div class="canvas-image" data-slide="pad-7">
+        <img src="images/site%20media/device/iPad%20Pro/pad7ai-store-black.png" alt="See your library grow — iPad Pro" loading="lazy">
+        <div class="canvas-caption"><div class="canvas-caption-title">See your library grow</div><div class="canvas-caption-sub">iPad Pro · Collections &middot; Noir Studio</div></div>
+      </div>
+      <div class="canvas-image" data-slide="pad-8">
+        <img src="images/site%20media/device/iPad%20Pro/pad8ai-store-black.png" alt="Collect 12 achievements — iPad Pro" loading="lazy">
+        <div class="canvas-caption"><div class="canvas-caption-title">Collect 12 achievements</div><div class="canvas-caption-sub">iPad Pro · Achievements &middot; Noir Studio</div></div>
+      </div>
+
+      <!-- Overview Guide Canvas Slides (18 Full Guide Screens) -->
+      <div class="canvas-image" data-slide="guide-1">
+        <img src="images/site%20media/overview/Noir%20Guide%201.png" alt="Guide Step 1" loading="lazy">
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="guide1Title">Step 1</div>
+          <div class="canvas-caption-sub" data-i18n="guide1Text"></div>
+        </div>
+      </div>
+      <div class="canvas-image" data-slide="guide-2">
+        <img src="images/site%20media/overview/Noir%20Guide%202.png" alt="Guide Step 2" loading="lazy">
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="guide2Title">Step 2</div>
+          <div class="canvas-caption-sub" data-i18n="guide2Text"></div>
+        </div>
+      </div>
+      <div class="canvas-image" data-slide="guide-3">
+        <img src="images/site%20media/overview/Noir%20Guide%203.png" alt="Guide Step 3" loading="lazy">
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="guide3Title">Step 3</div>
+          <div class="canvas-caption-sub" data-i18n="guide3Text"></div>
+        </div>
+      </div>
+      <div class="canvas-image" data-slide="guide-4">
+        <img src="images/site%20media/overview/Noir%20Guide%204.png" alt="Guide Step 4" loading="lazy">
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="guide4Title">Step 4</div>
+          <div class="canvas-caption-sub" data-i18n="guide4Text"></div>
+        </div>
+      </div>
+      <div class="canvas-image" data-slide="guide-5">
+        <img src="images/site%20media/overview/Noir%20Guide%205.png" alt="Guide Step 5" loading="lazy">
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="guide5Title">Step 5</div>
+          <div class="canvas-caption-sub" data-i18n="guide5Text"></div>
+        </div>
+      </div>
+      <div class="canvas-image" data-slide="guide-6">
+        <img src="images/site%20media/overview/Noir%20Guide%206.png" alt="Guide Step 6" loading="lazy">
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="guide6Title">Step 6</div>
+          <div class="canvas-caption-sub" data-i18n="guide6Text"></div>
+        </div>
+      </div>
+      <div class="canvas-image" data-slide="guide-7">
+        <img src="images/site%20media/overview/Noir%20Guide%207.png" alt="Guide Step 7" loading="lazy">
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="guide7Title">Step 7</div>
+          <div class="canvas-caption-sub" data-i18n="guide7Text"></div>
+        </div>
+      </div>
+      <div class="canvas-image" data-slide="guide-8">
+        <img src="images/site%20media/overview/Noir%20Guide%208.png" alt="Guide Step 8" loading="lazy">
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="guide8Title">Step 8</div>
+          <div class="canvas-caption-sub" data-i18n="guide8Text"></div>
+        </div>
+      </div>
+      <div class="canvas-image" data-slide="guide-9">
+        <img src="images/site%20media/overview/Noir%20Guide%209.png" alt="Guide Step 9" loading="lazy">
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="guide9Title">Step 9</div>
+          <div class="canvas-caption-sub" data-i18n="guide9Text"></div>
+        </div>
+      </div>
+      <div class="canvas-image" data-slide="guide-10">
+        <img src="images/site%20media/overview/Noir%20Guide%2010.png" alt="Guide Step 10" loading="lazy">
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="guide10Title">Step 10</div>
+          <div class="canvas-caption-sub" data-i18n="guide10Text"></div>
+        </div>
+      </div>
+      <div class="canvas-image" data-slide="guide-11">
+        <img src="images/site%20media/overview/Noir%20Guide%2011.png" alt="Guide Step 11" loading="lazy">
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="guide11Title">Step 11</div>
+          <div class="canvas-caption-sub" data-i18n="guide11Text"></div>
+        </div>
+      </div>
+      <div class="canvas-image" data-slide="guide-12">
+        <img src="images/site%20media/overview/Noir%20Guide%2012.png" alt="Guide Step 12" loading="lazy">
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="guide12Title">Step 12</div>
+          <div class="canvas-caption-sub" data-i18n="guide12Text"></div>
+        </div>
+      </div>
+      <div class="canvas-image" data-slide="guide-13">
+        <img src="images/site%20media/overview/Noir%20Guide%2013.png" alt="Guide Step 13" loading="lazy">
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="guide13Title">Step 13</div>
+          <div class="canvas-caption-sub" data-i18n="guide13Text"></div>
+        </div>
+      </div>
+      <div class="canvas-image" data-slide="guide-14">
+        <img src="images/site%20media/overview/Noir%20Guide%2014.png" alt="Guide Step 14" loading="lazy">
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="guide14Title">Step 14</div>
+          <div class="canvas-caption-sub" data-i18n="guide14Text"></div>
+        </div>
+      </div>
+      <div class="canvas-image" data-slide="guide-15">
+        <img src="images/site%20media/overview/Noir%20Guide%2015.png" alt="Guide Step 15" loading="lazy">
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="guide15Title">Step 15</div>
+          <div class="canvas-caption-sub" data-i18n="guide15Text"></div>
+        </div>
+      </div>
+      <div class="canvas-image" data-slide="guide-16">
+        <img src="images/site%20media/overview/Noir%20Guide%2016.png" alt="Guide Step 16" loading="lazy">
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="guide16Title">Step 16</div>
+          <div class="canvas-caption-sub" data-i18n="guide16Text"></div>
+        </div>
+      </div>
+      <div class="canvas-image" data-slide="guide-17">
+        <img src="images/site%20media/overview/Noir%20Guide%2017.png" alt="Guide Step 17" loading="lazy">
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="guide17Title">Step 17</div>
+          <div class="canvas-caption-sub" data-i18n="guide17Text"></div>
+        </div>
+      </div>
+      <div class="canvas-image" data-slide="guide-18">
+        <img src="images/site%20media/overview/Noir%20Guide%2018.png" alt="Guide Step 18" loading="lazy">
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="guide18Title">Step 18</div>
+          <div class="canvas-caption-sub" data-i18n="guide18Text"></div>
+        </div>
+      </div>
+
+      <!-- Context Showcases for Panels (About, Support, Privacy) -->
+      <div class="canvas-context" data-context="about">
+        <img src="images/site%20media/cover.png" alt="Noir Studio Ecosystem" loading="lazy">
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="canvasAboutTitle">Noir Studio Ecosystem</div>
+          <div class="canvas-caption-sub" data-i18n="canvasAboutSub">iPhone &amp; iPad Native Architecture &middot; Black-and-White Studio</div>
+        </div>
+      </div>
+
+      <div class="canvas-context" data-context="support">
+        <img src="images/site%20media/cover.png" alt="Direct Support" loading="lazy">
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="canvasSupportTitle">Support &amp; User Inquiries</div>
+          <div class="canvas-caption-sub" data-i18n="canvasSupportSub">Direct developer assistance &middot; hakobghlijyan@gmail.com</div>
+        </div>
+      </div>
+
+      <div class="canvas-context" data-context="privacy">
+        <img src="images/site%20media/cover.png" alt="Privacy Architecture" loading="lazy">
+        <div class="canvas-caption">
+          <div class="canvas-caption-title" data-i18n="canvasPrivacyTitle">100% On-Device Native Privacy</div>
+          <div class="canvas-caption-sub" data-i18n="canvasPrivacySub">Zero data tracking &middot; Zero telemetry &middot; SwiftData &amp; CloudKit</div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- =========================================================================
+       MARK: - SITE FOOTER (Подвал)
+       ========================================================================= -->
+  <footer class="site-footer">
+    <span data-i18n="footerCopy">© 2026 Hakob Ghlijyan · Noir Studio is built with Apple Core Image &amp; SwiftData.</span>
+    <div class="footer-links">
+      <a href="../index.html" data-i18n="portfolio">Portfolio</a>
+      <span>&middot;</span>
+      <a data-nav="privacy" data-i18n="privacy">Privacy</a>
+      <span>&middot;</span>
+      <a data-nav="support" data-i18n="support">Support</a>
+    </div>
+  </footer>
+
+  <!-- MARK: - Main Application Scripts -->
+  <script src="assets/contact-form.js"></script>
+  <script src="assets/main.js"></script>
+</body>
+</html>
