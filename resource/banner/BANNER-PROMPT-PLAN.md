@@ -58,12 +58,13 @@
 
 ## Инструкция для продолжения и перерендера
 1. Прочитать этот файл: `resource/banner/BANNER-PROMPT-PLAN.md`.
-2. Все баннеры версионированы по папкам `v1/`, `v2/`, `v3/` внутри каждого приложения:
-   - `CentSweep/` (`v1/` → `v2/` → **`v3/`**): в `v3` добавлен заголовок `CentSweep` в Header (в безопасной зоне над виджетом `0.00`), Search Results перенесён из `v2` без изменений.
-   - `Nightwell/` (`v1/` → `v2/` → **`v3/`**): в `v3` добавлен заголовок `Nightwell` в Header, фон, луна и волны усилены по чёткости и контрасту (`CISharpenLuminance` + `CIColorControls`), Search Results сохранён с тем же макетом и более чётким фоном.
-   - `FilterStudio/` (`v1/` → **`v2/`**): в `v2` добавлен заголовок `Filter Studio` над каруселью в Header, Search Results (`Live Filters`) перенесён из `v1` без изменений.
-   - `NoirStudio/` (`v1/` → **`v2/`**): в `v2` добавлен заголовок `Noir Studio` над каруселью в Header, а в Search Results `Pure Monochrome` заменён на `Classic Noir` (альтернативы: `Timeless Noir`, `Silver Grain`, `Noir Cinema`, `Noir Studio`).
-3. Для пересборки версий `v2`/`v3` из корня репозитория выполните:
+2. **Утверждённые финальные версии для App Store Connect (и резерв под будущее размещение на сайтах):**
+   - **CentSweep → `v3/`:** `resource/banner/CentSweep/v3/header-5244x2950.jpg` + `search-results-3840x2560.jpg` (добавлен заголовок `CentSweep` над виджетом `0.00`, в Search Results сохранён вариант из `v2`).
+   - **Nightwell → `v3/`:** `resource/banner/Nightwell/v3/header-5244x2950.jpg` + `search-results-3840x2560.jpg` (добавлен заголовок `Nightwell`, статистика сна `7h 42m / DEEP · REM`, усилена чёткость фона, луны и волн).
+   - **FilterStudio → `v2/`:** `resource/banner/FilterStudio/v2/header-5244x2950.jpg` + `search-results-3840x2560.jpg` (добавлен заголовок `Filter Studio` над каруселью, Search Results `Live Filters` из `v1`).
+   - **NoirStudio → `v2/`:** `resource/banner/NoirStudio/v2/header-5244x2950.jpg` + `search-results-3840x2560.jpg` (добавлен заголовок `Noir Studio` над каруселью, в Search Results — `Classic Noir`).
+3. Предыдущие итерации сохранены в `v1/` и `v2/` соответствующих папок. Сейчас финальные баннеры используются только для **App Store Connect**; интеграция на сайты портфолио/приложений — по отдельному запросу в следующих задачах.
+4. Для пересборки версий `v2`/`v3` из корня репозитория выполните:
    ```bash
    swift resource/banner/render_banners.swift
    ```
