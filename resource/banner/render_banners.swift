@@ -447,24 +447,53 @@ do {
         ctx.restoreGState()
     }
 
+    // Helper to draw clean Nightwell twilight backdrop without any baked-in v1 widget
+    func drawCleanNightwellBackdrop(_ ctx: CGContext, width: CGFloat, height: CGFloat, cropRect: CGRect) {
+        drawAspectFill(ctx, image: nwSharp, in: cropRect)
+        // Completely paint over the right-side baked v1 badge area with matching twilight sky + sunset glow + wave
+        let cleanRight = CGRect(x: width * 0.58, y: 0, width: width * 0.42, height: height)
+        ctx.saveGState()
+        // Smooth horizontal mask starting from clean sky at 0.58 -> 0.65
+        let skyGrad = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: [
+            nsColor(0x061325, alpha: 0.0).cgColor,
+            nsColor(0x07152a, alpha: 0.98).cgColor,
+            nsColor(0x081830, alpha: 1.0).cgColor
+        ] as CFArray, locations: [0, 0.16, 1])!
+        ctx.drawLinearGradient(skyGrad, start: CGPoint(x: cleanRight.minX, y: height * 0.5), end: CGPoint(x: width, y: height * 0.5), options: [])
+
+        // Warm amber sunset horizon on bottom-right
+        let sunsetGlow = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: [
+            nsColor(0xf59e0b, alpha: 0.34).cgColor,
+            nsColor(0xd97706, alpha: 0.14).cgColor,
+            nsColor(0x07152a, alpha: 0.0).cgColor
+        ] as CFArray, locations: [0, 0.45, 1])!
+        ctx.drawRadialGradient(sunsetGlow, startCenter: CGPoint(x: width * 0.88, y: height * 0.24), startRadius: 40, endCenter: CGPoint(x: width * 0.88, y: height * 0.24), endRadius: width * 0.30, options: [])
+
+        // Calm dark sea reflection at bottom-right
+        let seaGrad = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: [
+            nsColor(0x040d1a, alpha: 0.95).cgColor,
+            nsColor(0x061325, alpha: 0.0).cgColor
+        ] as CFArray, locations: [0, 1])!
+        ctx.drawLinearGradient(seaGrad, start: CGPoint(x: width * 0.8, y: 0), end: CGPoint(x: width * 0.8, y: height * 0.30), options: [])
+
+        // Smooth cyan soundwave continuing across right side
+        ctx.setLineCap(.round)
+        ctx.setStrokeColor(nsColor(0x38bdf8, alpha: 0.24).cgColor)
+        ctx.setLineWidth(height * 0.003)
+        ctx.setShadow(offset: .zero, blur: 24, color: nsColor(0x38bdf8, alpha: 0.55).cgColor)
+        ctx.move(to: CGPoint(x: width * 0.56, y: height * 0.48))
+        ctx.addCurve(
+            to: CGPoint(x: width + 80, y: height * 0.52),
+            control1: CGPoint(x: width * 0.72, y: height * 0.58),
+            control2: CGPoint(x: width * 0.86, y: height * 0.40)
+        )
+        ctx.strokePath()
+        ctx.restoreGState()
+    }
+
     // 2A. Universal 16:9 (5244x2950) -> Safe Area: x 1921..3323, y 1324..2286
     let h5Ctx = makeContext(width: 5244, height: 2950)
-    drawAspectFill(h5Ctx, image: nwSharp, in: CGRect(x: 0, y: 0, width: 5244, height: 2950))
-    // Cleanly mask out the baked v1 badge on the right so only the safe-area widget appears
-    let rightMask5 = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: [
-        nsColor(0x061325, alpha: 0.96).cgColor,
-        nsColor(0x061325, alpha: 0.92).cgColor,
-        nsColor(0x061325, alpha: 0.0).cgColor
-    ] as CFArray, locations: [0, 0.55, 1])!
-    h5Ctx.drawRadialGradient(rightMask5, startCenter: CGPoint(x: 3840, y: 1380), startRadius: 300, endCenter: CGPoint(x: 3840, y: 1380), endRadius: 950, options: [])
-    // Subtle cyan wave across masked area for seamless continuity
-    h5Ctx.saveGState()
-    h5Ctx.setStrokeColor(nsColor(0x38bdf8, alpha: 0.22).cgColor)
-    h5Ctx.setLineWidth(6)
-    h5Ctx.move(to: CGPoint(x: 3050, y: 1360))
-    h5Ctx.addCurve(to: CGPoint(x: 5244, y: 1420), control1: CGPoint(x: 3800, y: 1520), control2: CGPoint(x: 4500, y: 1250))
-    h5Ctx.strokePath()
-    h5Ctx.restoreGState()
+    drawCleanNightwellBackdrop(h5Ctx, width: 5244, height: 2950, cropRect: CGRect(x: 0, y: 0, width: 5244, height: 2950))
     let cGlow = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: [
         nsColor(0x050e1c, alpha: 0.45).cgColor,
         nsColor(0x050e1c, alpha: 0.0).cgColor
@@ -477,20 +506,14 @@ do {
         (3760, 2540, 15, true, 0.78),
         (4560, 2440, 16, true, 0.74)
     ])
-    drawNightwellTitle(h5Ctx, fontSize: 132, at: CGPoint(x: 1921, y: 2265), align: .center, maxWidth: 1402)
-    drawSleepStatsWidget(h5Ctx, rect: CGRect(x: 2262, y: 1345, width: 720, height: 720))
+    drawNightwellTitle(h5Ctx, fontSize: 122, at: CGPoint(x: 1921, y: 2268), align: .center, maxWidth: 1402)
+    drawSleepStatsWidget(h5Ctx, rect: CGRect(x: 2277, y: 1340, width: 690, height: 690))
     savePNG(h5Ctx, to: "\(repo)/resource/banner/Nightwell/v4/header-5244x2950.png")
     savePNG(h5Ctx, to: "\(repo)/resource/banner/Nightwell/v4/search-results-5244x2950.png")
 
     // 2B. Header 21:9 (3840x1646) -> Safe Area: x 1100..2740, y 494..1152
     let h21Ctx = makeContext(width: 3840, height: 1646)
-    drawAspectFill(h21Ctx, image: nwSharp, in: CGRect(x: 0, y: -320, width: 3840, height: 2160))
-    let rightMask21 = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: [
-        nsColor(0x061325, alpha: 0.96).cgColor,
-        nsColor(0x061325, alpha: 0.92).cgColor,
-        nsColor(0x061325, alpha: 0.0).cgColor
-    ] as CFArray, locations: [0, 0.55, 1])!
-    h21Ctx.drawRadialGradient(rightMask21, startCenter: CGPoint(x: 2810, y: 700), startRadius: 240, endCenter: CGPoint(x: 2810, y: 700), endRadius: 720, options: [])
+    drawCleanNightwellBackdrop(h21Ctx, width: 3840, height: 1646, cropRect: CGRect(x: 0, y: -320, width: 3840, height: 2160))
     let lFade21 = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: [
         nsColor(0x050e1c, alpha: 0.78).cgColor,
         nsColor(0x050e1c, alpha: 0.55).cgColor,
@@ -509,7 +532,7 @@ do {
 
     // 2C. Search Results 3:2 (3840x2560 & 1920x1280) -> Safe Area: x 840..3000, y 768..1792
     let s32Ctx = makeContext(width: 3840, height: 2560)
-    drawAspectFill(s32Ctx, image: nwSharp, in: CGRect(x: -440, y: -190, width: 4720, height: 2940))
+    drawCleanNightwellBackdrop(s32Ctx, width: 3840, height: 2560, cropRect: CGRect(x: -440, y: -190, width: 4720, height: 2940))
     let lFade32 = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: [
         nsColor(0x050e1c, alpha: 0.92).cgColor,
         nsColor(0x050e1c, alpha: 0.78).cgColor,
