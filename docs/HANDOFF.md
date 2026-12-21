@@ -29,3 +29,11 @@
 ## 3. Verification
 - All production HTML files (`index.html`, `CentSweep/`, `Nightwell/`, `FilterStudio/` + subpages, `NoirStudio/` + subpages): **0 missing links** ✓
 - Live server (`http://127.0.0.1:5500/`): `/`, `/resource/css/style.css`, `/resource/js/i18n.js`, `/resource/js/main.js`, `/resource/images/project-4.jpg`, `/FilterStudio/privacy/` → `200 OK` ✓
+
+## 4. Roadmap & Branch Wrap-up
+- `dev/MyPortfolio2026_12_New_Noir_Studio` is complete and ready for push/merge to `main`.
+- **Upcoming:**
+  - Wire live App Store URL, badges/icons, and QR code for **Noir Studio** (`NoirStudio/PLAN.md`, Phase 2) after App Store publication.
+  - **App #5:** **Music Player** (replacing `Project-5/`).
+  - **App #6:** **QR Ultra Scanner** (replacing `Project-6/`).
+  - Both upcoming sites will follow the identical split-screen architecture (`Features`, `Screens`, `Overview`, `About`, `Support`, `Privacy`, 6 languages).

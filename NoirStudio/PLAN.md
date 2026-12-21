@@ -34,16 +34,18 @@
 - [ ] **Нижний футер панели Features (`.panel-footer`)**: перевести кнопку с `#features` на реальную ссылку App Store с текстом `Download on the App Store`.
 - [ ] **SEO / Smart App Banner (`NoirStudio/index.html`)**: добавить `<meta name="apple-itunes-app" content="app-id=<APPLE_ID>">` в `<head>`.
 - [ ] **Конфиг (`NoirStudio/js/config.js`)**: прописать реальный `appStoreUrl`.
-- [ ] **QR-код (`NoirStudio/images/qr-code.png` или `assets/`)**:
+- [ ] **QR-код и иконки App Store (`NoirStudio/images/qr-code.png` или `assets/`)**:
   - Заменить `assets/qr-placeholder.svg` на настоящий QR-код приложения (`72×72px` в карточке, на мобильном `48×48px`).
   - Обернуть `<img>` QR-кода в кликабельную ссылку `<a href="<APP_STORE_URL>" target="_blank" rel="noopener noreferrer">` с hover-масштабированием.
+  - При необходимости обновить/подставить финальные иконки приложения и кнопки App Store (`assets/app-store-badge.svg`, `assets/apple.logo@1x.png`).
 - [ ] **Локализация (`NoirStudio/assets/main.js` и `NoirStudio/js/split-script.js`)**:
   - Во всех 6 языках (`en`, `ru`, `fr`, `de`, `es`, `it`) обновить ключи:
     - `comingSoon`: `'App Store'`
     - `getOnAppStore`: `'Download on the App Store'` / `'Скачать в App Store'` / и т.д.
     - `liveTitle`: `'Now available on the App Store'` / `'Уже доступно в App Store'` / и т.д.
 - [ ] **Главное портфолио (`../index.html`)**:
-  - В карточке `04: Noir Studio` заменить `<span class="app-store-soon">Coming soon</span>` на кликабельный `<a href="<APP_STORE_URL>" class="app-store-badge-link"><img src="assets/images/app-store-badge.svg" ...></a>` (как у `CentSweep`, `Nightwell` и `Filter Studio`).
+  - В карточке `04: Noir Studio` заменить `<span class="app-store-soon">Coming soon</span>` на кликабельный `<a href="<APP_STORE_URL>" class="app-store-badge-link"><img src="resource/assets/images/app-store-badge.svg" ...></a>` (как у `CentSweep`, `Nightwell` и `Filter Studio`).
+  - Обновить иконку/обложку и перевод подзаголовка в `resource/js/i18n.js` (что Noir Studio уже доступен в App Store).
 
 ### 2. Добавление демо-видео (`NoirStudio/demo_video/`)
 - [ ] Добавить файлы видео (`iPhone_18_Pro_Max_0.mp4`, `iPhone_Duo_0.mp4`, `iPad_Pro_13_0.mp4`) в `NoirStudio/demo_video/`.
