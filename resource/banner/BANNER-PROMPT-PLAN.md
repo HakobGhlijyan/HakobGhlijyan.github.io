@@ -58,13 +58,12 @@
 
 ## Инструкция для продолжения и перерендера
 1. Прочитать этот файл: `resource/banner/BANNER-PROMPT-PLAN.md`.
-2. Все финальные единые креативы (`header-5244x2950.jpg` и `search-results-3840x2560.jpg` для каждого из 4 приложений) рендерятся детерминированно локальным скриптом [render_banners.swift](render_banners.swift) на базе исходников в `resource/banner/sources/`.
-3. Для пересборки всех 8 файлов из корня репозитория выполните:
+2. Все баннеры версионированы по папкам `v1/`, `v2/` внутри каждого приложения:
+   - `CentSweep/v1/` и `CentSweep/v2/` — в `v2` чистый векторный изумрудный фон, карточки `LEFTOVER 0.47` → `0.00 ZERO BALANCE` → `READY REGION SWITCH` в Header, и заголовок `CentSweep` в Search Results.
+   - `Nightwell/v1/` и `Nightwell/v2/` — в `v2` добавлены звёзды на ночном небе, статистика сна `7h 42m` (`DEEP · REM`) внутри кольца `SLEEP CYCLES` и заголовок `Nightwell` в Search Results.
+   - `FilterStudio/v1/` — согласованный финальный вариант (`Live Filters` + 3-кадровая карусель `ORIGINAL` / `CINEMA` / `NOIR`).
+   - `NoirStudio/v1/` — согласованный финальный вариант (`Pure Monochrome` + 3-кадровая карусель `MONO` / `NOIR` / `VINTAGE`).
+3. Для пересборки `v2` из корня репозитория выполните:
    ```bash
    swift resource/banner/render_banners.swift
    ```
-4. Итоговые файлы в `resource/banner/<AppName>/`:
-   - `CentSweep/` — `header-5244x2950.jpg`, `search-results-3840x2560.jpg` (тёмный изумруд `#07110d` + мятная дуга + стеклянный виджет `0.00`).
-   - `Nightwell/` — `header-5244x2950.jpg`, `search-results-3840x2560.jpg` (сумеречное окно с закатом справа, полумесяцем, волнами `#38bdf8` и кольцевым бейджем `SLEEP CYCLES`).
-   - `FilterStudio/` — `header-5244x2950.jpg`, `search-results-3840x2560.jpg` (`#070A12` + 3-кадровая карусель фильтров `ORIGINAL` / активный `CINEMA` с рамкой `#F6D743` / `NOIR`, заголовок `Live Filters`).
-   - `NoirStudio/` — `header-5244x2950.jpg`, `search-results-3840x2560.jpg` (`#121316` + 3-кадровая карусель `MONO` / активный `NOIR` с цвет-в-Ч/Б сплитом и акцентом `#BB5756` / `VINTAGE`, заголовок `Pure Monochrome`).

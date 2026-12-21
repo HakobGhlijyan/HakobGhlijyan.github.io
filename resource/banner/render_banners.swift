@@ -1,10 +1,12 @@
 import Foundation
 import AppKit
 import CoreGraphics
-import CoreImage
 
 let repo = FileManager.default.currentDirectoryPath
-let art  = "\(repo)/resource/banner/sources"
+
+func ensureDir(_ path: String) {
+    try? FileManager.default.createDirectory(atPath: path, withIntermediateDirectories: true)
+}
 
 func loadCGImage(_ path: String) -> CGImage {
     guard let img = NSImage(contentsOfFile: path),
@@ -15,6 +17,7 @@ func loadCGImage(_ path: String) -> CGImage {
 }
 
 func saveJPEG(_ ctx: CGContext, to path: String) {
+    ensureDir((path as NSString).deletingLastPathComponent)
     guard let cg = ctx.makeImage() else { fatalError("makeImage failed") }
     let rep = NSBitmapImageRep(cgImage: cg)
     guard let data = rep.representation(using: .jpeg, properties: [.compressionFactor: 0.92]) else {
@@ -46,7 +49,7 @@ func nsColor(_ hex: UInt32, alpha: CGFloat = 1.0) -> NSColor {
     return NSColor(calibratedRed: r, green: g, blue: b, alpha: alpha)
 }
 
-func drawAspectFill(_ ctx: CGContext, image: CGImage, in rect: CGRect, flipHoriz: Bool = false) {
+func drawAspectFill(_ ctx: CGContext, image: CGImage, in rect: CGRect) {
     let iw = CGFloat(image.width), ih = CGFloat(image.height)
     let scale = max(rect.width / iw, rect.height / ih)
     let dw = iw * scale, dh = ih * scale
@@ -54,11 +57,6 @@ func drawAspectFill(_ ctx: CGContext, image: CGImage, in rect: CGRect, flipHoriz
     let dy = rect.midY - dh / 2.0
     ctx.saveGState()
     ctx.clip(to: rect)
-    if flipHoriz {
-        ctx.translateBy(x: rect.midX, y: 0)
-        ctx.scaleBy(x: -1, y: 1)
-        ctx.translateBy(x: -rect.midX, y: 0)
-    }
     ctx.draw(image, in: CGRect(x: dx, y: dy, width: dw, height: dh))
     ctx.restoreGState()
 }
@@ -84,7 +82,7 @@ func drawRoundedRect(_ ctx: CGContext, rect: CGRect, radius: CGFloat, fill: NSCo
     ctx.restoreGState()
 }
 
-func drawText(_ ctx: CGContext, _ str: String, at point: CGPoint, font: NSFont, color: NSColor, align: NSTextAlignment = .left, maxWidth: CGFloat = 2000) {
+func drawText(_ ctx: CGContext, _ str: String, at point: CGPoint, font: NSFont, color: NSColor, align: NSTextAlignment = .left, maxWidth: CGFloat = 2600) {
     ctx.saveGState()
     let nsCtx = NSGraphicsContext(cgContext: ctx, flipped: false)
     NSGraphicsContext.saveGraphicsState()
@@ -105,14 +103,26 @@ func drawText(_ ctx: CGContext, _ str: String, at point: CGPoint, font: NSFont, 
     ctx.restoreGState()
 }
 
-func drawPill(_ ctx: CGContext, text: String, centerX: CGFloat, bottomY: CGFloat, bg: NSColor, fg: NSColor, fontSize: CGFloat, padX: CGFloat, padY: CGFloat) {
+func drawAttributedText(_ ctx: CGContext, _ attrStr: NSAttributedString, at point: CGPoint, maxWidth: CGFloat = 2600) {
+    ctx.saveGState()
+    let nsCtx = NSGraphicsContext(cgContext: ctx, flipped: false)
+    NSGraphicsContext.saveGraphicsState()
+    NSGraphicsContext.current = nsCtx
+    let size = attrStr.boundingRect(with: CGSize(width: maxWidth, height: 1500), options: [.usesLineFragmentOrigin, .usesFontLeading])
+    let drawRect = CGRect(x: point.x, y: point.y - size.height, width: maxWidth, height: size.height + 20)
+    attrStr.draw(in: drawRect)
+    NSGraphicsContext.restoreGraphicsState()
+    ctx.restoreGState()
+}
+
+func drawPill(_ ctx: CGContext, text: String, centerX: CGFloat, bottomY: CGFloat, bg: NSColor, fg: NSColor, fontSize: CGFloat, padX: CGFloat, padY: CGFloat, border: NSColor? = nil) {
     let font = NSFont.systemFont(ofSize: fontSize, weight: .bold)
     let attrs: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: fg]
     let sz = (text as NSString).size(withAttributes: attrs)
     let pw = sz.width + padX * 2
     let ph = sz.height + padY * 2
     let rect = CGRect(x: centerX - pw / 2, y: bottomY, width: pw, height: ph)
-    drawRoundedRect(ctx, rect: rect, radius: ph / 2, fill: bg)
+    drawRoundedRect(ctx, rect: rect, radius: ph / 2, fill: bg, stroke: border, lineWidth: 2)
     ctx.saveGState()
     NSGraphicsContext.saveGraphicsState()
     NSGraphicsContext.current = NSGraphicsContext(cgContext: ctx, flipped: false)
@@ -121,302 +131,302 @@ func drawPill(_ ctx: CGContext, text: String, centerX: CGFloat, bottomY: CGFloat
     ctx.restoreGState()
 }
 
-func applyCIFilter(_ image: CGImage, name: String, params: [String: Any] = [:]) -> CGImage {
-    let ciCtx = CIContext()
-    var ciImg = CIImage(cgImage: image)
-    if let f = CIFilter(name: name) {
-        f.setValue(ciImg, forKey: kCIInputImageKey)
-        for (k, v) in params { f.setValue(v, forKey: k) }
-        if let out = f.outputImage { ciImg = out }
-    }
-    return ciCtx.createCGImage(ciImg, from: ciImg.extent)!
-}
-
 func drawGlassBadge(_ ctx: CGContext, rect: CGRect, radius: CGFloat, tint: NSColor, border: NSColor) {
     ctx.saveGState()
-    ctx.setShadow(offset: CGSize(width: 0, height: -18), blur: 50, color: NSColor(white: 0, alpha: 0.45).cgColor)
+    ctx.setShadow(offset: CGSize(width: 0, height: -20), blur: 55, color: NSColor(white: 0, alpha: 0.55).cgColor)
     drawRoundedRect(ctx, rect: rect, radius: radius, fill: tint, stroke: border, lineWidth: 3)
     ctx.restoreGState()
 }
 
 // ============================================================================
-// 1. CENTSWEEP (Unified Dark Emerald + Frosted Glass 0.00 Ring Widget)
+// 1. CENTSWEEP v2 (Clean Vector Emerald + Glowing Dual Wave + 0.00 Balance Widget)
 // ============================================================================
 do {
-    let csHeader = loadCGImage("\(art)/centsweep_header_final_1797870402067.jpg")
-    // Header 5244x2950: already crisp & exact concept
+    func drawCentSweepBackdrop(_ ctx: CGContext, width: CGFloat, height: CGFloat, glowCenter: CGPoint) {
+        let bgGrad = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: [
+            nsColor(0x030907).cgColor,
+            nsColor(0x07120e).cgColor,
+            nsColor(0x0b1f17).cgColor
+        ] as CFArray, locations: [0, 0.52, 1])!
+        ctx.drawLinearGradient(bgGrad, start: CGPoint(x: 0, y: height), end: CGPoint(x: width, y: 0), options: [])
+
+        // Soft emerald radial aura behind focal widget
+        let glowGrad = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: [
+            nsColor(0x57d99f, alpha: 0.20).cgColor,
+            nsColor(0x57d99f, alpha: 0.06).cgColor,
+            nsColor(0x07120e, alpha: 0.0).cgColor
+        ] as CFArray, locations: [0, 0.45, 1])!
+        ctx.drawRadialGradient(glowGrad, startCenter: glowCenter, startRadius: 60, endCenter: glowCenter, endRadius: width * 0.42, options: [])
+
+        // Smooth dual sweeping mint curves across canvas (no muddy bottom artifact)
+        ctx.saveGState()
+        ctx.setLineCap(.round)
+        ctx.setStrokeColor(nsColor(0x57d99f, alpha: 0.28).cgColor)
+        ctx.setLineWidth(10)
+        ctx.setShadow(offset: .zero, blur: 48, color: nsColor(0x57d99f, alpha: 0.65).cgColor)
+        ctx.move(to: CGPoint(x: -120, y: height * 0.16))
+        ctx.addCurve(
+            to: CGPoint(x: width + 120, y: height * 0.78),
+            control1: CGPoint(x: width * 0.34, y: height * 0.26),
+            control2: CGPoint(x: width * 0.66, y: height * 0.58)
+        )
+        ctx.strokePath()
+
+        ctx.setShadow(offset: .zero, blur: 20, color: nsColor(0x57d99f, alpha: 0.35).cgColor)
+        ctx.setStrokeColor(nsColor(0x57d99f, alpha: 0.12).cgColor)
+        ctx.setLineWidth(4)
+        ctx.move(to: CGPoint(x: -120, y: height * 0.22))
+        ctx.addCurve(
+            to: CGPoint(x: width + 120, y: height * 0.85),
+            control1: CGPoint(x: width * 0.32, y: height * 0.33),
+            control2: CGPoint(x: width * 0.68, y: height * 0.65)
+        )
+        ctx.strokePath()
+        ctx.restoreGState()
+    }
+
+    func drawCentSweepWidget(_ ctx: CGContext, rect: CGRect) {
+        drawGlassBadge(ctx, rect: rect, radius: rect.width * 0.09, tint: nsColor(0x0f211a, alpha: 0.86), border: nsColor(0x57d99f, alpha: 0.42))
+
+        // Top subtle label inside widget
+        drawText(
+            ctx,
+            "APPLE ID BALANCE",
+            at: CGPoint(x: rect.minX, y: rect.maxY - rect.height * 0.075),
+            font: NSFont.systemFont(ofSize: rect.width * 0.028, weight: .semibold),
+            color: nsColor(0xffffff, alpha: 0.55),
+            align: .center,
+            maxWidth: rect.width
+        )
+
+        let cCenter = CGPoint(x: rect.midX, y: rect.midY + rect.height * 0.02)
+        let ringR = rect.width * 0.285
+        ctx.saveGState()
+        ctx.setLineWidth(rect.width * 0.036)
+        ctx.setLineCap(.round)
+        ctx.setStrokeColor(nsColor(0xffffff, alpha: 0.10).cgColor)
+        ctx.addArc(center: cCenter, radius: ringR, startAngle: 0, endAngle: .pi * 2, clockwise: false)
+        ctx.strokePath()
+
+        ctx.setStrokeColor(nsColor(0x57d99f).cgColor)
+        ctx.setShadow(offset: .zero, blur: 36, color: nsColor(0x57d99f, alpha: 0.7).cgColor)
+        ctx.addArc(center: cCenter, radius: ringR, startAngle: .pi * 0.5, endAngle: -.pi * 0.34, clockwise: true)
+        ctx.strokePath()
+        ctx.restoreGState()
+
+        // Crisp 0.00 centered inside ring
+        let zeroSize = rect.width * 0.165
+        drawText(
+            ctx,
+            "0.00",
+            at: CGPoint(x: rect.minX, y: cCenter.y + zeroSize * 0.56),
+            font: NSFont.monospacedDigitSystemFont(ofSize: zeroSize, weight: .bold),
+            color: nsColor(0x57d99f),
+            align: .center,
+            maxWidth: rect.width
+        )
+
+        drawPill(
+            ctx,
+            text: "ZERO BALANCE",
+            centerX: rect.midX,
+            bottomY: rect.minY + rect.height * 0.075,
+            bg: nsColor(0x57d99f, alpha: 0.16),
+            fg: nsColor(0x57d99f),
+            fontSize: rect.width * 0.034,
+            padX: rect.width * 0.042,
+            padY: rect.height * 0.016,
+            border: nsColor(0x57d99f, alpha: 0.3)
+        )
+    }
+
+    // Header v2: 5244x2950 (centered in 3840x1646 safe zone)
     let hCtx = makeContext(width: 5244, height: 2950)
-    drawAspectFill(hCtx, image: csHeader, in: CGRect(x: 0, y: 0, width: 5244, height: 2950))
-    saveJPEG(hCtx, to: "\(repo)/resource/banner/CentSweep/header-5244x2950.jpg")
+    drawCentSweepBackdrop(hCtx, width: 5244, height: 2950, glowCenter: CGPoint(x: 2622, y: 1475))
 
-    // Search Results 3840x2560: Same emerald wave backdrop + left headline + right glass 0.00 widget
+    // Subtle flanking glass cards in safe zone showing balance sweep concept without clutter
+    let leftCard = CGRect(x: 960, y: 1085, width: 760, height: 780)
+    drawGlassBadge(hCtx, rect: leftCard, radius: 70, tint: nsColor(0x0c1b15, alpha: 0.55), border: nsColor(0x57d99f, alpha: 0.16))
+    drawText(hCtx, "LEFTOVER", at: CGPoint(x: leftCard.minX, y: leftCard.maxY - 95), font: NSFont.systemFont(ofSize: 38, weight: .semibold), color: nsColor(0xffffff, alpha: 0.45), align: .center, maxWidth: leftCard.width)
+    drawText(hCtx, "0.47", at: CGPoint(x: leftCard.minX, y: leftCard.midY + 95), font: NSFont.monospacedDigitSystemFont(ofSize: 145, weight: .bold), color: nsColor(0xffffff, alpha: 0.55), align: .center, maxWidth: leftCard.width)
+    drawPill(hCtx, text: "BEFORE", centerX: leftCard.midX, bottomY: leftCard.minY + 90, bg: nsColor(0xffffff, alpha: 0.06), fg: nsColor(0xffffff, alpha: 0.5), fontSize: 32, padX: 34, padY: 14)
+
+    let rightCard = CGRect(x: 3524, y: 1085, width: 760, height: 780)
+    drawGlassBadge(hCtx, rect: rightCard, radius: 70, tint: nsColor(0x0c1b15, alpha: 0.55), border: nsColor(0x57d99f, alpha: 0.22))
+    drawText(hCtx, "READY", at: CGPoint(x: rightCard.minX, y: rightCard.maxY - 95), font: NSFont.systemFont(ofSize: 38, weight: .semibold), color: nsColor(0x57d99f, alpha: 0.75), align: .center, maxWidth: rightCard.width)
+    drawText(hCtx, "REGION", at: CGPoint(x: rightCard.minX, y: rightCard.midY + 60), font: NSFont.systemFont(ofSize: 78, weight: .bold), color: .white, align: .center, maxWidth: rightCard.width)
+    drawPill(hCtx, text: "SWITCH", centerX: rightCard.midX, bottomY: rightCard.minY + 90, bg: nsColor(0x57d99f, alpha: 0.14), fg: nsColor(0x57d99f), fontSize: 32, padX: 34, padY: 14)
+
+    // Center hero widget
+    drawCentSweepWidget(hCtx, rect: CGRect(x: 1922, y: 775, width: 1400, height: 1400))
+    saveJPEG(hCtx, to: "\(repo)/resource/banner/CentSweep/v2/header-5244x2950.jpg")
+
+    // Search Results v2: 3840x2560 ("CentSweep" on left + hero widget on right)
     let sCtx = makeContext(width: 3840, height: 2560)
-    // Draw emerald wave background cleanly scaled, then shift focal widget right
-    // Use left/background tone gradient + wave crop from csHeader
-    let bgGrad = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: [
-        nsColor(0x050d0a).cgColor,
-        nsColor(0x07110d).cgColor,
-        nsColor(0x0d2219).cgColor
-    ] as CFArray, locations: [0, 0.5, 1])!
-    sCtx.drawLinearGradient(bgGrad, start: CGPoint(x: 0, y: 2560), end: CGPoint(x: 3840, y: 0), options: [])
+    drawCentSweepBackdrop(sCtx, width: 3840, height: 2560, glowCenter: CGPoint(x: 2740, y: 1280))
 
-    // Subtle emerald glow wave without the center widget ghosting
-    let glowGrad = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: [
-        nsColor(0x57d99f, alpha: 0.16).cgColor,
-        nsColor(0x57d99f, alpha: 0.04).cgColor,
-        nsColor(0x07110d, alpha: 0.0).cgColor
-    ] as CFArray, locations: [0, 0.45, 1])!
-    sCtx.drawRadialGradient(glowGrad, startCenter: CGPoint(x: 2720, y: 1280), startRadius: 80, endCenter: CGPoint(x: 2720, y: 1280), endRadius: 1450, options: [])
+    drawText(sCtx, "Cent", at: CGPoint(x: 340, y: 1620), font: NSFont.systemFont(ofSize: 280, weight: .bold), color: .white)
+    drawText(sCtx, "Sweep", at: CGPoint(x: 340, y: 1300), font: NSFont.systemFont(ofSize: 280, weight: .bold), color: nsColor(0x57d99f))
+    drawRoundedRect(sCtx, rect: CGRect(x: 350, y: 920, width: 260, height: 14), radius: 7, fill: nsColor(0x57d99f))
 
-    // Clean sweeping mint arc across the background
-    sCtx.saveGState()
-    sCtx.setStrokeColor(nsColor(0x57d99f, alpha: 0.25).cgColor)
-    sCtx.setLineWidth(10)
-    sCtx.setShadow(offset: .zero, blur: 40, color: nsColor(0x57d99f, alpha: 0.5).cgColor)
-    sCtx.move(to: CGPoint(x: -100, y: 380))
-    sCtx.addCurve(to: CGPoint(x: 3940, y: 1860), control1: CGPoint(x: 1300, y: 650), control2: CGPoint(x: 2600, y: 1350))
-    sCtx.strokePath()
-    sCtx.restoreGState()
-
-    // Left typography (in safe zone)
-    drawText(sCtx, "Zero", at: CGPoint(x: 380, y: 1620), font: NSFont.systemFont(ofSize: 290, weight: .bold), color: .white)
-    drawText(sCtx, "Balance", at: CGPoint(x: 380, y: 1290), font: NSFont.systemFont(ofSize: 290, weight: .bold), color: nsColor(0x57d99f))
-    drawRoundedRect(sCtx, rect: CGRect(x: 390, y: 920, width: 240, height: 14), radius: 7, fill: nsColor(0x57d99f))
-
-    // Right frosted-glass 0.00 ring widget (cropped cleanly from header center & framed)
-    let wRect = CGRect(x: 1980, y: 540, width: 1480, height: 1480)
-    drawGlassBadge(sCtx, rect: wRect, radius: 130, tint: nsColor(0x13261e, alpha: 0.78), border: nsColor(0x57d99f, alpha: 0.38))
-
-    // Draw vector ring + 0.00 inside glass widget for razor-sharp quality
-    let cCenter = CGPoint(x: wRect.midX, y: wRect.midY + 60)
-    let ringR: CGFloat = 430
-    sCtx.saveGState()
-    sCtx.setLineWidth(54)
-    sCtx.setLineCap(.round)
-    sCtx.setStrokeColor(nsColor(0xffffff, alpha: 0.12).cgColor)
-    sCtx.addArc(center: cCenter, radius: ringR, startAngle: 0, endAngle: .pi * 2, clockwise: false)
-    sCtx.strokePath()
-
-    sCtx.setStrokeColor(nsColor(0x57d99f).cgColor)
-    sCtx.setShadow(offset: .zero, blur: 36, color: nsColor(0x57d99f, alpha: 0.65).cgColor)
-    sCtx.addArc(center: cCenter, radius: ringR, startAngle: .pi * 0.5, endAngle: -.pi * 0.32, clockwise: true)
-    sCtx.strokePath()
-    sCtx.restoreGState()
-
-    drawText(sCtx, "0.00", at: CGPoint(x: wRect.minX, y: cCenter.y + 115), font: NSFont.monospacedDigitSystemFont(ofSize: 230, weight: .bold), color: nsColor(0x57d99f), align: .center, maxWidth: wRect.width)
-    drawPill(sCtx, text: "CLEAN", centerX: wRect.midX, bottomY: wRect.minY + 120, bg: nsColor(0x57d99f, alpha: 0.18), fg: nsColor(0x57d99f), fontSize: 54, padX: 56, padY: 22)
-
-    saveJPEG(sCtx, to: "\(repo)/resource/banner/CentSweep/search-results-3840x2560.jpg")
+    drawCentSweepWidget(sCtx, rect: CGRect(x: 1980, y: 540, width: 1480, height: 1480))
+    saveJPEG(sCtx, to: "\(repo)/resource/banner/CentSweep/v2/search-results-3840x2560.jpg")
 }
 
 // ============================================================================
-// 2. NIGHTWELL (Unified Twilight Window + Sunset + Moon + Waves + Sleep Cycle Ring)
+// 2. NIGHTWELL v2 (Twilight + Subtle Stars + Sleep Stats Widget + "Nightwell")
 // ============================================================================
 do {
-    let nwHeader = loadCGImage("\(art)/nightwell_header_final_1797870409737.jpg")
+    let nwBase = loadCGImage("\(repo)/resource/banner/Nightwell/v1/header-5244x2950.jpg")
 
-    func drawSleepBadge(_ ctx: CGContext, rect: CGRect, title: String?) {
-        drawGlassBadge(ctx, rect: rect, radius: 96, tint: nsColor(0x061325, alpha: 0.72), border: nsColor(0x38bdf8, alpha: 0.35))
-        let cCenter = CGPoint(x: rect.midX, y: rect.midY + (title != nil ? 55 : 0))
+    func drawSparkleStar(_ ctx: CGContext, center: CGPoint, radius: CGFloat, alpha: CGFloat) {
+        ctx.saveGState()
+        ctx.setFillColor(nsColor(0xe0f2fe, alpha: alpha).cgColor)
+        ctx.setShadow(offset: .zero, blur: radius * 0.9, color: nsColor(0x38bdf8, alpha: alpha * 0.7).cgColor)
+        let path = CGMutablePath()
+        let inner = radius * 0.22
+        path.move(to: CGPoint(x: center.x, y: center.y + radius))
+        path.addQuadCurve(to: CGPoint(x: center.x + radius, y: center.y), control: CGPoint(x: center.x + inner, y: center.y + inner))
+        path.addQuadCurve(to: CGPoint(x: center.x, y: center.y - radius), control: CGPoint(x: center.x + inner, y: center.y - inner))
+        path.addQuadCurve(to: CGPoint(x: center.x - radius, y: center.y), control: CGPoint(x: center.x - inner, y: center.y - inner))
+        path.addQuadCurve(to: CGPoint(x: center.x, y: center.y + radius), control: CGPoint(x: center.x - inner, y: center.y + inner))
+        path.closeSubpath()
+        ctx.addPath(path)
+        ctx.fillPath()
+        ctx.restoreGState()
+    }
+
+    func drawSkyStars(_ ctx: CGContext, points: [(CGFloat, CGFloat, CGFloat, Bool, CGFloat)]) {
+        for (x, y, r, sparkle, a) in points {
+            if sparkle {
+                drawSparkleStar(ctx, center: CGPoint(x: x, y: y), radius: r, alpha: a)
+            } else {
+                ctx.saveGState()
+                ctx.setFillColor(nsColor(0xe0f2fe, alpha: a).cgColor)
+                ctx.setShadow(offset: .zero, blur: r * 2.5, color: nsColor(0x38bdf8, alpha: a * 0.6).cgColor)
+                ctx.fillEllipse(in: CGRect(x: x - r, y: y - r, width: r * 2, height: r * 2))
+                ctx.restoreGState()
+            }
+        }
+    }
+
+    func drawSleepStatsWidget(_ ctx: CGContext, rect: CGRect) {
+        // High opacity tint cleanly covers any underlying badge from v1 base
+        drawGlassBadge(ctx, rect: rect, radius: rect.width * 0.085, tint: nsColor(0x061325, alpha: 0.94), border: nsColor(0x38bdf8, alpha: 0.42))
+
+        let cCenter = CGPoint(x: rect.midX, y: rect.midY + rect.height * 0.045)
         let rOuter = rect.width * 0.34
-        let rInner = rect.width * 0.25
+        let rInner = rect.width * 0.255
 
         ctx.saveGState()
         ctx.setLineCap(.round)
-        // Outer track & arc (Deep Sleep)
-        ctx.setLineWidth(rect.width * 0.042)
-        ctx.setStrokeColor(nsColor(0xffffff, alpha: 0.1).cgColor)
+        ctx.setLineWidth(rect.width * 0.036)
+        ctx.setStrokeColor(nsColor(0xffffff, alpha: 0.09).cgColor)
         ctx.addArc(center: cCenter, radius: rOuter, startAngle: 0, endAngle: .pi * 2, clockwise: false)
         ctx.strokePath()
 
         ctx.setStrokeColor(nsColor(0x38bdf8).cgColor)
-        ctx.setShadow(offset: .zero, blur: 28, color: nsColor(0x38bdf8, alpha: 0.6).cgColor)
+        ctx.setShadow(offset: .zero, blur: 28, color: nsColor(0x38bdf8, alpha: 0.65).cgColor)
         ctx.addArc(center: cCenter, radius: rOuter, startAngle: .pi * 0.5, endAngle: -.pi * 0.85, clockwise: true)
         ctx.strokePath()
 
-        // Inner track & arc (REM / Recovery)
         ctx.setShadow(offset: .zero, blur: 0, color: nil)
-        ctx.setStrokeColor(nsColor(0xffffff, alpha: 0.08).cgColor)
+        ctx.setStrokeColor(nsColor(0xffffff, alpha: 0.07).cgColor)
         ctx.addArc(center: cCenter, radius: rInner, startAngle: 0, endAngle: .pi * 2, clockwise: false)
         ctx.strokePath()
 
-        ctx.setStrokeColor(nsColor(0xf59e0b, alpha: 0.92).cgColor)
+        ctx.setStrokeColor(nsColor(0xf59e0b, alpha: 0.95).cgColor)
         ctx.addArc(center: cCenter, radius: rInner, startAngle: .pi * 0.5, endAngle: -.pi * 0.45, clockwise: true)
         ctx.strokePath()
         ctx.restoreGState()
 
-        if let t = title {
-            drawPill(ctx, text: t, centerX: rect.midX, bottomY: rect.minY + rect.height * 0.08, bg: nsColor(0x38bdf8, alpha: 0.16), fg: nsColor(0x38bdf8), fontSize: rect.width * 0.044, padX: rect.width * 0.05, padY: rect.width * 0.018)
-        }
+        // Sleep duration stat centered in rings
+        let statSize = rect.width * 0.11
+        drawText(
+            ctx,
+            "7h 42m",
+            at: CGPoint(x: rect.minX, y: cCenter.y + statSize * 0.58),
+            font: NSFont.monospacedDigitSystemFont(ofSize: statSize, weight: .bold),
+            color: .white,
+            align: .center,
+            maxWidth: rect.width
+        )
+        drawText(
+            ctx,
+            "DEEP · REM",
+            at: CGPoint(x: rect.minX, y: cCenter.y - statSize * 0.52),
+            font: NSFont.systemFont(ofSize: rect.width * 0.026, weight: .semibold),
+            color: nsColor(0x38bdf8, alpha: 0.85),
+            align: .center,
+            maxWidth: rect.width
+        )
+
+        drawPill(
+            ctx,
+            text: "SLEEP CYCLES",
+            centerX: rect.midX,
+            bottomY: rect.minY + rect.height * 0.072,
+            bg: nsColor(0x38bdf8, alpha: 0.16),
+            fg: nsColor(0x38bdf8),
+            fontSize: rect.width * 0.036,
+            padX: rect.width * 0.045,
+            padY: rect.height * 0.016,
+            border: nsColor(0x38bdf8, alpha: 0.28)
+        )
     }
 
-    // Header 5244x2950: Twilight scene + integrated sleep cycle badge on right-center safe zone
+    // Header v2: 5244x2950
     let hCtx = makeContext(width: 5244, height: 2950)
-    drawAspectFill(hCtx, image: nwHeader, in: CGRect(x: 0, y: 0, width: 5244, height: 2950))
-    drawSleepBadge(hCtx, rect: CGRect(x: 3280, y: 820, width: 1120, height: 1120), title: "SLEEP CYCLES")
-    saveJPEG(hCtx, to: "\(repo)/resource/banner/Nightwell/header-5244x2950.jpg")
+    drawAspectFill(hCtx, image: nwBase, in: CGRect(x: 0, y: 0, width: 5244, height: 2950))
+    drawSkyStars(hCtx, points: [
+        (1480, 2460, 18, true, 0.82),
+        (1820, 2180, 6, false, 0.55),
+        (2140, 2580, 14, true, 0.72),
+        (2980, 2480, 20, true, 0.88),
+        (3240, 2180, 5, false, 0.50),
+        (3760, 2540, 15, true, 0.75),
+        (4180, 2240, 6, false, 0.55),
+        (4560, 2440, 16, true, 0.70),
+        (1650, 2660, 5, false, 0.45),
+        (3480, 2640, 5, false, 0.45)
+    ])
+    drawSleepStatsWidget(hCtx, rect: CGRect(x: 3240, y: 780, width: 1200, height: 1200))
+    saveJPEG(hCtx, to: "\(repo)/resource/banner/Nightwell/v2/header-5244x2950.jpg")
 
-    // Search Results 3840x2560: Same twilight scene + Deeper Rest left + Sleep Cycles badge right
+    // Search Results v2: 3840x2560
     let sCtx = makeContext(width: 3840, height: 2560)
-    drawAspectFill(sCtx, image: nwHeader, in: CGRect(x: 0, y: 0, width: 3840, height: 2560))
-    let leftShade = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: [
-        nsColor(0x061325, alpha: 0.88).cgColor,
-        nsColor(0x061325, alpha: 0.55).cgColor,
-        nsColor(0x061325, alpha: 0.0).cgColor
-    ] as CFArray, locations: [0, 0.36, 0.65])!
-    sCtx.drawLinearGradient(leftShade, start: CGPoint(x: 0, y: 1280), end: CGPoint(x: 2600, y: 1280), options: [])
+    drawAspectFill(sCtx, image: nwBase, in: CGRect(x: -660, y: -190, width: 4720, height: 2940))
 
-    drawText(sCtx, "Deeper", at: CGPoint(x: 360, y: 1620), font: NSFont.systemFont(ofSize: 280, weight: .bold), color: .white)
-    drawText(sCtx, "Rest", at: CGPoint(x: 360, y: 1300), font: NSFont.systemFont(ofSize: 280, weight: .bold), color: nsColor(0x38bdf8))
-    drawRoundedRect(sCtx, rect: CGRect(x: 370, y: 930, width: 220, height: 14), radius: 7, fill: nsColor(0xf59e0b))
+    let lFade = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: [
+        nsColor(0x050e1c, alpha: 0.96).cgColor,
+        nsColor(0x050e1c, alpha: 0.86).cgColor,
+        nsColor(0x050e1c, alpha: 0.0).cgColor
+    ] as CFArray, locations: [0, 0.28, 0.54])!
+    sCtx.drawLinearGradient(lFade, start: CGPoint(x: 0, y: 1280), end: CGPoint(x: 2400, y: 1280), options: [])
 
-    drawSleepBadge(sCtx, rect: CGRect(x: 2120, y: 580, width: 1320, height: 1320), title: "SLEEP CYCLES")
-    saveJPEG(sCtx, to: "\(repo)/resource/banner/Nightwell/search-results-3840x2560.jpg")
-}
+    drawSkyStars(sCtx, points: [
+        (1460, 2180, 16, true, 0.80),
+        (1780, 2320, 5, false, 0.52),
+        (2560, 2260, 18, true, 0.85),
+        (3120, 2340, 6, false, 0.55),
+        (3420, 2160, 14, true, 0.72),
+        (820, 2140, 5, false, 0.42),
+        (1140, 2290, 13, true, 0.65)
+    ])
 
-// ============================================================================
-// 3. FILTER STUDIO (Unified iPad-style 3-Frame Filter Carousel on #070A12)
-// ============================================================================
-do {
-    // Use clean right/left region or architectural photo with NO diagonal split line for pure filter look
-    let rawSrc = loadCGImage("\(art)/filter_studio_header_b_1797870003679.jpg")
-    let fw = CGFloat(rawSrc.width), fh = CGFloat(rawSrc.height)
-    // Right half of mountain lake has zero split line — clean full photograph!
-    let cleanLake = rawSrc.cropping(to: CGRect(x: fw * 0.54, y: 0, width: fw * 0.46, height: fh))!
-    let rawLook    = applyCIFilter(cleanLake, name: "CIColorControls", params: [kCIInputSaturationKey: 0.65, kCIInputContrastKey: 0.90])
-    let cinemaLook = applyCIFilter(cleanLake, name: "CIColorControls", params: [kCIInputSaturationKey: 1.32, kCIInputContrastKey: 1.15, kCIInputBrightnessKey: 0.03])
-    let noirLook   = applyCIFilter(cleanLake, name: "CIPhotoEffectNoir")
+    // App name "Nightwell" on left (Night white + well cyan)
+    let titleAttr = NSMutableAttributedString(string: "Night", attributes: [
+        .font: NSFont.systemFont(ofSize: 270, weight: .bold),
+        .foregroundColor: NSColor.white
+    ])
+    titleAttr.append(NSAttributedString(string: "well", attributes: [
+        .font: NSFont.systemFont(ofSize: 270, weight: .bold),
+        .foregroundColor: nsColor(0x38bdf8)
+    ]))
+    drawAttributedText(sCtx, titleAttr, at: CGPoint(x: 260, y: 1470), maxWidth: 1600)
+    drawRoundedRect(sCtx, rect: CGRect(x: 270, y: 1090, width: 240, height: 14), radius: 7, fill: nsColor(0xf59e0b))
 
-    func drawFilterCarousel(_ ctx: CGContext, area: CGRect, cardW: CGFloat, cardH: CGFloat, gap: CGFloat, pillFont: CGFloat) {
-        let midX = area.midX
-        let midY = area.midY
-
-        let leftRect   = CGRect(x: midX - cardW/2 - gap - cardW, y: midY - cardH/2, width: cardW, height: cardH)
-        let centerRect = CGRect(x: midX - cardW/2,               y: midY - cardH/2, width: cardW, height: cardH)
-        let rightRect  = CGRect(x: midX + cardW/2 + gap,         y: midY - cardH/2, width: cardW, height: cardH)
-
-        // Side cards (slightly dimmed, neutral border)
-        for (r, img, lbl) in [(leftRect, rawLook, "ORIGINAL"), (rightRect, noirLook, "NOIR")] {
-            ctx.saveGState()
-            let path = CGPath(roundedRect: r, cornerWidth: 42, cornerHeight: 42, transform: nil)
-            ctx.addPath(path)
-            ctx.clip()
-            drawAspectFill(ctx, image: img, in: r)
-            ctx.setFillColor(nsColor(0x070A12, alpha: 0.28).cgColor)
-            ctx.fill(r)
-            ctx.restoreGState()
-            drawRoundedRect(ctx, rect: r, radius: 42, stroke: nsColor(0xffffff, alpha: 0.16), lineWidth: 3)
-            drawPill(ctx, text: lbl, centerX: r.midX, bottomY: r.minY + 34, bg: nsColor(0x070A12, alpha: 0.78), fg: nsColor(0xffffff, alpha: 0.85), fontSize: pillFont * 0.88, padX: 28, padY: 12)
-        }
-
-        // Center active card (with FilterStudio signature #F6D743 golden frame & pill)
-        ctx.saveGState()
-        ctx.setShadow(offset: CGSize(width: 0, height: -20), blur: 60, color: nsColor(0x000000, alpha: 0.75).cgColor)
-        drawRoundedRect(ctx, rect: centerRect, radius: 46, fill: nsColor(0x070A12))
-        ctx.restoreGState()
-
-        ctx.saveGState()
-        let cPath = CGPath(roundedRect: centerRect, cornerWidth: 46, cornerHeight: 46, transform: nil)
-        ctx.addPath(cPath)
-        ctx.clip()
-        drawAspectFill(ctx, image: cinemaLook, in: centerRect)
-        ctx.restoreGState()
-
-        drawRoundedRect(ctx, rect: centerRect, radius: 46, stroke: nsColor(0xF6D743), lineWidth: 6)
-        drawPill(ctx, text: "CINEMA", centerX: centerRect.midX, bottomY: centerRect.minY + 38, bg: nsColor(0xF6D743), fg: nsColor(0x070A12), fontSize: pillFont, padX: 38, padY: 14)
-    }
-
-    // Header 5244x2950
-    let hCtx = makeContext(width: 5244, height: 2950)
-    let bg = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: [nsColor(0x05070D).cgColor, nsColor(0x0d1527).cgColor, nsColor(0x070A12).cgColor] as CFArray, locations: [0, 0.5, 1])!
-    hCtx.drawLinearGradient(bg, start: CGPoint(x: 0, y: 2950), end: CGPoint(x: 5244, y: 0), options: [])
-    drawFilterCarousel(hCtx, area: CGRect(x: 0, y: 0, width: 5244, height: 2950), cardW: 1960, cardH: 1780, gap: 110, pillFont: 42)
-    saveJPEG(hCtx, to: "\(repo)/resource/banner/FilterStudio/header-5244x2950.jpg")
-
-    // Search Results 3840x2560 (same #070A12 + carousel on right + Live Filters on left)
-    let sCtx = makeContext(width: 3840, height: 2560)
-    sCtx.drawLinearGradient(bg, start: CGPoint(x: 0, y: 2560), end: CGPoint(x: 3840, y: 0), options: [])
-    drawFilterCarousel(sCtx, area: CGRect(x: 1580, y: 180, width: 2040, height: 2200), cardW: 900, cardH: 1460, gap: 60, pillFont: 32)
-
-    let lFade = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: [nsColor(0x070A12, alpha: 0.98).cgColor, nsColor(0x070A12, alpha: 0.92).cgColor, nsColor(0x070A12, alpha: 0.0).cgColor] as CFArray, locations: [0, 0.36, 0.56])!
-    sCtx.drawLinearGradient(lFade, start: CGPoint(x: 0, y: 1280), end: CGPoint(x: 2600, y: 1280), options: [])
-
-    drawText(sCtx, "Live", at: CGPoint(x: 280, y: 1620), font: NSFont.systemFont(ofSize: 240, weight: .bold), color: .white)
-    drawText(sCtx, "Filters", at: CGPoint(x: 280, y: 1330), font: NSFont.systemFont(ofSize: 240, weight: .bold), color: nsColor(0xF6D743))
-    drawRoundedRect(sCtx, rect: CGRect(x: 290, y: 980, width: 220, height: 14), radius: 7, fill: nsColor(0x4C8DFF))
-    saveJPEG(sCtx, to: "\(repo)/resource/banner/FilterStudio/search-results-3840x2560.jpg")
-}
-
-// ============================================================================
-// 4. NOIR STUDIO (Unified Charcoal #121316 + #BB5756 Monochrome Carousel + Split)
-// ============================================================================
-do {
-    let noirRef = loadCGImage("\(art)/noir_studio_search_results_a_1797870429860.jpg")
-    // Crop the right architectural split square from noirRef (approx right 54% of the image)
-    let rw = CGFloat(noirRef.width), rh = CGFloat(noirRef.height)
-    let cropRect = CGRect(x: rw * 0.455, y: rh * 0.125, width: rw * 0.465, height: rh * 0.75)
-    let archPhoto = noirRef.cropping(to: cropRect)!
-    // Pure B&W right section without crimson split line for side cards
-    let cleanMonoCrop = noirRef.cropping(to: CGRect(x: rw * 0.61, y: rh * 0.125, width: rw * 0.31, height: rh * 0.75))!
-    let pureBW    = applyCIFilter(cleanMonoCrop, name: "CISepiaTone", params: [kCIInputIntensityKey: 0.35])
-    let monoHigh  = applyCIFilter(cleanMonoCrop, name: "CIPhotoEffectMono")
-
-    func drawNoirCarousel(_ ctx: CGContext, area: CGRect, cardW: CGFloat, cardH: CGFloat, gap: CGFloat, pillFont: CGFloat) {
-        let midX = area.midX
-        let midY = area.midY
-
-        let leftRect   = CGRect(x: midX - cardW/2 - gap - cardW, y: midY - cardH/2, width: cardW, height: cardH)
-        let centerRect = CGRect(x: midX - cardW/2,               y: midY - cardH/2, width: cardW, height: cardH)
-        let rightRect  = CGRect(x: midX + cardW/2 + gap,         y: midY - cardH/2, width: cardW, height: cardH)
-
-        // Side cards
-        for (r, img, lbl) in [(leftRect, monoHigh, "MONO"), (rightRect, pureBW, "VINTAGE")] {
-            ctx.saveGState()
-            let path = CGPath(roundedRect: r, cornerWidth: 40, cornerHeight: 40, transform: nil)
-            ctx.addPath(path)
-            ctx.clip()
-            drawAspectFill(ctx, image: img, in: r)
-            ctx.setFillColor(nsColor(0x121316, alpha: 0.30).cgColor)
-            ctx.fill(r)
-            ctx.restoreGState()
-            drawRoundedRect(ctx, rect: r, radius: 40, stroke: nsColor(0xffffff, alpha: 0.14), lineWidth: 3)
-            drawPill(ctx, text: lbl, centerX: r.midX, bottomY: r.minY + 34, bg: nsColor(0x121316, alpha: 0.80), fg: nsColor(0xffffff, alpha: 0.85), fontSize: pillFont * 0.88, padX: 28, padY: 12)
-        }
-
-        // Center card: signature Color -> B&W split with #BB5756 crimson divider & frame
-        ctx.saveGState()
-        ctx.setShadow(offset: CGSize(width: 0, height: -20), blur: 60, color: nsColor(0x000000, alpha: 0.8).cgColor)
-        drawRoundedRect(ctx, rect: centerRect, radius: 44, fill: nsColor(0x121316))
-        ctx.restoreGState()
-
-        ctx.saveGState()
-        let cPath = CGPath(roundedRect: centerRect, cornerWidth: 44, cornerHeight: 44, transform: nil)
-        ctx.addPath(cPath)
-        ctx.clip()
-        drawAspectFill(ctx, image: archPhoto, in: centerRect)
-        ctx.restoreGState()
-
-        drawRoundedRect(ctx, rect: centerRect, radius: 44, stroke: nsColor(0xBB5756), lineWidth: 6)
-        drawPill(ctx, text: "NOIR", centerX: centerRect.midX, bottomY: centerRect.minY + 38, bg: nsColor(0xBB5756), fg: .white, fontSize: pillFont, padX: 44, padY: 14)
-    }
-
-    // Header 5244x2950
-    let hCtx = makeContext(width: 5244, height: 2950)
-    let bg = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: [nsColor(0x0d0e10).cgColor, nsColor(0x1a1b1f).cgColor, nsColor(0x121316).cgColor] as CFArray, locations: [0, 0.5, 1])!
-    hCtx.drawLinearGradient(bg, start: CGPoint(x: 0, y: 2950), end: CGPoint(x: 5244, y: 0), options: [])
-    drawNoirCarousel(hCtx, area: CGRect(x: 0, y: 0, width: 5244, height: 2950), cardW: 1840, cardH: 1820, gap: 110, pillFont: 42)
-    saveJPEG(hCtx, to: "\(repo)/resource/banner/NoirStudio/header-5244x2950.jpg")
-
-    // Search Results 3840x2560
-    let sCtx = makeContext(width: 3840, height: 2560)
-    sCtx.drawLinearGradient(bg, start: CGPoint(x: 0, y: 2560), end: CGPoint(x: 3840, y: 0), options: [])
-    drawNoirCarousel(sCtx, area: CGRect(x: 1620, y: 180, width: 2000, height: 2200), cardW: 900, cardH: 1460, gap: 60, pillFont: 32)
-
-    let lFade = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: [nsColor(0x121316, alpha: 0.99).cgColor, nsColor(0x121316, alpha: 0.94).cgColor, nsColor(0x121316, alpha: 0.0).cgColor] as CFArray, locations: [0, 0.38, 0.58])!
-    sCtx.drawLinearGradient(lFade, start: CGPoint(x: 0, y: 1280), end: CGPoint(x: 2600, y: 1280), options: [])
-
-    drawText(sCtx, "Pure", at: CGPoint(x: 200, y: 1580), font: NSFont.systemFont(ofSize: 210, weight: .bold), color: .white)
-    drawText(sCtx, "Monochrome", at: CGPoint(x: 200, y: 1350), font: NSFont.systemFont(ofSize: 135, weight: .bold), color: .white)
-    drawRoundedRect(sCtx, rect: CGRect(x: 210, y: 1050, width: 380, height: 14), radius: 7, fill: nsColor(0xBB5756))
-    saveJPEG(sCtx, to: "\(repo)/resource/banner/NoirStudio/search-results-3840x2560.jpg")
+    // Right widget cleanly covers old v1 badge
+    drawSleepStatsWidget(sCtx, rect: CGRect(x: 2040, y: 540, width: 1440, height: 1440))
+    saveJPEG(sCtx, to: "\(repo)/resource/banner/Nightwell/v2/search-results-3840x2560.jpg")
 }
