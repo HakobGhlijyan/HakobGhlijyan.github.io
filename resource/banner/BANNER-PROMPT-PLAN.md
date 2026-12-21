@@ -58,13 +58,16 @@
 
 ## Инструкция для продолжения и перерендера
 1. Прочитать этот файл: `resource/banner/BANNER-PROMPT-PLAN.md`.
-2. **Утверждённые финальные версии для App Store Connect (и резерв под будущее размещение на сайтах):**
-   - **CentSweep → `v3/`:** `resource/banner/CentSweep/v3/header-5244x2950.jpg` + `search-results-3840x2560.jpg` (добавлен заголовок `CentSweep` над виджетом `0.00`, в Search Results сохранён вариант из `v2`).
-   - **Nightwell → `v3/`:** `resource/banner/Nightwell/v3/header-5244x2950.jpg` + `search-results-3840x2560.jpg` (добавлен заголовок `Nightwell`, статистика сна `7h 42m / DEEP · REM`, усилена чёткость фона, луны и волн).
-   - **FilterStudio → `v2/`:** `resource/banner/FilterStudio/v2/header-5244x2950.jpg` + `search-results-3840x2560.jpg` (добавлен заголовок `Filter Studio` над каруселью, Search Results `Live Filters` из `v1`).
-   - **NoirStudio → `v2/`:** `resource/banner/NoirStudio/v2/header-5244x2950.jpg` + `search-results-3840x2560.jpg` (добавлен заголовок `Noir Studio` над каруселью, в Search Results — `Classic Noir`).
-3. Предыдущие итерации сохранены в `v1/` и `v2/` соответствующих папок. Сейчас финальные баннеры используются только для **App Store Connect**; интеграция на сайты портфолио/приложений — по отдельному запросу в следующих задачах.
-4. Для пересборки версий `v2`/`v3` из корня репозитория выполните:
+2. **Важное требование App Store Connect:** все файлы должны быть в формате **opaque PNG (без альфа-канала, `hasAlpha: no`)** — для слота Header Apple отклоняет `.jpg` и PNG с прозрачностью (`File has an invalid extension`).
+3. **Актуальная версия в разработке (`v4/` — строго в Apple `ART SAFE AREA`, формат opaque PNG без альфа-канала):**
+   - **CentSweep → `v4/`**, **Nightwell → `v4/`**, **FilterStudio → `v4/`**, **NoirStudio → `v4/`**
+   - В каждой папке лежат все поддерживаемые размеры:
+     - `header-5244x2950.png` (Universal 16:9 — фокус внутри `1402×962` по центру)
+     - `header-3840x1646.png` (Header 21:9 — фокус внутри `1640×658` по центру)
+     - `search-results-5244x2950.png` (Search Results 16:9), `search-results-3840x2560.png` (3:2 — фокус внутри `2160×1024`), `search-results-1920x1280.png` (3:2)
+   - Черновые версии `v1/`, `v2/`, `v3/` удалены; в работе оставлена только `v4/`.
+4. Сейчас баннеры `v4/` используются в **App Store Connect**; интеграция на сайты — в дальнейшей разработке по отдельному запросу.
+5. Для пересборки всех PNG из корня репозитория выполните:
    ```bash
    swift resource/banner/render_banners.swift
    ```

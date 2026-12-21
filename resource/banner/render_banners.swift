@@ -1,7 +1,11 @@
+// App Store Connect Banner Renderer (v4 — Apple Art Safe Areas, opaque PNG without alpha)
+// Note: v1, v2, v3 intermediate folders were removed after finalizing v4.
 import Foundation
 import AppKit
 import CoreGraphics
 import CoreImage
+import ImageIO
+import UniformTypeIdentifiers
 
 let repo = FileManager.default.currentDirectoryPath
 
@@ -17,15 +21,39 @@ func loadCGImage(_ path: String) -> CGImage {
     return cg
 }
 
-func saveJPEG(_ ctx: CGContext, to path: String) {
+func savePNG(_ ctx: CGContext, to path: String) {
     ensureDir((path as NSString).deletingLastPathComponent)
-    guard let cg = ctx.makeImage() else { fatalError("makeImage failed") }
-    let rep = NSBitmapImageRep(cgImage: cg)
-    guard let data = rep.representation(using: .jpeg, properties: [.compressionFactor: 0.92]) else {
-        fatalError("JPEG encoding failed")
+    guard let srcCG = ctx.makeImage() else { fatalError("makeImage failed") }
+    let w = srcCG.width, h = srcCG.height
+    let cs = CGColorSpaceCreateDeviceRGB()
+    let rgbCtx = CGContext(
+        data: nil,
+        width: w,
+        height: h,
+        bitsPerComponent: 8,
+        bytesPerRow: w * 4,
+        space: cs,
+        bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue
+    )!
+    rgbCtx.draw(srcCG, in: CGRect(x: 0, y: 0, width: w, height: h))
+    guard let opaqueCG = rgbCtx.makeImage() else { fatalError("opaqueCG failed") }
+
+    let url = URL(fileURLWithPath: path) as CFURL
+    guard let dest = CGImageDestinationCreateWithURL(url, UTType.png.identifier as CFString, 1, nil) else {
+        fatalError("CGImageDestinationCreateWithURL failed: \(path)")
     }
-    try! data.write(to: URL(fileURLWithPath: path))
-    print("Saved \(path) (\(cg.width)x\(cg.height))")
+    CGImageDestinationAddImage(dest, opaqueCG, nil)
+    if !CGImageDestinationFinalize(dest) {
+        fatalError("CGImageDestinationFinalize failed: \(path)")
+    }
+    print("Saved PNG \(path) (\(w)x\(h))")
+}
+
+func saveResizedPNG(_ ctx: CGContext, width: Int, height: Int, to path: String) {
+    guard let cg = ctx.makeImage() else { fatalError("makeImage failed") }
+    let rCtx = makeContext(width: width, height: height)
+    rCtx.draw(cg, in: CGRect(x: 0, y: 0, width: width, height: height))
+    savePNG(rCtx, to: path)
 }
 
 func makeContext(width: Int, height: Int) -> CGContext {
@@ -132,7 +160,7 @@ func drawPill(_ ctx: CGContext, text: String, centerX: CGFloat, bottomY: CGFloat
     ctx.restoreGState()
 }
 
-func sharpenImage(_ image: CGImage, sharpness: Double = 0.7, contrast: Double = 1.07) -> CGImage {
+func sharpenImage(_ image: CGImage, sharpness: Double = 0.75, contrast: Double = 1.07) -> CGImage {
     let ciCtx = CIContext()
     var ciImg = CIImage(cgImage: image)
     if let sharpe = CIFilter(name: "CISharpenLuminance") {
@@ -151,13 +179,18 @@ func sharpenImage(_ image: CGImage, sharpness: Double = 0.7, contrast: Double = 
 
 func drawGlassBadge(_ ctx: CGContext, rect: CGRect, radius: CGFloat, tint: NSColor, border: NSColor) {
     ctx.saveGState()
-    ctx.setShadow(offset: CGSize(width: 0, height: -20), blur: 55, color: NSColor(white: 0, alpha: 0.55).cgColor)
+    ctx.setShadow(offset: CGSize(width: 0, height: -18), blur: 48, color: NSColor(white: 0, alpha: 0.55).cgColor)
     drawRoundedRect(ctx, rect: rect, radius: radius, fill: tint, stroke: border, lineWidth: 3)
     ctx.restoreGState()
 }
 
+// Apple App Store Connect ART SAFE AREAS (CG bottom-left origin):
+// 1. Universal 16:9 (5244x2950):   x: 1921..3323 (w: 1402), y: 1324..2286 (h: 962)
+// 2. Header 21:9 (3840x1646):      x: 1100..2740 (w: 1640), y: 494..1152  (h: 658)
+// 3. Search Results 3:2 (3840x2560): x: 840..3000 (w: 2160), y: 768..1792  (h: 1024)
+
 // ============================================================================
-// 1. CENTSWEEP v2 (Clean Vector Emerald + Glowing Dual Wave + 0.00 Balance Widget)
+// 1. CENTSWEEP v3 (Aligned strictly inside Apple Art Safe Areas)
 // ============================================================================
 do {
     func drawCentSweepBackdrop(_ ctx: CGContext, width: CGFloat, height: CGFloat, glowCenter: CGPoint) {
@@ -168,71 +201,67 @@ do {
         ] as CFArray, locations: [0, 0.52, 1])!
         ctx.drawLinearGradient(bgGrad, start: CGPoint(x: 0, y: height), end: CGPoint(x: width, y: 0), options: [])
 
-        // Soft emerald radial aura behind focal widget
         let glowGrad = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: [
-            nsColor(0x57d99f, alpha: 0.20).cgColor,
+            nsColor(0x57d99f, alpha: 0.22).cgColor,
             nsColor(0x57d99f, alpha: 0.06).cgColor,
             nsColor(0x07120e, alpha: 0.0).cgColor
         ] as CFArray, locations: [0, 0.45, 1])!
-        ctx.drawRadialGradient(glowGrad, startCenter: glowCenter, startRadius: 60, endCenter: glowCenter, endRadius: width * 0.42, options: [])
+        ctx.drawRadialGradient(glowGrad, startCenter: glowCenter, startRadius: 50, endCenter: glowCenter, endRadius: width * 0.36, options: [])
 
-        // Smooth dual sweeping mint curves across canvas (no muddy bottom artifact)
         ctx.saveGState()
         ctx.setLineCap(.round)
         ctx.setStrokeColor(nsColor(0x57d99f, alpha: 0.28).cgColor)
-        ctx.setLineWidth(10)
-        ctx.setShadow(offset: .zero, blur: 48, color: nsColor(0x57d99f, alpha: 0.65).cgColor)
-        ctx.move(to: CGPoint(x: -120, y: height * 0.16))
+        ctx.setLineWidth(9)
+        ctx.setShadow(offset: .zero, blur: 44, color: nsColor(0x57d99f, alpha: 0.65).cgColor)
+        ctx.move(to: CGPoint(x: -120, y: height * 0.24))
         ctx.addCurve(
-            to: CGPoint(x: width + 120, y: height * 0.78),
-            control1: CGPoint(x: width * 0.34, y: height * 0.26),
-            control2: CGPoint(x: width * 0.66, y: height * 0.58)
+            to: CGPoint(x: width + 120, y: height * 0.80),
+            control1: CGPoint(x: width * 0.34, y: height * 0.34),
+            control2: CGPoint(x: width * 0.66, y: height * 0.62)
         )
         ctx.strokePath()
 
-        ctx.setShadow(offset: .zero, blur: 20, color: nsColor(0x57d99f, alpha: 0.35).cgColor)
+        ctx.setShadow(offset: .zero, blur: 18, color: nsColor(0x57d99f, alpha: 0.35).cgColor)
         ctx.setStrokeColor(nsColor(0x57d99f, alpha: 0.12).cgColor)
         ctx.setLineWidth(4)
-        ctx.move(to: CGPoint(x: -120, y: height * 0.22))
+        ctx.move(to: CGPoint(x: -120, y: height * 0.30))
         ctx.addCurve(
-            to: CGPoint(x: width + 120, y: height * 0.85),
-            control1: CGPoint(x: width * 0.32, y: height * 0.33),
-            control2: CGPoint(x: width * 0.68, y: height * 0.65)
+            to: CGPoint(x: width + 120, y: height * 0.86),
+            control1: CGPoint(x: width * 0.32, y: height * 0.40),
+            control2: CGPoint(x: width * 0.68, y: height * 0.68)
         )
         ctx.strokePath()
         ctx.restoreGState()
     }
 
     func drawCentSweepWidget(_ ctx: CGContext, rect: CGRect) {
-        drawGlassBadge(ctx, rect: rect, radius: rect.width * 0.09, tint: nsColor(0x0f211a, alpha: 0.86), border: nsColor(0x57d99f, alpha: 0.42))
+        drawGlassBadge(ctx, rect: rect, radius: rect.width * 0.10, tint: nsColor(0x0f211a, alpha: 0.88), border: nsColor(0x57d99f, alpha: 0.44))
 
-        // Top subtle label inside widget
         drawText(
             ctx,
             "APPLE ID BALANCE",
-            at: CGPoint(x: rect.minX, y: rect.maxY - rect.height * 0.075),
-            font: NSFont.systemFont(ofSize: rect.width * 0.028, weight: .semibold),
-            color: nsColor(0xffffff, alpha: 0.55),
+            at: CGPoint(x: rect.minX, y: rect.maxY - rect.height * 0.08),
+            font: NSFont.systemFont(ofSize: rect.width * 0.032, weight: .semibold),
+            color: nsColor(0xffffff, alpha: 0.58),
             align: .center,
             maxWidth: rect.width
         )
 
-        let cCenter = CGPoint(x: rect.midX, y: rect.midY + rect.height * 0.02)
-        let ringR = rect.width * 0.285
+        let cCenter = CGPoint(x: rect.midX, y: rect.midY + rect.height * 0.015)
+        let ringR = rect.width * 0.28
         ctx.saveGState()
-        ctx.setLineWidth(rect.width * 0.036)
+        ctx.setLineWidth(rect.width * 0.038)
         ctx.setLineCap(.round)
         ctx.setStrokeColor(nsColor(0xffffff, alpha: 0.10).cgColor)
         ctx.addArc(center: cCenter, radius: ringR, startAngle: 0, endAngle: .pi * 2, clockwise: false)
         ctx.strokePath()
 
         ctx.setStrokeColor(nsColor(0x57d99f).cgColor)
-        ctx.setShadow(offset: .zero, blur: 36, color: nsColor(0x57d99f, alpha: 0.7).cgColor)
+        ctx.setShadow(offset: .zero, blur: 32, color: nsColor(0x57d99f, alpha: 0.72).cgColor)
         ctx.addArc(center: cCenter, radius: ringR, startAngle: .pi * 0.5, endAngle: -.pi * 0.34, clockwise: true)
         ctx.strokePath()
         ctx.restoreGState()
 
-        // Crisp 0.00 centered inside ring
         let zeroSize = rect.width * 0.165
         drawText(
             ctx,
@@ -251,84 +280,62 @@ do {
             bottomY: rect.minY + rect.height * 0.075,
             bg: nsColor(0x57d99f, alpha: 0.16),
             fg: nsColor(0x57d99f),
-            fontSize: rect.width * 0.034,
-            padX: rect.width * 0.042,
+            fontSize: rect.width * 0.036,
+            padX: rect.width * 0.045,
             padY: rect.height * 0.016,
-            border: nsColor(0x57d99f, alpha: 0.3)
+            border: nsColor(0x57d99f, alpha: 0.30)
         )
     }
 
-    // Header v2: 5244x2950 (centered in 3840x1646 safe zone)
-    let hCtx = makeContext(width: 5244, height: 2950)
-    drawCentSweepBackdrop(hCtx, width: 5244, height: 2950, glowCenter: CGPoint(x: 2622, y: 1475))
+    func drawCentSweepTitle(_ ctx: CGContext, fontSize: CGFloat, at point: CGPoint, align: NSTextAlignment, maxWidth: CGFloat) {
+        let csTitle = NSMutableAttributedString(string: "Cent", attributes: [
+            .font: NSFont.systemFont(ofSize: fontSize, weight: .bold),
+            .foregroundColor: NSColor.white
+        ])
+        csTitle.append(NSAttributedString(string: "Sweep", attributes: [
+            .font: NSFont.systemFont(ofSize: fontSize, weight: .bold),
+            .foregroundColor: nsColor(0x57d99f)
+        ]))
+        let style = NSMutableParagraphStyle()
+        style.alignment = align
+        csTitle.addAttribute(.paragraphStyle, value: style, range: NSRange(location: 0, length: csTitle.length))
+        drawAttributedText(ctx, csTitle, at: point, maxWidth: maxWidth)
+    }
 
-    // Subtle flanking glass cards in safe zone showing balance sweep concept without clutter
-    let leftCard = CGRect(x: 960, y: 1085, width: 760, height: 780)
-    drawGlassBadge(hCtx, rect: leftCard, radius: 70, tint: nsColor(0x0c1b15, alpha: 0.55), border: nsColor(0x57d99f, alpha: 0.16))
-    drawText(hCtx, "LEFTOVER", at: CGPoint(x: leftCard.minX, y: leftCard.maxY - 95), font: NSFont.systemFont(ofSize: 38, weight: .semibold), color: nsColor(0xffffff, alpha: 0.45), align: .center, maxWidth: leftCard.width)
-    drawText(hCtx, "0.47", at: CGPoint(x: leftCard.minX, y: leftCard.midY + 95), font: NSFont.monospacedDigitSystemFont(ofSize: 145, weight: .bold), color: nsColor(0xffffff, alpha: 0.55), align: .center, maxWidth: leftCard.width)
-    drawPill(hCtx, text: "BEFORE", centerX: leftCard.midX, bottomY: leftCard.minY + 90, bg: nsColor(0xffffff, alpha: 0.06), fg: nsColor(0xffffff, alpha: 0.5), fontSize: 32, padX: 34, padY: 14)
+    // 1A. Universal / Header 16:9 (5244x2950) -> Safe Area: x 1921..3323, y 1324..2286
+    let h5Ctx = makeContext(width: 5244, height: 2950)
+    drawCentSweepBackdrop(h5Ctx, width: 5244, height: 2950, glowCenter: CGPoint(x: 2622, y: 1750))
+    drawCentSweepTitle(h5Ctx, fontSize: 132, at: CGPoint(x: 1921, y: 2265), align: .center, maxWidth: 1402)
+    drawCentSweepWidget(h5Ctx, rect: CGRect(x: 2262, y: 1345, width: 720, height: 720))
+    savePNG(h5Ctx, to: "\(repo)/resource/banner/CentSweep/v4/header-5244x2950.png")
 
-    let rightCard = CGRect(x: 3524, y: 1085, width: 760, height: 780)
-    drawGlassBadge(hCtx, rect: rightCard, radius: 70, tint: nsColor(0x0c1b15, alpha: 0.55), border: nsColor(0x57d99f, alpha: 0.22))
-    drawText(hCtx, "READY", at: CGPoint(x: rightCard.minX, y: rightCard.maxY - 95), font: NSFont.systemFont(ofSize: 38, weight: .semibold), color: nsColor(0x57d99f, alpha: 0.75), align: .center, maxWidth: rightCard.width)
-    drawText(hCtx, "REGION", at: CGPoint(x: rightCard.minX, y: rightCard.midY + 60), font: NSFont.systemFont(ofSize: 78, weight: .bold), color: .white, align: .center, maxWidth: rightCard.width)
-    drawPill(hCtx, text: "SWITCH", centerX: rightCard.midX, bottomY: rightCard.minY + 90, bg: nsColor(0x57d99f, alpha: 0.14), fg: nsColor(0x57d99f), fontSize: 32, padX: 34, padY: 14)
+    // 1B. Header 21:9 (3840x1646) -> Safe Area: x 1100..2740, y 494..1152
+    let h21Ctx = makeContext(width: 3840, height: 1646)
+    drawCentSweepBackdrop(h21Ctx, width: 3840, height: 1646, glowCenter: CGPoint(x: 2250, y: 823))
+    drawCentSweepTitle(h21Ctx, fontSize: 145, at: CGPoint(x: 1120, y: 940), align: .left, maxWidth: 920)
+    drawRoundedRect(h21Ctx, rect: CGRect(x: 1128, y: 735, width: 170, height: 10), radius: 5, fill: nsColor(0x57d99f))
+    drawCentSweepWidget(h21Ctx, rect: CGRect(x: 2080, y: 510, width: 626, height: 626))
+    savePNG(h21Ctx, to: "\(repo)/resource/banner/CentSweep/v4/header-3840x1646.png")
 
-    // Center hero widget
-    drawCentSweepWidget(hCtx, rect: CGRect(x: 1922, y: 775, width: 1400, height: 1400))
-    saveJPEG(hCtx, to: "\(repo)/resource/banner/CentSweep/v2/header-5244x2950.jpg")
+    // 1C. Search Results 3:2 (3840x2560 & 1920x1280) -> Safe Area: x 840..3000, y 768..1792
+    let s32Ctx = makeContext(width: 3840, height: 2560)
+    drawCentSweepBackdrop(s32Ctx, width: 3840, height: 2560, glowCenter: CGPoint(x: 2480, y: 1280))
+    drawCentSweepTitle(s32Ctx, fontSize: 190, at: CGPoint(x: 860, y: 1430), align: .left, maxWidth: 1100)
+    drawRoundedRect(s32Ctx, rect: CGRect(x: 870, y: 1150, width: 210, height: 12), radius: 6, fill: nsColor(0x57d99f))
+    drawCentSweepWidget(s32Ctx, rect: CGRect(x: 2000, y: 790, width: 980, height: 980))
+    savePNG(s32Ctx, to: "\(repo)/resource/banner/CentSweep/v4/search-results-3840x2560.png")
+    saveResizedPNG(s32Ctx, width: 1920, height: 1280, to: "\(repo)/resource/banner/CentSweep/v4/search-results-1920x1280.png")
 
-    // Header v3: 5244x2950 (adds CentSweep title cleanly inside 3840x1646 safe zone)
-    let h3Ctx = makeContext(width: 5244, height: 2950)
-    drawCentSweepBackdrop(h3Ctx, width: 5244, height: 2950, glowCenter: CGPoint(x: 2622, y: 1380))
-
-    let csTitle = NSMutableAttributedString(string: "Cent", attributes: [
-        .font: NSFont.systemFont(ofSize: 155, weight: .bold),
-        .foregroundColor: NSColor.white
-    ])
-    csTitle.append(NSAttributedString(string: "Sweep", attributes: [
-        .font: NSFont.systemFont(ofSize: 155, weight: .bold),
-        .foregroundColor: nsColor(0x57d99f)
-    ]))
-    let csStyle = NSMutableParagraphStyle()
-    csStyle.alignment = .center
-    csTitle.addAttribute(.paragraphStyle, value: csStyle, range: NSRange(location: 0, length: csTitle.length))
-    drawAttributedText(h3Ctx, csTitle, at: CGPoint(x: 0, y: 2245), maxWidth: 5244)
-
-    let l3Card = CGRect(x: 960, y: 970, width: 760, height: 780)
-    drawGlassBadge(h3Ctx, rect: l3Card, radius: 70, tint: nsColor(0x0c1b15, alpha: 0.55), border: nsColor(0x57d99f, alpha: 0.16))
-    drawText(h3Ctx, "LEFTOVER", at: CGPoint(x: l3Card.minX, y: l3Card.maxY - 95), font: NSFont.systemFont(ofSize: 38, weight: .semibold), color: nsColor(0xffffff, alpha: 0.45), align: .center, maxWidth: l3Card.width)
-    drawText(h3Ctx, "0.47", at: CGPoint(x: l3Card.minX, y: l3Card.midY + 95), font: NSFont.monospacedDigitSystemFont(ofSize: 145, weight: .bold), color: nsColor(0xffffff, alpha: 0.55), align: .center, maxWidth: l3Card.width)
-    drawPill(h3Ctx, text: "BEFORE", centerX: l3Card.midX, bottomY: l3Card.minY + 90, bg: nsColor(0xffffff, alpha: 0.06), fg: nsColor(0xffffff, alpha: 0.5), fontSize: 32, padX: 34, padY: 14)
-
-    let r3Card = CGRect(x: 3524, y: 970, width: 760, height: 780)
-    drawGlassBadge(h3Ctx, rect: r3Card, radius: 70, tint: nsColor(0x0c1b15, alpha: 0.55), border: nsColor(0x57d99f, alpha: 0.22))
-    drawText(h3Ctx, "READY", at: CGPoint(x: r3Card.minX, y: r3Card.maxY - 95), font: NSFont.systemFont(ofSize: 38, weight: .semibold), color: nsColor(0x57d99f, alpha: 0.75), align: .center, maxWidth: r3Card.width)
-    drawText(h3Ctx, "REGION", at: CGPoint(x: r3Card.minX, y: r3Card.midY + 60), font: NSFont.systemFont(ofSize: 78, weight: .bold), color: .white, align: .center, maxWidth: r3Card.width)
-    drawPill(h3Ctx, text: "SWITCH", centerX: r3Card.midX, bottomY: r3Card.minY + 90, bg: nsColor(0x57d99f, alpha: 0.14), fg: nsColor(0x57d99f), fontSize: 32, padX: 34, padY: 14)
-
-    drawCentSweepWidget(h3Ctx, rect: CGRect(x: 1962, y: 710, width: 1320, height: 1320))
-    saveJPEG(h3Ctx, to: "\(repo)/resource/banner/CentSweep/v3/header-5244x2950.jpg")
-
-    // Search Results v2: 3840x2560 ("CentSweep" on left + hero widget on right)
-    let sCtx = makeContext(width: 3840, height: 2560)
-    drawCentSweepBackdrop(sCtx, width: 3840, height: 2560, glowCenter: CGPoint(x: 2740, y: 1280))
-
-    drawText(sCtx, "Cent", at: CGPoint(x: 340, y: 1620), font: NSFont.systemFont(ofSize: 280, weight: .bold), color: .white)
-    drawText(sCtx, "Sweep", at: CGPoint(x: 340, y: 1300), font: NSFont.systemFont(ofSize: 280, weight: .bold), color: nsColor(0x57d99f))
-    drawRoundedRect(sCtx, rect: CGRect(x: 350, y: 920, width: 260, height: 14), radius: 7, fill: nsColor(0x57d99f))
-
-    drawCentSweepWidget(sCtx, rect: CGRect(x: 1980, y: 540, width: 1480, height: 1480))
-    saveJPEG(sCtx, to: "\(repo)/resource/banner/CentSweep/v2/search-results-3840x2560.jpg")
-    saveJPEG(sCtx, to: "\(repo)/resource/banner/CentSweep/v3/search-results-3840x2560.jpg")
+    // 1D. Search Results 16:9 (5244x2950) -> Safe Area: x 1921..3323, y 1324..2286 (same safe focal block as Universal)
+    savePNG(h5Ctx, to: "\(repo)/resource/banner/CentSweep/v4/search-results-5244x2950.png")
 }
 
 // ============================================================================
-// 2. NIGHTWELL v2 (Twilight + Subtle Stars + Sleep Stats Widget + "Nightwell")
+// 2. NIGHTWELL v3 (Aligned strictly inside Apple Art Safe Areas)
 // ============================================================================
 do {
     let nwBase = loadCGImage("\(repo)/resource/banner/Nightwell/v1/header-5244x2950.jpg")
+    let nwSharp = sharpenImage(nwBase, sharpness: 0.78, contrast: 1.07)
 
     func drawSparkleStar(_ ctx: CGContext, center: CGPoint, radius: CGFloat, alpha: CGFloat) {
         ctx.saveGState()
@@ -362,8 +369,7 @@ do {
     }
 
     func drawSleepStatsWidget(_ ctx: CGContext, rect: CGRect) {
-        // High opacity tint cleanly covers any underlying badge from v1 base
-        drawGlassBadge(ctx, rect: rect, radius: rect.width * 0.085, tint: nsColor(0x061325, alpha: 0.94), border: nsColor(0x38bdf8, alpha: 0.42))
+        drawGlassBadge(ctx, rect: rect, radius: rect.width * 0.095, tint: nsColor(0x061325, alpha: 0.94), border: nsColor(0x38bdf8, alpha: 0.44))
 
         let cCenter = CGPoint(x: rect.midX, y: rect.midY + rect.height * 0.045)
         let rOuter = rect.width * 0.34
@@ -377,7 +383,7 @@ do {
         ctx.strokePath()
 
         ctx.setStrokeColor(nsColor(0x38bdf8).cgColor)
-        ctx.setShadow(offset: .zero, blur: 28, color: nsColor(0x38bdf8, alpha: 0.65).cgColor)
+        ctx.setShadow(offset: .zero, blur: 26, color: nsColor(0x38bdf8, alpha: 0.65).cgColor)
         ctx.addArc(center: cCenter, radius: rOuter, startAngle: .pi * 0.5, endAngle: -.pi * 0.85, clockwise: true)
         ctx.strokePath()
 
@@ -391,7 +397,6 @@ do {
         ctx.strokePath()
         ctx.restoreGState()
 
-        // Sleep duration stat centered in rings
         let statSize = rect.width * 0.11
         drawText(
             ctx,
@@ -406,7 +411,7 @@ do {
             ctx,
             "DEEP · REM",
             at: CGPoint(x: rect.minX, y: cCenter.y - statSize * 0.52),
-            font: NSFont.systemFont(ofSize: rect.width * 0.026, weight: .semibold),
+            font: NSFont.systemFont(ofSize: rect.width * 0.028, weight: .semibold),
             color: nsColor(0x38bdf8, alpha: 0.85),
             align: .center,
             maxWidth: rect.width
@@ -419,209 +424,308 @@ do {
             bottomY: rect.minY + rect.height * 0.072,
             bg: nsColor(0x38bdf8, alpha: 0.16),
             fg: nsColor(0x38bdf8),
-            fontSize: rect.width * 0.036,
+            fontSize: rect.width * 0.038,
             padX: rect.width * 0.045,
             padY: rect.height * 0.016,
             border: nsColor(0x38bdf8, alpha: 0.28)
         )
     }
 
-    // Header v2: 5244x2950
-    let hCtx = makeContext(width: 5244, height: 2950)
-    drawAspectFill(hCtx, image: nwBase, in: CGRect(x: 0, y: 0, width: 5244, height: 2950))
-    drawSkyStars(hCtx, points: [
-        (1480, 2460, 18, true, 0.82),
-        (1820, 2180, 6, false, 0.55),
-        (2140, 2580, 14, true, 0.72),
-        (2980, 2480, 20, true, 0.88),
-        (3240, 2180, 5, false, 0.50),
-        (3760, 2540, 15, true, 0.75),
-        (4180, 2240, 6, false, 0.55),
-        (4560, 2440, 16, true, 0.70),
-        (1650, 2660, 5, false, 0.45),
-        (3480, 2640, 5, false, 0.45)
-    ])
-    drawSleepStatsWidget(hCtx, rect: CGRect(x: 3240, y: 780, width: 1200, height: 1200))
-    saveJPEG(hCtx, to: "\(repo)/resource/banner/Nightwell/v2/header-5244x2950.jpg")
+    func drawNightwellTitle(_ ctx: CGContext, fontSize: CGFloat, at point: CGPoint, align: NSTextAlignment, maxWidth: CGFloat) {
+        let titleAttr = NSMutableAttributedString(string: "Night", attributes: [
+            .font: NSFont.systemFont(ofSize: fontSize, weight: .bold),
+            .foregroundColor: NSColor.white
+        ])
+        titleAttr.append(NSAttributedString(string: "well", attributes: [
+            .font: NSFont.systemFont(ofSize: fontSize, weight: .bold),
+            .foregroundColor: nsColor(0x38bdf8)
+        ]))
+        let style = NSMutableParagraphStyle()
+        style.alignment = align
+        titleAttr.addAttribute(.paragraphStyle, value: style, range: NSRange(location: 0, length: titleAttr.length))
+        ctx.saveGState()
+        ctx.setShadow(offset: CGSize(width: 0, height: -5), blur: 24, color: nsColor(0x040b16, alpha: 0.85).cgColor)
+        drawAttributedText(ctx, titleAttr, at: point, maxWidth: maxWidth)
+        ctx.restoreGState()
+    }
 
-    // Search Results v2: 3840x2560
-    let sCtx = makeContext(width: 3840, height: 2560)
-    drawAspectFill(sCtx, image: nwBase, in: CGRect(x: -660, y: -190, width: 4720, height: 2940))
+    // Helper to draw clean Nightwell twilight backdrop without any baked-in v1 widget
+    func drawCleanNightwellBackdrop(_ ctx: CGContext, width: CGFloat, height: CGFloat, cropRect: CGRect) {
+        drawAspectFill(ctx, image: nwSharp, in: cropRect)
+        // Completely paint over the right-side baked v1 badge area with matching twilight sky + sunset glow + wave
+        let cleanRight = CGRect(x: width * 0.58, y: 0, width: width * 0.42, height: height)
+        ctx.saveGState()
+        // Smooth horizontal mask starting from clean sky at 0.58 -> 0.65
+        let skyGrad = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: [
+            nsColor(0x061325, alpha: 0.0).cgColor,
+            nsColor(0x07152a, alpha: 0.98).cgColor,
+            nsColor(0x081830, alpha: 1.0).cgColor
+        ] as CFArray, locations: [0, 0.16, 1])!
+        ctx.drawLinearGradient(skyGrad, start: CGPoint(x: cleanRight.minX, y: height * 0.5), end: CGPoint(x: width, y: height * 0.5), options: [])
 
-    let lFade = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: [
-        nsColor(0x050e1c, alpha: 0.96).cgColor,
-        nsColor(0x050e1c, alpha: 0.86).cgColor,
+        // Warm amber sunset horizon on bottom-right
+        let sunsetGlow = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: [
+            nsColor(0xf59e0b, alpha: 0.34).cgColor,
+            nsColor(0xd97706, alpha: 0.14).cgColor,
+            nsColor(0x07152a, alpha: 0.0).cgColor
+        ] as CFArray, locations: [0, 0.45, 1])!
+        ctx.drawRadialGradient(sunsetGlow, startCenter: CGPoint(x: width * 0.88, y: height * 0.24), startRadius: 40, endCenter: CGPoint(x: width * 0.88, y: height * 0.24), endRadius: width * 0.30, options: [])
+
+        // Calm dark sea reflection at bottom-right
+        let seaGrad = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: [
+            nsColor(0x040d1a, alpha: 0.95).cgColor,
+            nsColor(0x061325, alpha: 0.0).cgColor
+        ] as CFArray, locations: [0, 1])!
+        ctx.drawLinearGradient(seaGrad, start: CGPoint(x: width * 0.8, y: 0), end: CGPoint(x: width * 0.8, y: height * 0.30), options: [])
+
+        // Smooth cyan soundwave continuing across right side
+        ctx.setLineCap(.round)
+        ctx.setStrokeColor(nsColor(0x38bdf8, alpha: 0.24).cgColor)
+        ctx.setLineWidth(height * 0.003)
+        ctx.setShadow(offset: .zero, blur: 24, color: nsColor(0x38bdf8, alpha: 0.55).cgColor)
+        ctx.move(to: CGPoint(x: width * 0.56, y: height * 0.48))
+        ctx.addCurve(
+            to: CGPoint(x: width + 80, y: height * 0.52),
+            control1: CGPoint(x: width * 0.72, y: height * 0.58),
+            control2: CGPoint(x: width * 0.86, y: height * 0.40)
+        )
+        ctx.strokePath()
+        ctx.restoreGState()
+    }
+
+    // 2A. Universal 16:9 (5244x2950) -> Safe Area: x 1921..3323, y 1324..2286
+    let h5Ctx = makeContext(width: 5244, height: 2950)
+    drawCleanNightwellBackdrop(h5Ctx, width: 5244, height: 2950, cropRect: CGRect(x: 0, y: 0, width: 5244, height: 2950))
+    let cGlow = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: [
+        nsColor(0x050e1c, alpha: 0.45).cgColor,
         nsColor(0x050e1c, alpha: 0.0).cgColor
-    ] as CFArray, locations: [0, 0.28, 0.54])!
-    sCtx.drawLinearGradient(lFade, start: CGPoint(x: 0, y: 1280), end: CGPoint(x: 2400, y: 1280), options: [])
-
-    drawSkyStars(sCtx, points: [
-        (1460, 2180, 16, true, 0.80),
-        (1780, 2320, 5, false, 0.52),
-        (2560, 2260, 18, true, 0.85),
-        (3120, 2340, 6, false, 0.55),
-        (3420, 2160, 14, true, 0.72),
-        (820, 2140, 5, false, 0.42),
-        (1140, 2290, 13, true, 0.65)
-    ])
-
-    // App name "Nightwell" on left (Night white + well cyan)
-    let titleAttr = NSMutableAttributedString(string: "Night", attributes: [
-        .font: NSFont.systemFont(ofSize: 270, weight: .bold),
-        .foregroundColor: NSColor.white
-    ])
-    titleAttr.append(NSAttributedString(string: "well", attributes: [
-        .font: NSFont.systemFont(ofSize: 270, weight: .bold),
-        .foregroundColor: nsColor(0x38bdf8)
-    ]))
-    drawAttributedText(sCtx, titleAttr, at: CGPoint(x: 260, y: 1470), maxWidth: 1600)
-    drawRoundedRect(sCtx, rect: CGRect(x: 270, y: 1090, width: 240, height: 14), radius: 7, fill: nsColor(0xf59e0b))
-
-    // Right widget cleanly covers old v1 badge
-    drawSleepStatsWidget(sCtx, rect: CGRect(x: 2040, y: 540, width: 1440, height: 1440))
-    saveJPEG(sCtx, to: "\(repo)/resource/banner/Nightwell/v2/search-results-3840x2560.jpg")
-
-    // ========================================================================
-    // NIGHTWELL v3 (Crisper/Sharper Backdrop & Moon + "Nightwell" in Header)
-    // ========================================================================
-    let nwSharp = sharpenImage(nwBase, sharpness: 0.78, contrast: 1.07)
-
-    // Header v3: 5244x2950
-    let h3Ctx = makeContext(width: 5244, height: 2950)
-    drawAspectFill(h3Ctx, image: nwSharp, in: CGRect(x: 0, y: 0, width: 5244, height: 2950))
-    drawSkyStars(h3Ctx, points: [
+    ] as CFArray, locations: [0, 1])!
+    h5Ctx.drawRadialGradient(cGlow, startCenter: CGPoint(x: 2622, y: 1800), startRadius: 200, endCenter: CGPoint(x: 2622, y: 1800), endRadius: 1100, options: [])
+    drawSkyStars(h5Ctx, points: [
         (1480, 2460, 18, true, 0.85),
-        (1820, 2180, 6, false, 0.58),
         (2140, 2580, 14, true, 0.75),
         (2980, 2480, 20, true, 0.90),
-        (3240, 2180, 5, false, 0.52),
         (3760, 2540, 15, true, 0.78),
-        (4180, 2240, 6, false, 0.58),
-        (4560, 2440, 16, true, 0.74),
-        (1650, 2660, 5, false, 0.48),
-        (3480, 2640, 5, false, 0.48)
+        (4560, 2440, 16, true, 0.74)
     ])
+    drawNightwellTitle(h5Ctx, fontSize: 122, at: CGPoint(x: 1921, y: 2268), align: .center, maxWidth: 1402)
+    drawSleepStatsWidget(h5Ctx, rect: CGRect(x: 2277, y: 1340, width: 690, height: 690))
+    savePNG(h5Ctx, to: "\(repo)/resource/banner/Nightwell/v4/header-5244x2950.png")
+    savePNG(h5Ctx, to: "\(repo)/resource/banner/Nightwell/v4/search-results-5244x2950.png")
 
-    let nwHeadTitle = NSMutableAttributedString(string: "Night", attributes: [
-        .font: NSFont.systemFont(ofSize: 185, weight: .bold),
-        .foregroundColor: NSColor.white
+    // 2B. Header 21:9 (3840x1646) -> Safe Area: x 1100..2740, y 494..1152
+    let h21Ctx = makeContext(width: 3840, height: 1646)
+    drawCleanNightwellBackdrop(h21Ctx, width: 3840, height: 1646, cropRect: CGRect(x: 0, y: -320, width: 3840, height: 2160))
+    let lFade21 = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: [
+        nsColor(0x050e1c, alpha: 0.78).cgColor,
+        nsColor(0x050e1c, alpha: 0.55).cgColor,
+        nsColor(0x050e1c, alpha: 0.0).cgColor
+    ] as CFArray, locations: [0, 0.42, 0.72])!
+    h21Ctx.drawLinearGradient(lFade21, start: CGPoint(x: 700, y: 823), end: CGPoint(x: 2400, y: 823), options: [])
+    drawSkyStars(h21Ctx, points: [
+        (1100, 1440, 14, true, 0.85),
+        (2200, 1460, 16, true, 0.90),
+        (2850, 1480, 13, true, 0.78)
     ])
-    nwHeadTitle.append(NSAttributedString(string: "well", attributes: [
-        .font: NSFont.systemFont(ofSize: 185, weight: .bold),
-        .foregroundColor: nsColor(0x38bdf8)
-    ]))
-    h3Ctx.saveGState()
-    h3Ctx.setShadow(offset: CGSize(width: 0, height: -6), blur: 28, color: nsColor(0x040b16, alpha: 0.85).cgColor)
-    drawAttributedText(h3Ctx, nwHeadTitle, at: CGPoint(x: 1240, y: 1680), maxWidth: 1500)
-    h3Ctx.restoreGState()
-    drawRoundedRect(h3Ctx, rect: CGRect(x: 1250, y: 1410, width: 220, height: 12), radius: 6, fill: nsColor(0xf59e0b))
+    drawNightwellTitle(h21Ctx, fontSize: 150, at: CGPoint(x: 1120, y: 940), align: .left, maxWidth: 920)
+    drawRoundedRect(h21Ctx, rect: CGRect(x: 1128, y: 735, width: 170, height: 10), radius: 5, fill: nsColor(0xf59e0b))
+    drawSleepStatsWidget(h21Ctx, rect: CGRect(x: 2080, y: 510, width: 626, height: 626))
+    savePNG(h21Ctx, to: "\(repo)/resource/banner/Nightwell/v4/header-3840x1646.png")
 
-    drawSleepStatsWidget(h3Ctx, rect: CGRect(x: 3240, y: 780, width: 1200, height: 1200))
-    saveJPEG(h3Ctx, to: "\(repo)/resource/banner/Nightwell/v3/header-5244x2950.jpg")
-
-    // Search Results v3: 3840x2560 (sharper backdrop, moon & waves + same Nightwell layout)
-    let s3Ctx = makeContext(width: 3840, height: 2560)
-    drawAspectFill(s3Ctx, image: nwSharp, in: CGRect(x: -660, y: -190, width: 4720, height: 2940))
-    s3Ctx.drawLinearGradient(lFade, start: CGPoint(x: 0, y: 1280), end: CGPoint(x: 2400, y: 1280), options: [])
-    drawSkyStars(s3Ctx, points: [
+    // 2C. Search Results 3:2 (3840x2560 & 1920x1280) -> Safe Area: x 840..3000, y 768..1792
+    let s32Ctx = makeContext(width: 3840, height: 2560)
+    drawCleanNightwellBackdrop(s32Ctx, width: 3840, height: 2560, cropRect: CGRect(x: -440, y: -190, width: 4720, height: 2940))
+    let lFade32 = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: [
+        nsColor(0x050e1c, alpha: 0.92).cgColor,
+        nsColor(0x050e1c, alpha: 0.78).cgColor,
+        nsColor(0x050e1c, alpha: 0.0).cgColor
+    ] as CFArray, locations: [0, 0.45, 0.75])!
+    s32Ctx.drawLinearGradient(lFade32, start: CGPoint(x: 0, y: 1280), end: CGPoint(x: 2600, y: 1280), options: [])
+    drawSkyStars(s32Ctx, points: [
         (1460, 2180, 16, true, 0.84),
-        (1780, 2320, 5, false, 0.55),
         (2560, 2260, 18, true, 0.88),
         (3120, 2340, 6, false, 0.58),
-        (3420, 2160, 14, true, 0.76),
-        (820, 2140, 5, false, 0.45),
         (1140, 2290, 13, true, 0.68)
     ])
-    drawAttributedText(s3Ctx, titleAttr, at: CGPoint(x: 260, y: 1470), maxWidth: 1600)
-    drawRoundedRect(s3Ctx, rect: CGRect(x: 270, y: 1090, width: 240, height: 14), radius: 7, fill: nsColor(0xf59e0b))
-    drawSleepStatsWidget(s3Ctx, rect: CGRect(x: 2040, y: 540, width: 1440, height: 1440))
-    saveJPEG(s3Ctx, to: "\(repo)/resource/banner/Nightwell/v3/search-results-3840x2560.jpg")
+    drawNightwellTitle(s32Ctx, fontSize: 195, at: CGPoint(x: 860, y: 1430), align: .left, maxWidth: 1100)
+    drawRoundedRect(s32Ctx, rect: CGRect(x: 870, y: 1150, width: 210, height: 12), radius: 6, fill: nsColor(0xf59e0b))
+    drawSleepStatsWidget(s32Ctx, rect: CGRect(x: 2000, y: 790, width: 980, height: 980))
+    savePNG(s32Ctx, to: "\(repo)/resource/banner/Nightwell/v4/search-results-3840x2560.png")
+    saveResizedPNG(s32Ctx, width: 1920, height: 1280, to: "\(repo)/resource/banner/Nightwell/v4/search-results-1920x1280.png")
 }
 
 // ============================================================================
-// 3. FILTER STUDIO v2 (Header with "Filter Studio" Title + v1 Search Results)
+// 3. FILTER STUDIO v2 (Aligned strictly inside Apple Art Safe Areas)
 // ============================================================================
 do {
     let fsHeadBase = loadCGImage("\(repo)/resource/banner/FilterStudio/v1/header-5244x2950.jpg")
-    let fsSearchBase = loadCGImage("\(repo)/resource/banner/FilterStudio/v1/search-results-3840x2560.jpg")
 
-    let hCtx = makeContext(width: 5244, height: 2950)
-    hCtx.setFillColor(nsColor(0x070A12).cgColor)
-    hCtx.fill(CGRect(x: 0, y: 0, width: 5244, height: 2950))
-    drawAspectFill(hCtx, image: fsHeadBase, in: CGRect(x: 0, y: -320, width: 5244, height: 2950))
+    func drawFilterTitle(_ ctx: CGContext, fontSize: CGFloat, at point: CGPoint, align: NSTextAlignment, maxWidth: CGFloat) {
+        let t = NSMutableAttributedString(string: "Filter ", attributes: [
+            .font: NSFont.systemFont(ofSize: fontSize, weight: .bold),
+            .foregroundColor: NSColor.white
+        ])
+        t.append(NSAttributedString(string: "Studio", attributes: [
+            .font: NSFont.systemFont(ofSize: fontSize, weight: .bold),
+            .foregroundColor: nsColor(0xF6D743)
+        ]))
+        let st = NSMutableParagraphStyle()
+        st.alignment = align
+        t.addAttribute(.paragraphStyle, value: st, range: NSRange(location: 0, length: t.length))
+        drawAttributedText(ctx, t, at: point, maxWidth: maxWidth)
+    }
 
-    let topGrad = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: [
-        nsColor(0x070A12, alpha: 1.0).cgColor,
-        nsColor(0x070A12, alpha: 0.94).cgColor,
-        nsColor(0x070A12, alpha: 0.0).cgColor
-    ] as CFArray, locations: [0, 0.45, 1])!
-    hCtx.drawLinearGradient(topGrad, start: CGPoint(x: 2622, y: 2950), end: CGPoint(x: 2622, y: 2040), options: [])
+    func drawFilterCarouselStrip(_ ctx: CGContext, in rect: CGRect) {
+        // Draw the 3-card carousel cropped tightly around the cards so all 3 fit inside Safe Area
+        ctx.saveGState()
+        let path = CGPath(roundedRect: rect, cornerWidth: 28, cornerHeight: 28, transform: nil)
+        ctx.addPath(path)
+        ctx.clip()
+        drawAspectFill(ctx, image: fsHeadBase, in: rect)
+        ctx.restoreGState()
+        // Soft edge fade on left/right of strip into #070A12
+        let edgeL = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: [nsColor(0x070A12, alpha: 1).cgColor, nsColor(0x070A12, alpha: 0).cgColor] as CFArray, locations: [0, 1])!
+        ctx.drawLinearGradient(edgeL, start: CGPoint(x: rect.minX, y: rect.midY), end: CGPoint(x: rect.minX + rect.width * 0.08, y: rect.midY), options: [])
+        ctx.drawLinearGradient(edgeL, start: CGPoint(x: rect.maxX, y: rect.midY), end: CGPoint(x: rect.maxX - rect.width * 0.08, y: rect.midY), options: [])
+        let edgeV = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: [nsColor(0x070A12, alpha: 1).cgColor, nsColor(0x070A12, alpha: 0).cgColor] as CFArray, locations: [0, 1])!
+        ctx.drawLinearGradient(edgeV, start: CGPoint(x: rect.midX, y: rect.maxY), end: CGPoint(x: rect.midX, y: rect.maxY - rect.height * 0.10), options: [])
+        ctx.drawLinearGradient(edgeV, start: CGPoint(x: rect.midX, y: rect.minY), end: CGPoint(x: rect.midX, y: rect.minY + rect.height * 0.08), options: [])
+    }
 
-    let fsTitle = NSMutableAttributedString(string: "Filter ", attributes: [
-        .font: NSFont.systemFont(ofSize: 138, weight: .bold),
+    // 3A. Universal 16:9 (5244x2950) -> Safe Area: x 1921..3323, y 1324..2286
+    let h5Ctx = makeContext(width: 5244, height: 2950)
+    h5Ctx.setFillColor(nsColor(0x070A12).cgColor)
+    h5Ctx.fill(CGRect(x: 0, y: 0, width: 5244, height: 2950))
+    drawFilterCarouselStrip(h5Ctx, in: CGRect(x: 1921, y: 1290, width: 1402, height: 790))
+    drawFilterTitle(h5Ctx, fontSize: 126, at: CGPoint(x: 1921, y: 2265), align: .center, maxWidth: 1402)
+    savePNG(h5Ctx, to: "\(repo)/resource/banner/FilterStudio/v4/header-5244x2950.png")
+
+    // Search Results 16:9 (5244x2950) -> Safe Area: x 1921..3323, y 1324..2286 with "Live Filters"
+    let s5Ctx = makeContext(width: 5244, height: 2950)
+    s5Ctx.setFillColor(nsColor(0x070A12).cgColor)
+    s5Ctx.fill(CGRect(x: 0, y: 0, width: 5244, height: 2950))
+    drawFilterCarouselStrip(s5Ctx, in: CGRect(x: 1921, y: 1290, width: 1402, height: 790))
+    let fsSearchTitle = NSMutableAttributedString(string: "Live ", attributes: [
+        .font: NSFont.systemFont(ofSize: 126, weight: .bold),
         .foregroundColor: NSColor.white
     ])
-    fsTitle.append(NSAttributedString(string: "Studio", attributes: [
-        .font: NSFont.systemFont(ofSize: 138, weight: .bold),
+    fsSearchTitle.append(NSAttributedString(string: "Filters", attributes: [
+        .font: NSFont.systemFont(ofSize: 126, weight: .bold),
         .foregroundColor: nsColor(0xF6D743)
     ]))
-    let fsStyle = NSMutableParagraphStyle()
-    fsStyle.alignment = .center
-    fsTitle.addAttribute(.paragraphStyle, value: fsStyle, range: NSRange(location: 0, length: fsTitle.length))
-    drawAttributedText(hCtx, fsTitle, at: CGPoint(x: 0, y: 2245), maxWidth: 5244)
-    saveJPEG(hCtx, to: "\(repo)/resource/banner/FilterStudio/v2/header-5244x2950.jpg")
+    let fsSearchSt = NSMutableParagraphStyle()
+    fsSearchSt.alignment = .center
+    fsSearchTitle.addAttribute(.paragraphStyle, value: fsSearchSt, range: NSRange(location: 0, length: fsSearchTitle.length))
+    drawAttributedText(s5Ctx, fsSearchTitle, at: CGPoint(x: 1921, y: 2265), maxWidth: 1402)
+    savePNG(s5Ctx, to: "\(repo)/resource/banner/FilterStudio/v4/search-results-5244x2950.png")
 
-    let sCtx = makeContext(width: 3840, height: 2560)
-    drawAspectFill(sCtx, image: fsSearchBase, in: CGRect(x: 0, y: 0, width: 3840, height: 2560))
-    saveJPEG(sCtx, to: "\(repo)/resource/banner/FilterStudio/v2/search-results-3840x2560.jpg")
+    // 3B. Header 21:9 (3840x1646) -> Safe Area: x 1100..2740, y 494..1152
+    let h21Ctx = makeContext(width: 3840, height: 1646)
+    h21Ctx.setFillColor(nsColor(0x070A12).cgColor)
+    h21Ctx.fill(CGRect(x: 0, y: 0, width: 3840, height: 1646))
+    drawFilterCarouselStrip(h21Ctx, in: CGRect(x: 1320, y: 470, width: 1200, height: 675))
+    let top21 = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: [nsColor(0x070A12, alpha: 1).cgColor, nsColor(0x070A12, alpha: 0.92).cgColor, nsColor(0x070A12, alpha: 0).cgColor] as CFArray, locations: [0, 0.4, 1])!
+    h21Ctx.drawLinearGradient(top21, start: CGPoint(x: 1920, y: 1646), end: CGPoint(x: 1920, y: 980), options: [])
+    drawFilterTitle(h21Ctx, fontSize: 96, at: CGPoint(x: 1100, y: 1138), align: .center, maxWidth: 1640)
+    savePNG(h21Ctx, to: "\(repo)/resource/banner/FilterStudio/v4/header-3840x1646.png")
+
+    // 3C. Search Results 3:2 (3840x2560 & 1920x1280) -> Safe Area: x 840..3000, y 768..1792
+    let s32Ctx = makeContext(width: 3840, height: 2560)
+    s32Ctx.setFillColor(nsColor(0x070A12).cgColor)
+    s32Ctx.fill(CGRect(x: 0, y: 0, width: 3840, height: 2560))
+    drawFilterCarouselStrip(s32Ctx, in: CGRect(x: 1580, y: 800, width: 1420, height: 940))
+    let fade32 = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: [nsColor(0x070A12, alpha: 1).cgColor, nsColor(0x070A12, alpha: 0.94).cgColor, nsColor(0x070A12, alpha: 0).cgColor] as CFArray, locations: [0, 0.55, 1])!
+    s32Ctx.drawLinearGradient(fade32, start: CGPoint(x: 840, y: 1280), end: CGPoint(x: 1920, y: 1280), options: [])
+    drawText(s32Ctx, "Live", at: CGPoint(x: 860, y: 1520), font: NSFont.systemFont(ofSize: 185, weight: .bold), color: .white)
+    drawText(s32Ctx, "Filters", at: CGPoint(x: 860, y: 1300), font: NSFont.systemFont(ofSize: 185, weight: .bold), color: nsColor(0xF6D743))
+    drawRoundedRect(s32Ctx, rect: CGRect(x: 868, y: 1030, width: 180, height: 12), radius: 6, fill: nsColor(0x4C8DFF))
+    savePNG(s32Ctx, to: "\(repo)/resource/banner/FilterStudio/v4/search-results-3840x2560.png")
+    saveResizedPNG(s32Ctx, width: 1920, height: 1280, to: "\(repo)/resource/banner/FilterStudio/v4/search-results-1920x1280.png")
 }
 
 // ============================================================================
-// 4. NOIR STUDIO v2 (Header with "Noir Studio" + "Classic Noir" Search Results)
+// 4. NOIR STUDIO v2 (Aligned strictly inside Apple Art Safe Areas)
 // ============================================================================
 do {
     let nrHeadBase = loadCGImage("\(repo)/resource/banner/NoirStudio/v1/header-5244x2950.jpg")
-    let nrSearchBase = loadCGImage("\(repo)/resource/banner/NoirStudio/v1/search-results-3840x2560.jpg")
 
-    let hCtx = makeContext(width: 5244, height: 2950)
-    hCtx.setFillColor(nsColor(0x121316).cgColor)
-    hCtx.fill(CGRect(x: 0, y: 0, width: 5244, height: 2950))
-    drawAspectFill(hCtx, image: nrHeadBase, in: CGRect(x: 0, y: -320, width: 5244, height: 2950))
+    func drawNoirTitle(_ ctx: CGContext, fontSize: CGFloat, at point: CGPoint, align: NSTextAlignment, maxWidth: CGFloat) {
+        let t = NSMutableAttributedString(string: "Noir ", attributes: [
+            .font: NSFont.systemFont(ofSize: fontSize, weight: .bold),
+            .foregroundColor: NSColor.white
+        ])
+        t.append(NSAttributedString(string: "Studio", attributes: [
+            .font: NSFont.systemFont(ofSize: fontSize, weight: .bold),
+            .foregroundColor: nsColor(0xBB5756)
+        ]))
+        let st = NSMutableParagraphStyle()
+        st.alignment = align
+        t.addAttribute(.paragraphStyle, value: st, range: NSRange(location: 0, length: t.length))
+        drawAttributedText(ctx, t, at: point, maxWidth: maxWidth)
+    }
 
-    let topGrad = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: [
-        nsColor(0x121316, alpha: 1.0).cgColor,
-        nsColor(0x121316, alpha: 0.94).cgColor,
-        nsColor(0x121316, alpha: 0.0).cgColor
-    ] as CFArray, locations: [0, 0.45, 1])!
-    hCtx.drawLinearGradient(topGrad, start: CGPoint(x: 2622, y: 2950), end: CGPoint(x: 2622, y: 2040), options: [])
+    func drawNoirCarouselStrip(_ ctx: CGContext, in rect: CGRect) {
+        ctx.saveGState()
+        let path = CGPath(roundedRect: rect, cornerWidth: 28, cornerHeight: 28, transform: nil)
+        ctx.addPath(path)
+        ctx.clip()
+        drawAspectFill(ctx, image: nrHeadBase, in: rect)
+        ctx.restoreGState()
+        let edgeL = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: [nsColor(0x121316, alpha: 1).cgColor, nsColor(0x121316, alpha: 0).cgColor] as CFArray, locations: [0, 1])!
+        ctx.drawLinearGradient(edgeL, start: CGPoint(x: rect.minX, y: rect.midY), end: CGPoint(x: rect.minX + rect.width * 0.08, y: rect.midY), options: [])
+        ctx.drawLinearGradient(edgeL, start: CGPoint(x: rect.maxX, y: rect.midY), end: CGPoint(x: rect.maxX - rect.width * 0.08, y: rect.midY), options: [])
+        let edgeV = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: [nsColor(0x121316, alpha: 1).cgColor, nsColor(0x121316, alpha: 0).cgColor] as CFArray, locations: [0, 1])!
+        ctx.drawLinearGradient(edgeV, start: CGPoint(x: rect.midX, y: rect.maxY), end: CGPoint(x: rect.midX, y: rect.maxY - rect.height * 0.10), options: [])
+        ctx.drawLinearGradient(edgeV, start: CGPoint(x: rect.midX, y: rect.minY), end: CGPoint(x: rect.midX, y: rect.minY + rect.height * 0.08), options: [])
+    }
 
-    let nrTitle = NSMutableAttributedString(string: "Noir ", attributes: [
-        .font: NSFont.systemFont(ofSize: 138, weight: .bold),
+    // 4A. Universal 16:9 (5244x2950) -> Safe Area: x 1921..3323, y 1324..2286
+    let h5Ctx = makeContext(width: 5244, height: 2950)
+    h5Ctx.setFillColor(nsColor(0x121316).cgColor)
+    h5Ctx.fill(CGRect(x: 0, y: 0, width: 5244, height: 2950))
+    drawNoirCarouselStrip(h5Ctx, in: CGRect(x: 1921, y: 1290, width: 1402, height: 790))
+    drawNoirTitle(h5Ctx, fontSize: 126, at: CGPoint(x: 1921, y: 2265), align: .center, maxWidth: 1402)
+    savePNG(h5Ctx, to: "\(repo)/resource/banner/NoirStudio/v4/header-5244x2950.png")
+
+    // Search Results 16:9 (5244x2950) -> Safe Area: x 1921..3323, y 1324..2286 with "Classic Noir"
+    let s5Ctx = makeContext(width: 5244, height: 2950)
+    s5Ctx.setFillColor(nsColor(0x121316).cgColor)
+    s5Ctx.fill(CGRect(x: 0, y: 0, width: 5244, height: 2950))
+    drawNoirCarouselStrip(s5Ctx, in: CGRect(x: 1921, y: 1290, width: 1402, height: 790))
+    let nrSearchTitle = NSMutableAttributedString(string: "Classic ", attributes: [
+        .font: NSFont.systemFont(ofSize: 126, weight: .bold),
         .foregroundColor: NSColor.white
     ])
-    nrTitle.append(NSAttributedString(string: "Studio", attributes: [
-        .font: NSFont.systemFont(ofSize: 138, weight: .bold),
+    nrSearchTitle.append(NSAttributedString(string: "Noir", attributes: [
+        .font: NSFont.systemFont(ofSize: 126, weight: .bold),
         .foregroundColor: nsColor(0xBB5756)
     ]))
-    let nrStyle = NSMutableParagraphStyle()
-    nrStyle.alignment = .center
-    nrTitle.addAttribute(.paragraphStyle, value: nrStyle, range: NSRange(location: 0, length: nrTitle.length))
-    drawAttributedText(hCtx, nrTitle, at: CGPoint(x: 0, y: 2245), maxWidth: 5244)
-    saveJPEG(hCtx, to: "\(repo)/resource/banner/NoirStudio/v2/header-5244x2950.jpg")
+    let nrSearchSt = NSMutableParagraphStyle()
+    nrSearchSt.alignment = .center
+    nrSearchTitle.addAttribute(.paragraphStyle, value: nrSearchSt, range: NSRange(location: 0, length: nrSearchTitle.length))
+    drawAttributedText(s5Ctx, nrSearchTitle, at: CGPoint(x: 1921, y: 2265), maxWidth: 1402)
+    savePNG(s5Ctx, to: "\(repo)/resource/banner/NoirStudio/v4/search-results-5244x2950.png")
 
-    // Search Results v2: replace "Pure Monochrome" with "Classic Noir"
-    let sCtx = makeContext(width: 3840, height: 2560)
-    drawAspectFill(sCtx, image: nrSearchBase, in: CGRect(x: 0, y: 0, width: 3840, height: 2560))
+    // 4B. Header 21:9 (3840x1646) -> Safe Area: x 1100..2740, y 494..1152
+    let h21Ctx = makeContext(width: 3840, height: 1646)
+    h21Ctx.setFillColor(nsColor(0x121316).cgColor)
+    h21Ctx.fill(CGRect(x: 0, y: 0, width: 3840, height: 1646))
+    drawNoirCarouselStrip(h21Ctx, in: CGRect(x: 1320, y: 470, width: 1200, height: 675))
+    let top21 = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: [nsColor(0x121316, alpha: 1).cgColor, nsColor(0x121316, alpha: 0.92).cgColor, nsColor(0x121316, alpha: 0).cgColor] as CFArray, locations: [0, 0.4, 1])!
+    h21Ctx.drawLinearGradient(top21, start: CGPoint(x: 1920, y: 1646), end: CGPoint(x: 1920, y: 980), options: [])
+    drawNoirTitle(h21Ctx, fontSize: 96, at: CGPoint(x: 1100, y: 1138), align: .center, maxWidth: 1640)
+    savePNG(h21Ctx, to: "\(repo)/resource/banner/NoirStudio/v4/header-3840x1646.png")
 
-    let maskGrad = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: [
-        nsColor(0x121316, alpha: 1.0).cgColor,
-        nsColor(0x121316, alpha: 1.0).cgColor,
-        nsColor(0x121316, alpha: 0.0).cgColor
-    ] as CFArray, locations: [0, 0.90, 1.0])!
-    sCtx.drawLinearGradient(maskGrad, start: CGPoint(x: 0, y: 1280), end: CGPoint(x: 1185, y: 1280), options: [])
-
-    drawText(sCtx, "Classic", at: CGPoint(x: 240, y: 1620), font: NSFont.systemFont(ofSize: 235, weight: .bold), color: .white)
-    drawText(sCtx, "Noir", at: CGPoint(x: 240, y: 1340), font: NSFont.systemFont(ofSize: 235, weight: .bold), color: nsColor(0xBB5756))
-    drawRoundedRect(sCtx, rect: CGRect(x: 250, y: 980, width: 260, height: 14), radius: 7, fill: nsColor(0xBB5756))
-    saveJPEG(sCtx, to: "\(repo)/resource/banner/NoirStudio/v2/search-results-3840x2560.jpg")
+    // 4C. Search Results 3:2 (3840x2560 & 1920x1280) -> Safe Area: x 840..3000, y 768..1792
+    let s32Ctx = makeContext(width: 3840, height: 2560)
+    s32Ctx.setFillColor(nsColor(0x121316).cgColor)
+    s32Ctx.fill(CGRect(x: 0, y: 0, width: 3840, height: 2560))
+    drawNoirCarouselStrip(s32Ctx, in: CGRect(x: 1580, y: 800, width: 1420, height: 940))
+    let fade32 = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: [nsColor(0x121316, alpha: 1).cgColor, nsColor(0x121316, alpha: 0.94).cgColor, nsColor(0x121316, alpha: 0).cgColor] as CFArray, locations: [0, 0.55, 1])!
+    s32Ctx.drawLinearGradient(fade32, start: CGPoint(x: 840, y: 1280), end: CGPoint(x: 1920, y: 1280), options: [])
+    drawText(s32Ctx, "Classic", at: CGPoint(x: 860, y: 1520), font: NSFont.systemFont(ofSize: 185, weight: .bold), color: .white)
+    drawText(s32Ctx, "Noir", at: CGPoint(x: 860, y: 1300), font: NSFont.systemFont(ofSize: 185, weight: .bold), color: nsColor(0xBB5756))
+    drawRoundedRect(s32Ctx, rect: CGRect(x: 868, y: 1030, width: 180, height: 12), radius: 6, fill: nsColor(0xBB5756))
+    savePNG(s32Ctx, to: "\(repo)/resource/banner/NoirStudio/v4/search-results-3840x2560.png")
+    saveResizedPNG(s32Ctx, width: 1920, height: 1280, to: "\(repo)/resource/banner/NoirStudio/v4/search-results-1920x1280.png")
 }

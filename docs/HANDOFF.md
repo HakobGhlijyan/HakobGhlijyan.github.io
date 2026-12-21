@@ -2,7 +2,7 @@
 
 **Date:** December 21, 2026  
 **Active Branch:** `dev/MyPortfolio2026_12_New_Noir_Studio_Realize`  
-**Current Status:** ✅ Repository restructured (`resource/`, `docs/`), unused assets cleaned, and **App Store Connect** creative assets (`Header 5244×2950` + `Search Results 3840×2560`) finalized and approved in `resource/banner/`: `CentSweep/v3`, `Nightwell/v3`, `FilterStudio/v2`, `NoirStudio/v2` (with deterministic Swift renderer `resource/banner/render_banners.swift` and prompt plan `resource/banner/BANNER-PROMPT-PLAN.md`). Currently used for App Store Connect; kept as a planned asset pool for future website integration when requested.
+**Current Status:** ✅ Repository restructured (`resource/`, `docs/`), unused assets cleaned, and **App Store Connect** creative assets (`v4/`, in development/active for App Store Connect) finalized in `resource/banner/*/v4/` as opaque RGB PNGs (no alpha) strictly aligned to Apple `ART SAFE AREA` (`5244×2950`, `3840×1646`, `3840×2560`, `1920×1280`). Obsolete `v1`–`v3` folders removed.
 
 ---
 
