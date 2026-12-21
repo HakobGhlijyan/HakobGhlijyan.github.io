@@ -56,9 +56,15 @@
 
 ---
 
-## Инструкция для продолжения в новом чате
+## Инструкция для продолжения и перерендера
 1. Прочитать этот файл: `resource/banner/BANNER-PROMPT-PLAN.md`.
-2. Сгенерировать через `image-generator`:
-   - 4 обновлённых **Header** (`16:9` → привести через `sips -z 2950 5244` к `5244 × 2950 px`).
-   - 8 **Search Results** (`3:2` → привести через `sips -z 2560 3840` к `3840 × 2560 px`).
-3. Сохранить файлы в `resource/banner/<AppName>/` (имена: `header-final-5244x2950.jpg`, `search-a-3840x2560.jpg`, `search-b-3840x2560.jpg`).
+2. Все финальные единые креативы (`header-5244x2950.jpg` и `search-results-3840x2560.jpg` для каждого из 4 приложений) рендерятся детерминированно локальным скриптом [render_banners.swift](render_banners.swift) на базе исходников в `resource/banner/sources/`.
+3. Для пересборки всех 8 файлов из корня репозитория выполните:
+   ```bash
+   swift resource/banner/render_banners.swift
+   ```
+4. Итоговые файлы в `resource/banner/<AppName>/`:
+   - `CentSweep/` — `header-5244x2950.jpg`, `search-results-3840x2560.jpg` (тёмный изумруд `#07110d` + мятная дуга + стеклянный виджет `0.00`).
+   - `Nightwell/` — `header-5244x2950.jpg`, `search-results-3840x2560.jpg` (сумеречное окно с закатом справа, полумесяцем, волнами `#38bdf8` и кольцевым бейджем `SLEEP CYCLES`).
+   - `FilterStudio/` — `header-5244x2950.jpg`, `search-results-3840x2560.jpg` (`#070A12` + 3-кадровая карусель фильтров `ORIGINAL` / активный `CINEMA` с рамкой `#F6D743` / `NOIR`, заголовок `Live Filters`).
+   - `NoirStudio/` — `header-5244x2950.jpg`, `search-results-3840x2560.jpg` (`#121316` + 3-кадровая карусель `MONO` / активный `NOIR` с цвет-в-Ч/Б сплитом и акцентом `#BB5756` / `VINTAGE`, заголовок `Pure Monochrome`).
