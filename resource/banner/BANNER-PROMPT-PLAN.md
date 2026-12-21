@@ -58,12 +58,12 @@
 
 ## Инструкция для продолжения и перерендера
 1. Прочитать этот файл: `resource/banner/BANNER-PROMPT-PLAN.md`.
-2. Все баннеры версионированы по папкам `v1/`, `v2/` внутри каждого приложения:
-   - `CentSweep/v1/` и `CentSweep/v2/` — в `v2` чистый векторный изумрудный фон, карточки `LEFTOVER 0.47` → `0.00 ZERO BALANCE` → `READY REGION SWITCH` в Header, и заголовок `CentSweep` в Search Results.
-   - `Nightwell/v1/` и `Nightwell/v2/` — в `v2` добавлены звёзды на ночном небе, статистика сна `7h 42m` (`DEEP · REM`) внутри кольца `SLEEP CYCLES` и заголовок `Nightwell` в Search Results.
-   - `FilterStudio/v1/` — согласованный финальный вариант (`Live Filters` + 3-кадровая карусель `ORIGINAL` / `CINEMA` / `NOIR`).
-   - `NoirStudio/v1/` — согласованный финальный вариант (`Pure Monochrome` + 3-кадровая карусель `MONO` / `NOIR` / `VINTAGE`).
-3. Для пересборки `v2` из корня репозитория выполните:
+2. Все баннеры версионированы по папкам `v1/`, `v2/`, `v3/` внутри каждого приложения:
+   - `CentSweep/` (`v1/` → `v2/` → **`v3/`**): в `v3` добавлен заголовок `CentSweep` в Header (в безопасной зоне над виджетом `0.00`), Search Results перенесён из `v2` без изменений.
+   - `Nightwell/` (`v1/` → `v2/` → **`v3/`**): в `v3` добавлен заголовок `Nightwell` в Header, фон, луна и волны усилены по чёткости и контрасту (`CISharpenLuminance` + `CIColorControls`), Search Results сохранён с тем же макетом и более чётким фоном.
+   - `FilterStudio/` (`v1/` → **`v2/`**): в `v2` добавлен заголовок `Filter Studio` над каруселью в Header, Search Results (`Live Filters`) перенесён из `v1` без изменений.
+   - `NoirStudio/` (`v1/` → **`v2/`**): в `v2` добавлен заголовок `Noir Studio` над каруселью в Header, а в Search Results `Pure Monochrome` заменён на `Classic Noir` (альтернативы: `Timeless Noir`, `Silver Grain`, `Noir Cinema`, `Noir Studio`).
+3. Для пересборки версий `v2`/`v3` из корня репозитория выполните:
    ```bash
    swift resource/banner/render_banners.swift
    ```
