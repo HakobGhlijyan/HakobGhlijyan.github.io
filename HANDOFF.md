@@ -1,26 +1,25 @@
-# Session Handoff — Noir Studio Website & Portfolio Update
+# Session Handoff — Portfolio Responsive Header & 6-Language i18n
 
 **Date:** December 21, 2026  
 **Active Branch:** `dev/MyPortfolio2026_12_New_Noir_Studio`  
-**Current Status:** ✅ `NoirStudio/` site built and verified as an exact structural twin of `FilterStudio/` (`Journal.md`, `PLAN.md`, `privacy/`, `support/`, `assets/`, `css/`, `js/`, `i18n/`, `demo_video/`). `Project-4/` renamed to `Project-7/`. Root `index.html` updated with Noir Studio in slot #4 (`images/project-4.jpg` cover, `icon-1024.png` app icon, `4` Scaled Production Apps, all 4 apps listed in Experience).
+**Current Status:** ✅ Main portfolio (`index.html`, `css/style.css`, `js/i18n.js`, `js/main.js`) updated with 1080px burger threshold, non-wrapping header items, theme-matched language switcher, and full 6-language localization (`en`, `ru`, `fr`, `de`, `es`, `it`). Sub-sites (`CentSweep/`, `Nightwell/`, `FilterStudio/`, `NoirStudio/`) untouched.
 
 ---
 
-## 1. What Was Done
-- **NoirStudio Website (`NoirStudio/`):**
-  - Charcoal grey palette (`#121316`, `#18191d`, `#222429`) + `#BB5756` Noir Crimson accent.
-  - **Features:** 7-step Welcome Tour + 12 Achievements list (4 levels in a row + `2×2` right-canvas preview; all 48 PNGs normalized to uniform `1024×1024` squares in `assets/achievements/`).
-  - **Screens:** 24 device screenshots (`iPhone Duo`, `iPhone 18 Pro Max`, `iPad Pro`) with spaced `.filter-bar` pills.
-  - **Overview:** 18-step Full Guide (`Noir Guide 1..18.png`).
-  - **About / Support / Privacy:** Unified `images/site media/cover.png` on right canvas; Web3Forms key `dcb5a37e-085c-4e1c-8ebc-bd7e29968098`; 9 FAQ; 15 Privacy sections; standalone `privacy/index.html` & `support/index.html`.
-  - **Localization:** 6 languages (`en`, `ru`, `fr`, `de`, `es`, `it`).
-  - **Pre-release state:** `Coming Soon` buttons and black `72×72` QR placeholder (`assets/qr-placeholder.svg`).
-- **Documentation:** `NoirStudio/PLAN.md` (with full Phase 2 App Store release checklist), `NoirStudio/Journal.md`, root `HANDOFF.md`, and `Journal.md`.
-- **Existing Sites:** `CentSweep/`, `Nightwell/`, `FilterStudio/` untouched.
+## 1. What Was Done in This Pass
+- **Header & Tablet Breakpoint (`css/style.css`):**
+  - Raised mobile burger drawer breakpoint from `960px` → `1080px`.
+  - Added `white-space: nowrap; flex-shrink: 0;` to `.nav-logo`, `.nav-links a`, `.nav-cta`, and compacted desktop `.nav-links` gap to `1.85rem` so `Hakob Ghlijyan` and `Get in Touch` never wrap.
+- **Language Switcher (`index.html`, `css/style.css`, `js/i18n.js`):**
+  - Added `.lang-btn` (`42×42px` rounded square matching `.theme`) displaying current language code (`EN`/`RU`/`FR`/`DE`/`ES`/`IT`) next to the theme button, with `.lang-menu` dropdown.
+  - Created standalone `js/i18n.js` with 96 translated keys across all 6 languages (`en`, `ru`, `fr`, `de`, `es`, `it`), persisting selection in `localStorage('portfolio-lang')`.
+  - Preserved proper nouns (app names, companies, author, technical stack tags) untranslated across all locales.
+  - Updated `js/main.js` contact form messages to use `window.PORTFOLIO_CURRENT_I18N`.
 
 ---
 
-## 2. Next Steps (See `NoirStudio/PLAN.md`)
-When Noir Studio is published on the App Store:
-1. Follow Phase 2 in `NoirStudio/PLAN.md` to swap all `Coming Soon` buttons, `.live-card` badge, clickable QR code, `apple-itunes-app` meta tag, `main.js` 6-language strings, and root `index.html` App Store badge (matching `FilterStudio/`).
-2. Add demo videos to `NoirStudio/demo_video/` and wire them into `Screens`.
+## 2. Verification
+- `node --check js/i18n.js` and `js/main.js`: Syntax OK ✓
+- Key parity check: All 96 `data-i18n` / `data-i18n-placeholder` keys present in all 6 languages ✓
+- Live server (`http://127.0.0.1:5500/`): `/`, `/css/style.css`, `/js/i18n.js`, `/js/main.js` → `200 OK` ✓
+- Sub-sites (`CentSweep/`, `Nightwell/`, `FilterStudio/`, `NoirStudio/`): untouched ✓

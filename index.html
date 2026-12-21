@@ -51,16 +51,29 @@
 
       <!-- Desktop Navigation Menu -->
       <ul class="nav-links" id="navLinks">
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Work</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#apps">Apps</a></li>
-        <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+        <li><a href="#about" data-i18n="navAbout">About</a></li>
+        <li><a href="#skills" data-i18n="navSkills">Skills</a></li>
+        <li><a href="#projects" data-i18n="navWork">Work</a></li>
+        <li><a href="#experience" data-i18n="navExperience">Experience</a></li>
+        <li><a href="#apps" data-i18n="navApps">Apps</a></li>
+        <li><a href="#contact" class="nav-cta" data-i18n="navContact">Get in Touch</a></li>
       </ul>
 
-      <!-- Theme Switcher & Mobile Menu Trigger / Переключатель темы и бургер -->
+      <!-- Language Switcher, Theme Switcher & Mobile Menu Trigger -->
       <div class="nav-actions">
+        <div class="lang-switcher">
+          <button class="lang-btn" id="langToggle" type="button" aria-label="Select language" aria-expanded="false">
+            <span id="langLabel">EN</span>
+          </button>
+          <div class="lang-menu" id="langMenu" role="menu">
+            <button type="button" data-lang="en">🇬🇧 English</button>
+            <button type="button" data-lang="ru">🇷🇺 Русский</button>
+            <button type="button" data-lang="fr">🇫🇷 Français</button>
+            <button type="button" data-lang="de">🇩🇪 Deutsch</button>
+            <button type="button" data-lang="es">🇪🇸 Español</button>
+            <button type="button" data-lang="it">🇮🇹 Italiano</button>
+          </div>
+        </div>
         <button class="theme" id="themeToggle" type="button" aria-label="Toggle light/dark theme">
           <span class="theme-icon"></span>
         </button>
@@ -80,17 +93,17 @@
     <canvas class="hero-sand-canvas" id="heroSandCanvas"></canvas>
 
     <div class="hero-content">
-      <div class="hero-label">iOS Developer · 5+ Years Experience</div>
-      <h1 class="hero-title">Clean code,<br><em>sharp solutions</em></h1>
-      <p class="hero-tagline">
+      <div class="hero-label" data-i18n="heroLabel">iOS Developer · 5+ Years Experience</div>
+      <h1 class="hero-title" data-i18n="heroTitle">Clean code,<br><em>sharp solutions</em></h1>
+      <p class="hero-tagline" data-i18n="heroTagline">
         I design and engineer native Apple applications built to last — thoughtful architecture, maintainable Swift codebases, and interfaces that feel fluid and natural.
       </p>
       <div class="hero-actions">
         <a href="#projects" class="btn-primary">
-          View My Work
+          <span data-i18n="heroCtaWork">View My Work</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
-        <a href="#contact" class="btn-ghost">Let's connect</a>
+        <a href="#contact" class="btn-ghost" data-i18n="heroCtaConnect">Let's connect</a>
       </div>
     </div>
 
@@ -131,7 +144,7 @@
   <div class="divider"></div>
   <section class="section" id="about">
     <div class="section-inner">
-      <div class="section-label reveal">About</div>
+      <div class="section-label reveal" data-i18n="aboutLabel">About</div>
       <div class="about-grid">
         <!-- Full Vertical Portrait -->
         <div class="about-photo reveal">
@@ -140,26 +153,26 @@
 
         <!-- Bio & Overview -->
         <div class="about-text reveal">
-          <h3>Engineer by trade, architect by instinct</h3>
-          <p>
+          <h3 data-i18n="aboutHeading">Engineer by trade, architect by instinct</h3>
+          <p data-i18n="aboutP1">
             I am an iOS developer with 5+ years of experience specializing in the modern Apple technology stack. My expertise covers both bleeding-edge approaches (SwiftUI, Combine, SwiftData, Structured Concurrency) and classic production-tested fundamentals (UIKit, Core Data, AutoLayout, SnapKit).
           </p>
-          <p>
+          <p data-i18n="aboutP2">
             Experience across the entire mobile application lifecycle: from architecture design (MVP, MVVM, VIPER, Clean Architecture) and modular UI kit libraries to App Store publication, CI/CD pipelines, and deep memory/performance profiling with Instruments.
           </p>
           <!-- Highlights & Stats -->
           <div class="about-stats">
             <div>
               <div class="stat-number">5+</div>
-              <div class="stat-label">Years of Experience</div>
+              <div class="stat-label" data-i18n="statYearsLbl">Years of Experience</div>
             </div>
             <div>
               <div class="stat-number">4</div>
-              <div class="stat-label">Scaled Production Apps</div>
+              <div class="stat-label" data-i18n="statAppsLbl">Scaled Production Apps</div>
             </div>
             <div>
               <div class="stat-number">100%</div>
-              <div class="stat-label">Native Swift &amp; Apple Stack</div>
+              <div class="stat-label" data-i18n="statStackLbl">Native Swift &amp; Apple Stack</div>
             </div>
           </div>
         </div>
@@ -173,15 +186,15 @@
        ========================================================================= -->
   <section class="section skills-section" id="skills">
     <div class="section-inner">
-      <div class="section-label reveal">Skills &amp; Tools</div>
-      <div class="section-title reveal">What I work with</div>
-      <div class="section-subtitle reveal">A curated toolkit refined through 5+ years of engineering production iOS software.</div>
+      <div class="section-label reveal" data-i18n="skillsLabel">Skills &amp; Tools</div>
+      <div class="section-title reveal" data-i18n="skillsTitle">What I work with</div>
+      <div class="section-subtitle reveal" data-i18n="skillsSubtitle">A curated toolkit refined through 5+ years of engineering production iOS software.</div>
 
       <!-- Skill Categories Grid -->
       <div class="skills-grid">
         <!-- Column 1: Core Apple Stack -->
         <div class="skill-category reveal">
-          <h4>iOS &amp; Apple Technologies</h4>
+          <h4 data-i18n="skillsCat1">iOS &amp; Apple Technologies</h4>
           <div class="skill-bar">
             <div class="skill-bar-header"><span class="skill-bar-name">Swift / SwiftUI</span><span class="skill-bar-pct">95%</span></div>
             <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:95%"></div></div>
@@ -202,7 +215,7 @@
 
         <!-- Column 2: Architecture & Engineering -->
         <div class="skill-category reveal">
-          <h4>Architecture &amp; Engineering</h4>
+          <h4 data-i18n="skillsCat2">Architecture &amp; Engineering</h4>
           <div class="skill-bar">
             <div class="skill-bar-header"><span class="skill-bar-name">Clean Architecture / MVVM / VIPER</span><span class="skill-bar-pct">95%</span></div>
             <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:95%"></div></div>
@@ -224,7 +237,7 @@
 
       <!-- Tech Stack Icons -->
       <div class="tech-stack reveal">
-        <h4>Tech Stack &amp; Tools</h4>
+        <h4 data-i18n="techStackTitle">Tech Stack &amp; Tools</h4>
         <div class="tech-icons">
           <!-- Swift -->
           <div class="tech-icon" title="Swift">
@@ -287,17 +300,17 @@
 
       <!-- GitHub Contributions Grid / Сетка контрибьюций -->
       <div class="github-section reveal">
-        <h4>Contribution Activity</h4>
-        <p class="github-subtitle">Daily commits, clean architecture patterns &amp; production features</p>
+        <h4 data-i18n="contribTitle">Contribution Activity</h4>
+        <p class="github-subtitle" data-i18n="contribSubtitle">Daily commits, clean architecture patterns &amp; production features</p>
         <div class="contrib-grid" id="contribGrid"><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell l3"></div><div class="contrib-cell l1"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell l1"></div><div class="contrib-cell"></div><div class="contrib-cell l2"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell l1"></div><div class="contrib-cell l3"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell l1"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell l3"></div><div class="contrib-cell l3"></div><div class="contrib-cell l4"></div><div class="contrib-cell l2"></div><div class="contrib-cell l3"></div><div class="contrib-cell l2"></div><div class="contrib-cell l1"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell l1"></div><div class="contrib-cell"></div><div class="contrib-cell l3"></div><div class="contrib-cell l1"></div><div class="contrib-cell l1"></div><div class="contrib-cell"></div><div class="contrib-cell l3"></div><div class="contrib-cell l3"></div><div class="contrib-cell l3"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell l4"></div><div class="contrib-cell"></div><div class="contrib-cell l2"></div><div class="contrib-cell l2"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell l4"></div><div class="contrib-cell l1"></div><div class="contrib-cell l2"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell l3"></div><div class="contrib-cell l1"></div><div class="contrib-cell l4"></div><div class="contrib-cell l4"></div><div class="contrib-cell l1"></div><div class="contrib-cell l3"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell l1"></div><div class="contrib-cell l2"></div><div class="contrib-cell l4"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell l4"></div><div class="contrib-cell"></div><div class="contrib-cell l3"></div><div class="contrib-cell"></div><div class="contrib-cell l2"></div><div class="contrib-cell l2"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell l4"></div><div class="contrib-cell l1"></div><div class="contrib-cell"></div><div class="contrib-cell l4"></div><div class="contrib-cell"></div><div class="contrib-cell l1"></div><div class="contrib-cell l3"></div><div class="contrib-cell"></div><div class="contrib-cell l2"></div><div class="contrib-cell"></div><div class="contrib-cell l2"></div><div class="contrib-cell"></div><div class="contrib-cell l3"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell l3"></div><div class="contrib-cell l2"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell l1"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell l1"></div><div class="contrib-cell l4"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell l1"></div><div class="contrib-cell"></div><div class="contrib-cell l2"></div><div class="contrib-cell l3"></div><div class="contrib-cell l1"></div><div class="contrib-cell"></div><div class="contrib-cell l2"></div><div class="contrib-cell l3"></div><div class="contrib-cell l4"></div><div class="contrib-cell"></div><div class="contrib-cell l1"></div><div class="contrib-cell l1"></div><div class="contrib-cell"></div><div class="contrib-cell l2"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell l2"></div><div class="contrib-cell l2"></div><div class="contrib-cell"></div><div class="contrib-cell l3"></div><div class="contrib-cell l4"></div><div class="contrib-cell l1"></div><div class="contrib-cell l1"></div><div class="contrib-cell l1"></div><div class="contrib-cell l4"></div><div class="contrib-cell"></div><div class="contrib-cell l2"></div><div class="contrib-cell l4"></div><div class="contrib-cell l2"></div><div class="contrib-cell l1"></div><div class="contrib-cell"></div><div class="contrib-cell l2"></div><div class="contrib-cell"></div><div class="contrib-cell l1"></div><div class="contrib-cell l2"></div><div class="contrib-cell l1"></div><div class="contrib-cell l1"></div><div class="contrib-cell"></div><div class="contrib-cell l3"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell l1"></div><div class="contrib-cell l3"></div><div class="contrib-cell l2"></div><div class="contrib-cell l4"></div><div class="contrib-cell"></div><div class="contrib-cell l1"></div><div class="contrib-cell"></div><div class="contrib-cell l1"></div><div class="contrib-cell"></div><div class="contrib-cell l1"></div><div class="contrib-cell l4"></div><div class="contrib-cell l1"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell l4"></div><div class="contrib-cell l2"></div><div class="contrib-cell"></div><div class="contrib-cell l3"></div><div class="contrib-cell l4"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell l1"></div><div class="contrib-cell l4"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell l3"></div><div class="contrib-cell"></div><div class="contrib-cell l1"></div><div class="contrib-cell l4"></div><div class="contrib-cell l1"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell l3"></div><div class="contrib-cell"></div><div class="contrib-cell l2"></div><div class="contrib-cell l1"></div><div class="contrib-cell"></div><div class="contrib-cell l4"></div><div class="contrib-cell l3"></div><div class="contrib-cell l1"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell l3"></div><div class="contrib-cell l4"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell l4"></div><div class="contrib-cell l3"></div><div class="contrib-cell"></div><div class="contrib-cell l4"></div><div class="contrib-cell l3"></div><div class="contrib-cell l1"></div><div class="contrib-cell l1"></div><div class="contrib-cell l3"></div><div class="contrib-cell l3"></div><div class="contrib-cell"></div><div class="contrib-cell l1"></div><div class="contrib-cell l4"></div><div class="contrib-cell"></div><div class="contrib-cell l2"></div><div class="contrib-cell"></div><div class="contrib-cell l1"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell l4"></div><div class="contrib-cell"></div><div class="contrib-cell l2"></div><div class="contrib-cell l2"></div><div class="contrib-cell l1"></div><div class="contrib-cell l1"></div><div class="contrib-cell l1"></div><div class="contrib-cell"></div><div class="contrib-cell l3"></div><div class="contrib-cell"></div><div class="contrib-cell l2"></div><div class="contrib-cell l2"></div><div class="contrib-cell"></div><div class="contrib-cell l1"></div><div class="contrib-cell l2"></div><div class="contrib-cell l3"></div><div class="contrib-cell l2"></div><div class="contrib-cell"></div><div class="contrib-cell l1"></div><div class="contrib-cell"></div><div class="contrib-cell l3"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell l2"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell l3"></div><div class="contrib-cell l3"></div><div class="contrib-cell"></div><div class="contrib-cell l1"></div><div class="contrib-cell"></div><div class="contrib-cell l2"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell l1"></div><div class="contrib-cell l4"></div><div class="contrib-cell l1"></div><div class="contrib-cell"></div><div class="contrib-cell l3"></div><div class="contrib-cell"></div><div class="contrib-cell l3"></div><div class="contrib-cell l1"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell l3"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell l1"></div><div class="contrib-cell l2"></div><div class="contrib-cell"></div><div class="contrib-cell l1"></div><div class="contrib-cell l3"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell l2"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell l2"></div><div class="contrib-cell l3"></div><div class="contrib-cell l2"></div><div class="contrib-cell l4"></div><div class="contrib-cell l3"></div><div class="contrib-cell l3"></div><div class="contrib-cell l4"></div><div class="contrib-cell l2"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell l3"></div><div class="contrib-cell l3"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell l1"></div><div class="contrib-cell"></div><div class="contrib-cell l3"></div><div class="contrib-cell"></div><div class="contrib-cell l2"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell l4"></div><div class="contrib-cell l3"></div><div class="contrib-cell l3"></div><div class="contrib-cell l1"></div><div class="contrib-cell l3"></div><div class="contrib-cell l4"></div><div class="contrib-cell"></div><div class="contrib-cell l2"></div><div class="contrib-cell l1"></div><div class="contrib-cell"></div><div class="contrib-cell l1"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell l1"></div><div class="contrib-cell l1"></div><div class="contrib-cell l2"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell l1"></div><div class="contrib-cell l1"></div><div class="contrib-cell"></div><div class="contrib-cell l2"></div><div class="contrib-cell l3"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell l4"></div><div class="contrib-cell"></div><div class="contrib-cell l3"></div><div class="contrib-cell l3"></div><div class="contrib-cell l1"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell l2"></div><div class="contrib-cell"></div><div class="contrib-cell l3"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell l1"></div><div class="contrib-cell l4"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell"></div><div class="contrib-cell l2"></div><div class="contrib-cell l1"></div><div class="contrib-cell l3"></div><div class="contrib-cell"></div><div class="contrib-cell l4"></div><div class="contrib-cell l1"></div><div class="contrib-cell l3"></div></div>
         <div class="contrib-legend">
-          <span>Less</span>
+          <span data-i18n="contribLess">Less</span>
           <div class="contrib-legend-cell" style="background: rgba(201,169,110,0.06)"></div>
           <div class="contrib-legend-cell" style="background: rgba(201,169,110,0.14)"></div>
           <div class="contrib-legend-cell" style="background: rgba(201,169,110,0.28)"></div>
           <div class="contrib-legend-cell" style="background: rgba(201,169,110,0.48)"></div>
           <div class="contrib-legend-cell" style="background: rgba(201,169,110,0.75)"></div>
-          <span>More</span>
+          <span data-i18n="contribMore">More</span>
         </div>
       </div>
     </div>
@@ -309,9 +322,9 @@
        ========================================================================= -->
   <section class="section" id="projects">
     <div class="section-inner">
-      <div class="section-label reveal">Selected Work</div>
-      <div class="section-title reveal">Projects that <em>shipped</em></div>
-      <div class="section-subtitle reveal">Six works on an interactive matrix grid. Select any cell to force it open; the others collapse into strips.</div>
+      <div class="section-label reveal" data-i18n="workLabel">Selected Work</div>
+      <div class="section-title reveal" data-i18n="workTitle">Projects that <em>shipped</em></div>
+      <div class="section-subtitle reveal" data-i18n="workSubtitle">Six works on an interactive matrix grid. Select any cell to force it open; the others collapse into strips.</div>
 
       <!-- Kinetic Matrix Grid / Матричный аккордеон проектов -->
       <div class="matrix reveal" id="matrix">
@@ -322,7 +335,7 @@
           <div class="cell-name">CentSweep</div>
           <div class="cell-cat">iOS · SwiftUI · StoreKit 2 · WidgetKit</div>
           <div class="cell-detail">
-            <p class="cell-desc">An iOS utility that zeroes out leftover Apple Account store credit: Smart Clean picks the exact in-app purchases, shows the split before you pay, and guides you through a region-change checklist.</p>
+            <p class="cell-desc" data-i18n="proj1Desc">An iOS utility that zeroes out leftover Apple Account store credit: Smart Clean picks the exact in-app purchases, shows the split before you pay, and guides you through a region-change checklist.</p>
             <div class="cell-tags">
               <span class="project-tag">iOS</span>
               <span class="project-tag">SwiftUI</span>
@@ -330,7 +343,7 @@
               <span class="project-tag">WidgetKit</span>
             </div>
             <a href="CentSweep/" class="cell-link-btn" onclick="event.stopPropagation()">
-              Open CentSweep
+              <span data-i18n="proj1Btn">Open CentSweep</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
           </div>
@@ -343,7 +356,7 @@
           <div class="cell-name">Nightwell</div>
           <div class="cell-cat">iOS · watchOS · HealthKit · Audio</div>
           <div class="cell-detail">
-            <p class="cell-desc">Restorative nighttime wellness application with generative soundscapes, circadian rhythm charts, and ActivityKit lock-screen widgets.</p>
+            <p class="cell-desc" data-i18n="proj2Desc">Restorative nighttime wellness application with generative soundscapes, circadian rhythm charts, and ActivityKit lock-screen widgets.</p>
             <div class="cell-tags">
               <span class="project-tag">SwiftUI</span>
               <span class="project-tag">HealthKit</span>
@@ -351,7 +364,7 @@
               <span class="project-tag">ActivityKit</span>
             </div>
             <a href="Nightwell/" class="cell-link-btn" onclick="event.stopPropagation()">
-              Open Nightwell iOS
+              <span data-i18n="proj2Btn">Open Nightwell iOS</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
           </div>
@@ -364,14 +377,14 @@
           <div class="cell-name">Filter Studio</div>
           <div class="cell-cat">Swift · Core Image · SwiftData · CloudKit · Offline</div>
           <div class="cell-detail">
-            <p class="cell-desc">Calm, high-performance photo editor for iPhone and iPad with real-time Core Image filters, non-destructive versioning, and private iCloud sync.</p>
+            <p class="cell-desc" data-i18n="proj3Desc">Calm, high-performance photo editor for iPhone and iPad with real-time Core Image filters, non-destructive versioning, and private iCloud sync.</p>
             <div class="cell-tags">
               <span class="project-tag">SwiftUI</span>
               <span class="project-tag">Core Image</span>
               <span class="project-tag">CloudKit</span>
             </div>
             <a href="FilterStudio/" class="cell-link-btn" onclick="event.stopPropagation()">
-              Explore Filter Studio
+              <span data-i18n="proj3Btn">Explore Filter Studio</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
           </div>
@@ -384,14 +397,14 @@
           <div class="cell-name">Noir Studio</div>
           <div class="cell-cat">Core Image · SwiftData · CloudKit · StoreKit 2</div>
           <div class="cell-detail">
-            <p class="cell-desc">Photo camera &amp; black-and-white editor for iPhone and iPad with swipe-to-shoot camera, live Core Image filters, non-destructive versioning, 12 achievements, and private iCloud sync.</p>
+            <p class="cell-desc" data-i18n="proj4Desc">Photo camera &amp; black-and-white editor for iPhone and iPad with swipe-to-shoot camera, live Core Image filters, non-destructive versioning, 12 achievements, and private iCloud sync.</p>
             <div class="cell-tags">
               <span class="project-tag">Core Image</span>
               <span class="project-tag">SwiftData</span>
               <span class="project-tag">StoreKit 2</span>
             </div>
             <a href="NoirStudio/" class="cell-link-btn" onclick="event.stopPropagation()">
-              Explore Noir Studio
+              <span data-i18n="proj4Btn">Explore Noir Studio</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
           </div>
@@ -404,14 +417,14 @@
           <div class="cell-name">Project 05</div>
           <div class="cell-cat">SwiftUI · Gestures · Keychain · Biometrics</div>
           <div class="cell-detail">
-            <p class="cell-desc">Interactive mobile interface featuring fluid multi-touch canvas gestures, background thread safety, and encrypted biometric authentication.</p>
+            <p class="cell-desc" data-i18n="proj5Desc">Interactive mobile interface featuring fluid multi-touch canvas gestures, background thread safety, and encrypted biometric authentication.</p>
             <div class="cell-tags">
               <span class="project-tag">SwiftUI</span>
               <span class="project-tag">Gestures</span>
               <span class="project-tag">Keychain</span>
             </div>
             <a href="Project-5/" class="cell-link-btn" onclick="event.stopPropagation()">
-              Explore Project 05
+              <span data-i18n="proj5Btn">Explore Project 05</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
           </div>
@@ -424,14 +437,14 @@
           <div class="cell-name">Project 06</div>
           <div class="cell-cat">UIKit · Coordinator · XCTest · Architecture</div>
           <div class="cell-detail">
-            <p class="cell-desc">Architecture-first iOS template with decoupled coordinator routing, custom layout components, and automated UI snapshot testing.</p>
+            <p class="cell-desc" data-i18n="proj6Desc">Architecture-first iOS template with decoupled coordinator routing, custom layout components, and automated UI snapshot testing.</p>
             <div class="cell-tags">
               <span class="project-tag">UIKit</span>
               <span class="project-tag">Coordinator</span>
               <span class="project-tag">XCTest</span>
             </div>
             <a href="Project-6/" class="cell-link-btn" onclick="event.stopPropagation()">
-              Explore Project 06
+              <span data-i18n="proj6Btn">Explore Project 06</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
           </div>
@@ -446,18 +459,18 @@
        ========================================================================= -->
   <section class="section experience-section" id="experience">
     <div class="section-inner">
-      <div class="section-label reveal">Experience</div>
-      <div class="section-title reveal">Where I've been</div>
-      <div class="section-subtitle reveal">A career trajectory shaped by complex mobile architecture, high-impact features, and clean code.</div>
+      <div class="section-label reveal" data-i18n="expLabel">Experience</div>
+      <div class="section-title reveal" data-i18n="expTitle">Where I've been</div>
+      <div class="section-subtitle reveal" data-i18n="expSubtitle">A career trajectory shaped by complex mobile architecture, high-impact features, and clean code.</div>
 
       <div class="timeline">
         <!-- Position 0: Independent iOS Apps (CentSweep, Nightwell, Filter Studio, Noir Studio) -->
         <div class="timeline-item reveal">
           <div class="timeline-dot"></div>
-          <div class="timeline-date">June 2026 — Present</div>
-          <div class="timeline-role">Independent iOS Developer &amp; Creator</div>
+          <div class="timeline-date" data-i18n="exp0Date">June 2026 — Present</div>
+          <div class="timeline-role" data-i18n="exp0Role">Independent iOS Developer &amp; Creator</div>
           <div class="timeline-company">CentSweep · Nightwell · Filter Studio · Noir Studio</div>
-          <div class="timeline-desc">
+          <div class="timeline-desc" data-i18n="exp0Desc">
             Architecting and publishing proprietary native iOS applications. Engineered <strong>CentSweep</strong> (store-credit zeroing utility with StoreKit 2, SwiftData + CloudKit sync, WidgetKit), <strong>Nightwell</strong> (restorative sleep wellness ecosystem with AVAudioEngine generative audio, ActivityKit Dynamic Island, Swift Charts), <strong>Filter Studio</strong> (calm photo editor with live Core Image filters, non-destructive versioning, custom EXIF watermarks, and CloudKit sync), and <strong>Noir Studio</strong> (upcoming swipe-to-shoot camera &amp; black-and-white photo studio with 12 achievements, StoreKit 2, and zero-tracking privacy).
           </div>
         </div>
@@ -465,10 +478,10 @@
         <!-- Position 1: CDEK -->
         <div class="timeline-item reveal">
           <div class="timeline-dot"></div>
-          <div class="timeline-date">November 2023 — June 2026</div>
-          <div class="timeline-role">iOS Developer</div>
-          <div class="timeline-company">CDEK (СДЭК) · Moscow</div>
-          <div class="timeline-desc">
+          <div class="timeline-date" data-i18n="exp1Date">November 2023 — June 2026</div>
+          <div class="timeline-role" data-i18n="exp1Role">iOS Developer</div>
+          <div class="timeline-company" data-i18n="exp1Company">CDEK (СДЭК) · Moscow</div>
+          <div class="timeline-desc" data-i18n="exp1Desc">
             Mobile delivery application with hybrid architecture (UIKit + SwiftUI). Evolved client architecture (MVP → MVVM → SwiftUI), designed reusable modules, rewrote "Tracking" and "Checkout" screens in SwiftUI accelerating rendering by ~25% and reducing memory usage by ~15%. Engineered resilient local push notification system and optimized performance via Instruments profiling.
           </div>
         </div>
@@ -476,10 +489,10 @@
         <!-- Position 2: FinKeeper -->
         <div class="timeline-item reveal">
           <div class="timeline-dot"></div>
-          <div class="timeline-date">June 2022 — September 2023</div>
-          <div class="timeline-role">iOS Developer</div>
-          <div class="timeline-company">FinKeeper · Financial Sector</div>
-          <div class="timeline-desc">
+          <div class="timeline-date" data-i18n="exp2Date">June 2022 — September 2023</div>
+          <div class="timeline-role" data-i18n="exp2Role">iOS Developer</div>
+          <div class="timeline-company" data-i18n="exp2Company">FinKeeper · Financial Sector</div>
+          <div class="timeline-desc" data-i18n="exp2Desc">
             Financial analytics and budgeting application with cross-modular architecture. Built custom Swift Charts animations, optimized Core Data transaction queries by ~20%, integrated StoreKit subscriptions boosting conversion by 15%, and implemented secure Keychain &amp; biometrics (FaceID/TouchID) authentication.
           </div>
         </div>
@@ -487,10 +500,10 @@
         <!-- Position 3: SmartHome Keys -->
         <div class="timeline-item reveal">
           <div class="timeline-dot"></div>
-          <div class="timeline-date">April 2021 — May 2022</div>
-          <div class="timeline-role">iOS Developer</div>
-          <div class="timeline-company">SmartHome Keys · IoT Startup</div>
-          <div class="timeline-desc">
+          <div class="timeline-date" data-i18n="exp3Date">April 2021 — May 2022</div>
+          <div class="timeline-role" data-i18n="exp3Role">iOS Developer</div>
+          <div class="timeline-company" data-i18n="exp3Company">SmartHome Keys · IoT Startup</div>
+          <div class="timeline-desc" data-i18n="exp3Desc">
             Engineered IoT access management app from scratch using SwiftUI + MVVM + Combine. Delivered stable real-time device control, created reusable internal UI Kit library reducing new screen development time by 30%, implemented FileManager offline caching, and configured multi-language localization.
           </div>
         </div>
@@ -505,9 +518,9 @@
   <div class="divider"></div>
   <section class="section apps-section" id="apps">
     <div class="section-inner">
-      <div class="section-label reveal">Apple Ecosystem &amp; Distribution</div>
-      <div class="section-title reveal">Apps on the <em>App Store</em></div>
-      <div class="section-subtitle reveal">Native iOS and watchOS software engineered with Swift, Clean Architecture, and fluid performance. CentSweep, Nightwell, and Filter Studio are live on the App Store, more releases are coming soon — explore the interactive web showcases for each app.</div>
+      <div class="section-label reveal" data-i18n="appsLabel">Apple Ecosystem &amp; Distribution</div>
+      <div class="section-title reveal" data-i18n="appsTitle">Apps on the <em>App Store</em></div>
+      <div class="section-subtitle reveal" data-i18n="appsSubtitle">Native iOS and watchOS software engineered with Swift, Clean Architecture, and fluid performance. CentSweep, Nightwell, and Filter Studio are live on the App Store, more releases are coming soon — explore the interactive web showcases for each app.</div>
 
       <div class="apps-showcase-grid reveal">
         <!-- 01: CentSweep -->
@@ -518,7 +531,7 @@
             </div>
             <div class="app-card-meta">
               <div class="app-card-title"><a href="CentSweep/">CentSweep</a></div>
-              <span class="app-card-cat">Store Credit Zeroing</span>
+              <span class="app-card-cat" data-i18n="app1Cat">Store Credit Zeroing</span>
               <div class="app-card-tags">
                 <span class="app-badge-tag">iOS 17+</span>
                 <span class="app-badge-tag">StoreKit 2</span>
@@ -528,7 +541,7 @@
           <div class="app-card-bottom">
             <a href="https://apps.apple.com/us/app/id6817294857" target="_blank" rel="noopener noreferrer" class="app-store-badge-link" aria-label="Download CentSweep on the App Store"><img src="assets/images/app-store-badge.svg" alt="Download on the App Store"></a>
             <a href="CentSweep/" class="app-web-link">
-              <span>Showcase</span>
+              <span data-i18n="appShowcase">Showcase</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
           </div>
@@ -542,7 +555,7 @@
             </div>
             <div class="app-card-meta">
               <div class="app-card-title"><a href="Nightwell/">Nightwell</a></div>
-              <span class="app-card-cat">Sleep Tracking &amp; Generative Audio</span>
+              <span class="app-card-cat" data-i18n="app2Cat">Sleep Tracking &amp; Generative Audio</span>
               <div class="app-card-tags">
                 <span class="app-badge-tag">iOS &amp; watchOS</span>
                 <span class="app-badge-tag">HealthKit</span>
@@ -552,7 +565,7 @@
           <div class="app-card-bottom">
             <a href="https://apps.apple.com/us/app/night-well/id6823939137" target="_blank" rel="noopener noreferrer" class="app-store-badge-link" aria-label="Download Nightwell on the App Store"><img src="assets/images/app-store-badge.svg" alt="Download on the App Store"></a>
             <a href="Nightwell/" class="app-web-link">
-              <span>Showcase</span>
+              <span data-i18n="appShowcase">Showcase</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
           </div>
@@ -566,7 +579,7 @@
             </div>
             <div class="app-card-meta">
               <div class="app-card-title"><a href="FilterStudio/">Filter Studio</a></div>
-              <span class="app-card-cat">Photo Filters &amp; Editor</span>
+              <span class="app-card-cat" data-i18n="app3Cat">Photo Filters &amp; Editor</span>
               <div class="app-card-tags">
                 <span class="app-badge-tag">Core Image</span>
                 <span class="app-badge-tag">CloudKit</span>
@@ -576,7 +589,7 @@
           <div class="app-card-bottom">
             <a href="https://apple.co/4zl4g0K" target="_blank" rel="noopener noreferrer" class="app-store-badge-link" aria-label="Download Filter Studio on the App Store"><img src="assets/images/app-store-badge.svg" alt="Download on the App Store"></a>
             <a href="FilterStudio/" class="app-web-link">
-              <span>Showcase</span>
+              <span data-i18n="appShowcase">Showcase</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
           </div>
@@ -590,7 +603,7 @@
             </div>
             <div class="app-card-meta">
               <div class="app-card-title"><a href="NoirStudio/">Noir Studio</a></div>
-              <span class="app-card-cat">Photo Camera &amp; Black-and-White Editor</span>
+              <span class="app-card-cat" data-i18n="app4Cat">Photo Camera &amp; Black-and-White Editor</span>
               <div class="app-card-tags">
                 <span class="app-badge-tag">Core Image</span>
                 <span class="app-badge-tag">StoreKit 2</span>
@@ -601,10 +614,10 @@
             <!-- «Coming soon»: после релиза заменить на реальную ссылку App Store -->
             <span class="app-store-soon" role="button" aria-disabled="true" aria-label="Noir Studio — coming soon on the App Store">
               <img src="assets/images/apple.logo@1x.png" alt="" class="app-store-soon-logo">
-              <span>Coming soon</span>
+              <span data-i18n="appComingSoon">Coming soon</span>
             </span>
             <a href="NoirStudio/" class="app-web-link">
-              <span>Showcase</span>
+              <span data-i18n="appShowcase">Showcase</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
           </div>
@@ -618,7 +631,7 @@
             </div>
             <div class="app-card-meta">
               <div class="app-card-title"><a href="Project-5/">Project 05</a></div>
-              <span class="app-card-cat">Interactive Gestures &amp; Biometrics</span>
+              <span class="app-card-cat" data-i18n="app5Cat">Interactive Gestures &amp; Biometrics</span>
               <div class="app-card-tags">
                 <span class="app-badge-tag">SwiftUI</span>
                 <span class="app-badge-tag">Face ID</span>
@@ -630,10 +643,10 @@
                  <a href="https://apps.apple.com/app/project-05/id" target="_blank" rel="noopener noreferrer" class="app-store-badge-link" aria-label="Download Project 05 on the App Store"><img src="assets/images/app-store-badge.svg" alt="Download on the App Store"></a> -->
             <span class="app-store-soon" role="button" aria-disabled="true" aria-label="Project 05 — coming soon on the App Store">
               <img src="assets/images/apple.logo@1x.png" alt="" class="app-store-soon-logo">
-              <span>Coming soon</span>
+              <span data-i18n="appComingSoon">Coming soon</span>
             </span>
             <a href="Project-5/" class="app-web-link">
-              <span>Showcase</span>
+              <span data-i18n="appShowcase">Showcase</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
           </div>
@@ -647,7 +660,7 @@
             </div>
             <div class="app-card-meta">
               <div class="app-card-title"><a href="Project-6/">Project 06</a></div>
-              <span class="app-card-cat">Decoupled Architecture &amp; Tests</span>
+              <span class="app-card-cat" data-i18n="app6Cat">Decoupled Architecture &amp; Tests</span>
               <div class="app-card-tags">
                 <span class="app-badge-tag">UIKit</span>
                 <span class="app-badge-tag">XCTest</span>
@@ -659,10 +672,10 @@
                  <a href="https://apps.apple.com/app/project-06/id" target="_blank" rel="noopener noreferrer" class="app-store-badge-link" aria-label="Download Project 06 on the App Store"><img src="assets/images/app-store-badge.svg" alt="Download on the App Store"></a> -->
             <span class="app-store-soon" role="button" aria-disabled="true" aria-label="Project 06 — coming soon on the App Store">
               <img src="assets/images/apple.logo@1x.png" alt="" class="app-store-soon-logo">
-              <span>Coming soon</span>
+              <span data-i18n="appComingSoon">Coming soon</span>
             </span>
             <a href="Project-6/" class="app-web-link">
-              <span>Showcase</span>
+              <span data-i18n="appShowcase">Showcase</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
           </div>
@@ -678,15 +691,15 @@
   <div class="divider"></div>
   <section class="section" id="contact">
     <div class="section-inner">
-      <div class="section-label reveal">Contact</div>
-      <div class="section-title reveal">Let's build something</div>
-      <div class="section-subtitle reveal">Whether it's an iOS engineering collaboration, an architecture deep dive, or discussing Clean Code — I'd like to hear from you.</div>
+      <div class="section-label reveal" data-i18n="contactLabel">Contact</div>
+      <div class="section-title reveal" data-i18n="contactTitle">Let's build something</div>
+      <div class="section-subtitle reveal" data-i18n="contactSubtitle">Whether it's an iOS engineering collaboration, an architecture deep dive, or discussing Clean Code — I'd like to hear from you.</div>
 
       <div class="contact-grid">
         <!-- Contact Info & Direct Links -->
         <div class="contact-text reveal">
-          <h3>Get in touch</h3>
-          <p>
+          <h3 data-i18n="contactHeading">Get in touch</h3>
+          <p data-i18n="contactDesc">
             I am currently open to exciting iOS engineering opportunities and challenging mobile projects. Feel free to reach out directly via email, Telegram, or social networks.
           </p>
 
@@ -704,18 +717,18 @@
           <input type="hidden" name="subject" value="[Portfolio] Contact request">
           <input type="checkbox" name="botcheck" class="hidden" style="display:none;" tabindex="-1" autocomplete="off">
           <div class="form-group">
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" placeholder="Your name" required>
+            <label for="name" data-i18n="formName">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" data-i18n-placeholder="formNamePh" required>
           </div>
           <div class="form-group">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+            <label for="email" data-i18n="formEmail">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" data-i18n-placeholder="formEmailPh" required>
           </div>
           <div class="form-group">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" placeholder="Tell me about your project, idea, or role..." required></textarea>
+            <label for="message" data-i18n="formMessage">Message</label>
+            <textarea id="message" name="message" placeholder="Tell me about your project, idea, or role..." data-i18n-placeholder="formMsgPh" required></textarea>
           </div>
-          <button class="btn-submit" type="submit" id="submitBtn">Send Message</button>
+          <button class="btn-submit" type="submit" id="submitBtn" data-i18n="formSend">Send Message</button>
         </form>
       </div>
     </div>
@@ -731,7 +744,7 @@
         <!-- Brand & Bio Column / Колонка бренда и соцсетей -->
         <div class="footer-brand">
           <a href="#hero" class="footer-logo">Hakob <span>Ghlijyan</span></a>
-          <p class="footer-brand-desc">
+          <p class="footer-brand-desc" data-i18n="footerDesc">
             Senior iOS Engineer crafting native Apple platform experiences with Clean Architecture, Swift, and fluid performance.
           </p>
           <div class="footer-socials">
@@ -756,20 +769,20 @@
 
         <!-- Navigation Links Column / Навигация -->
         <div>
-          <div class="footer-col-label">Navigation</div>
+          <div class="footer-col-label" data-i18n="footerColNav">Navigation</div>
           <div class="footer-links">
-            <a href="#about">About Engineer</a>
-            <a href="#skills">Skills &amp; Tech Stack</a>
-            <a href="#projects">Featured Work</a>
-            <a href="#experience">Career Journey</a>
-            <a href="#apps">Apps on App Store</a>
-            <a href="#contact">Get in Touch</a>
+            <a href="#about" data-i18n="footerNavAbout">About Engineer</a>
+            <a href="#skills" data-i18n="footerNavSkills">Skills &amp; Tech Stack</a>
+            <a href="#projects" data-i18n="footerNavWork">Featured Work</a>
+            <a href="#experience" data-i18n="footerNavExp">Career Journey</a>
+            <a href="#apps" data-i18n="footerNavApps">Apps on App Store</a>
+            <a href="#contact" data-i18n="footerNavContact">Get in Touch</a>
           </div>
         </div>
 
         <!-- Applications Column / Проекты -->
         <div>
-          <div class="footer-col-label">Applications</div>
+          <div class="footer-col-label" data-i18n="footerColApps">Applications</div>
           <div class="footer-links">
             <a href="CentSweep/">CentSweep</a>
             <a href="Nightwell/">Nightwell iOS</a>
@@ -781,7 +794,7 @@
 
         <!-- Expertise Column / Экспертиза -->
         <div>
-          <div class="footer-col-label">Expertise</div>
+          <div class="footer-col-label" data-i18n="footerColExp">Expertise</div>
           <div class="footer-links">
             <a href="#skills">Swift 6 Concurrency</a>
             <a href="#skills">SwiftUI &amp; Combine</a>
@@ -794,7 +807,7 @@
 
       <!-- Footer Bottom / Нижняя плашка футера -->
       <div class="footer-bottom">
-        <div class="footer-copy">
+        <div class="footer-copy" data-i18n="footerCopy">
           &copy; 2026 Hakob Ghlijyan &mdash; iOS Engineer. Crafted with precision &amp; Clean Code.
         </div>
         <div class="footer-actions">
@@ -802,7 +815,7 @@
             <span class="theme-icon"></span>
           </button>
           <a href="#hero" class="footer-top-btn" aria-label="Scroll to top">
-            <span>Back to top</span>
+            <span data-i18n="footerTop">Back to top</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
           </a>
         </div>
@@ -811,6 +824,7 @@
   </footer>
 
   <!-- MARK: - Scripts / Скрипты -->
+  <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
 
 </body>

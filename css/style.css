@@ -222,6 +222,8 @@ a {
   color: var(--text-primary);
   letter-spacing: 0.02em;
   transition: color 0.3s;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .nav-avatar {
@@ -266,19 +268,20 @@ a {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 2.5rem;
+  gap: 1.85rem;
   list-style: none;
 }
 
 .nav-links a {
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 400;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
   color: var(--text-secondary);
   transition: color 0.3s, letter-spacing 0.4s var(--ease-out);
   position: relative;
   padding: 0.3rem 0;
+  white-space: nowrap;
 }
 
 .nav-links a::before,
@@ -318,12 +321,14 @@ a {
 }
 
 .nav-cta {
-  font-size: 0.82rem !important;
-  letter-spacing: 0.12em !important;
-  padding: 0.75rem 1.8rem !important;
+  font-size: 0.8rem !important;
+  letter-spacing: 0.11em !important;
+  padding: 0.7rem 1.4rem !important;
   border: 1px solid var(--accent-dim);
   color: var(--accent) !important;
   transition: all 0.3s var(--ease-smooth) !important;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .nav-cta::before,
@@ -336,11 +341,91 @@ a {
   letter-spacing: 0.12em !important;
 }
 
-/* MARK: - Navigation Actions & Theme Toggle / Кнопки навигации и переключатель темы */
+/* MARK: - Navigation Actions & Theme/Language Toggle */
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 0.8rem;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+.lang-switcher {
+  position: relative;
+}
+
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  border: 1px solid var(--theme-btn-border);
+  background: var(--theme-btn-bg);
+  color: var(--theme-btn-color);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s var(--ease-smooth);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  flex-shrink: 0;
+}
+
+.lang-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent-light);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px var(--accent-glow);
+}
+
+.lang-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 155px;
+  padding: 0.4rem;
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.38);
+  display: none;
+  flex-direction: column;
+  gap: 0.2rem;
+  z-index: 1005;
+}
+
+.lang-menu.show {
+  display: flex;
+}
+
+.lang-menu button {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.lang-menu button:hover,
+.lang-menu button.active {
+  background: var(--accent-glow);
+  color: var(--accent);
+}
+
+.lang-menu button.active {
+  font-weight: 600;
 }
 
 .theme {
@@ -1764,7 +1849,7 @@ a {
   }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
   .nav-links {
     position: fixed;
     top: 0;

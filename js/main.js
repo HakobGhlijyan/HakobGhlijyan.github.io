@@ -494,8 +494,9 @@
       }
 
       submitBtn.disabled = true;
-      const originalText = submitBtn.textContent;
-      submitBtn.textContent = 'Sending...';
+      const t = window.PORTFOLIO_CURRENT_I18N || {};
+      const originalText = t.formSend || submitBtn.textContent;
+      submitBtn.textContent = t.formSending || 'Sending...';
 
       const formData = new FormData(contactForm);
       const payload = Object.fromEntries(formData.entries());
@@ -512,11 +513,11 @@
       .then(response => response.json().then(data => ({ status: response.status, ok: response.ok, data })))
       .then(res => {
         if (res.ok && res.data && res.data.success) {
-          submitBtn.textContent = '✓ Message Sent! Thank you.';
+          submitBtn.textContent = t.formSent || 'Message Sent! ✓';
           submitBtn.style.background = '#28a745';
           contactForm.reset();
           setTimeout(() => {
-            submitBtn.textContent = originalText;
+            submitBtn.textContent = (window.PORTFOLIO_CURRENT_I18N && window.PORTFOLIO_CURRENT_I18N.formSend) || originalText;
             submitBtn.style.background = '';
             submitBtn.disabled = false;
           }, 4500);
