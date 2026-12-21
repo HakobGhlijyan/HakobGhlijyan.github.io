@@ -1,0 +1,228 @@
+{
+  "nav": [
+    "Features",
+    "Screens",
+    "Overview",
+    "About",
+    "Support",
+    "Privacy"
+  ],
+  "badge": "Now available on the App Store",
+  "tagline": "A calm photo studio for iPhone and iPad: shoot with a swipe, edit with live filters, keep every version — in your own black-and-white style.",
+  "features_title": "Everything for your photo",
+  "features": [
+    [
+      "Shoot with a Swipe",
+      "Camera",
+      "Swipe right on the Editor tab and the camera opens at once. Shots go straight into your library."
+    ],
+    [
+      "Filters with Live Preview",
+      "Core Image",
+      "Noir, Mono, Sepia, Chrome, Vivid and more — see the result on your photo while you swipe."
+    ],
+    [
+      "Crop, Rotate & Mirror",
+      "Precision",
+      "Aspect ratios from 1:1 to 16:9, a precise dial, rotate and mirror horizontally or vertically."
+    ],
+    [
+      "Light, Colour & Watermark",
+      "Tune",
+      "Brightness, contrast and saturation, plus a watermark with camera info, location or your signature."
+    ],
+    [
+      "Every Edit is a Version",
+      "Versions",
+      "The original is never touched. Every save is a new version you can open, compare and share."
+    ],
+    [
+      "Photos & Collections",
+      "Library",
+      "Search, group and favourite. Albums and insights show how your library grows, day by day."
+    ],
+    [
+      "Profile & Achievements",
+      "12 badges",
+      "Add your name and photo and collect badges from Bronze to Gold as you shoot, edit and organise."
+    ],
+    [
+      "Sync with your iCloud",
+      "CloudKit",
+      "Optional. Your photos and profile on all your devices through your own private iCloud."
+    ],
+    [
+      "Widgets & Control Center",
+      "Shortcuts",
+      "Home Screen widgets and Control Center buttons open the camera or the editor in one tap."
+    ],
+    [
+      "Make It Yours",
+      "Themes",
+      "Light, dark or automatic theme, your accent colour and alternate app icons."
+    ]
+  ],
+  "screens_title": "Explore Noir Studio across iPhone & iPad",
+  "screens_tabs": [
+    "All",
+    "Cover",
+    "Duo",
+    "iPhone",
+    "iPad",
+    "Videos"
+  ],
+  "overview_title": "Complete Onboarding Tour",
+  "overview_lead": "The full guide from Settings → Help, step by step.",
+  "philosophy_title": "Calm creative flow. Zero compromise.",
+  "philosophy_lead": "A fast, private studio with live Core Image filters, non-destructive versions and your own watermark — no account, no ads, no tracking.",
+  "pillars": [
+    [
+      "Shoot & Filter",
+      "Camera, filters, crop and light in one calm editor."
+    ],
+    [
+      "Version & Keep",
+      "Every edit is a version; nothing is overwritten."
+    ],
+    [
+      "Achieve & Sync",
+      "Badges for your progress and optional private iCloud sync."
+    ]
+  ],
+  "architecture_title": "Architecture Highlights",
+  "architecture": [
+    "Core Image filters and a custom camera pipeline",
+    "Non-destructive versions",
+    "SwiftData with CloudKit private database",
+    "StoreKit 2 with Free and Pro, widgets and Control Center"
+  ],
+  "stats": [
+    [
+      "100%",
+      "On-Device Native"
+    ],
+    [
+      "0",
+      "Data Trackers"
+    ]
+  ],
+  "about_title": "About Noir Studio",
+  "about": [
+    "Noir Studio is an independent photo studio for iPhone and iPad, made by Hakob Ghlijyan. It started with one idea: a calm place to shoot, edit and keep photos with a strong black-and-white look.",
+    "Shoot with a swipe, apply live filters, crop, tune the light and sign your work. Every save is a separate version, so the original stays untouched. Saved photos live in Photos and Collections, where insights show how your library grows.",
+    "Your profile is only a name and a photo to keep your achievements — there is no account. Twelve badges, from Bronze to Gold, reward shooting, editing and organising. Sync through iCloud is optional and uses your own private iCloud.",
+    "Start free with the Original, Noir and Mono filters, crop and up to 50 saved photos. Pro unlocks every filter and tool, Pro accent colours, iCloud sync and unlimited photos — monthly, yearly, lifetime, or a pack of Pro uses with no subscription."
+  ],
+  "support_title": "How can we help?",
+  "support_form": [
+    "Name",
+    "Email",
+    "Message",
+    "Send Message →"
+  ],
+  "email": "hakobghlijyan@gmail.com",
+  "faq": [
+    [
+      "What is Noir Studio?",
+      "A photo studio for iPhone and iPad: a swipe-to-open camera, live filters, crop, light and colour tools, watermarks, versions, collections, achievements and optional iCloud sync."
+    ],
+    [
+      "Are my photos ever uploaded to external servers?",
+      "No. Photos are processed on your device. If you turn on iCloud sync, data goes to your own private iCloud (CloudKit), which the developer cannot access."
+    ],
+    [
+      "Do I need an account?",
+      "No. Your profile is just a name and a photo kept on your device (and in your iCloud if you sync). Signing in with Apple is optional and only fills in your details."
+    ],
+    [
+      "How does non-destructive versioning work?",
+      "The original is never changed. Each save creates a new version with its filter, crop, adjustments and watermark; you can open, compare and share any version."
+    ],
+    [
+      "What is free and what is Pro?",
+      "Free: the camera, Original, Noir and Mono filters, crop and flip, Photos, Collections, widgets, themes and up to 50 saved photos. Pro: every filter, brightness, contrast, saturation, watermark, Pro accent colours, iCloud sync and unlimited photos."
+    ],
+    [
+      "What are Pro uses?",
+      "A pack of Pro uses lets you use Pro filters and tools without a subscription: one use is one Pro filter or tool in a saved photo. Packs of 25, 50 and 100 never expire."
+    ],
+    [
+      "How do I cancel, restore or redeem a code?",
+      "Cancel in Settings → Apple Account → Subscriptions. Restore purchases and redeem App Store offer codes in the app: Settings → Purchases."
+    ],
+    [
+      "Which devices and iOS versions are supported?",
+      "iPhone and iPad with iOS or iPadOS 18.0 or later. The app also runs on Mac with Apple silicon as an iPad app."
+    ],
+    [
+      "How do I request a feature or report a bug?",
+      "Write to hakobghlijyan@gmail.com or use the form on this page. Tell us your device, iOS version and what happened."
+    ]
+  ],
+  "privacy_title": "Your privacy matters",
+  "privacy_updated": "Last updated: December 2026",
+  "privacy_headline": "Zero Personal Data Collection",
+  "privacy": [
+    [
+      "Summary",
+      "Noir Studio has no accounts, no ads, no analytics and no tracking. Your photos, edits and profile stay on your device or in your own iCloud."
+    ],
+    [
+      "Who We Are",
+      "Noir Studio is made by Hakob Ghlijyan, an independent developer. Contact: hakobghlijyan@gmail.com."
+    ],
+    [
+      "What the App Stores",
+      "On your device: photos you save, their versions and edits, your profile (name, nickname, photo, optional e-mail from Sign in with Apple), achievements, settings and a purchase-status cache in the Keychain. The developer receives none of it."
+    ],
+    [
+      "iCloud",
+      "If you choose iCloud, this data syncs through your private CloudKit database. It is tied to your Apple Account and is not accessible to the developer."
+    ],
+    [
+      "Camera and Photos",
+      "The camera is used only to take the photos you choose to take. Photos access is used to import the photos you pick and to save your edits. Both are optional and can be changed in Settings."
+    ],
+    [
+      "Location",
+      "If a photo has location data, the app can show it in Info and in a watermark. Place names are looked up through Apple’s geocoding service. Location is never sent to the developer."
+    ],
+    [
+      "Notifications",
+      "The app can send one local reminder before a free trial ends. It is created on your device and can be turned off in Settings."
+    ],
+    [
+      "Purchases",
+      "Payments are handled by Apple. The app only learns whether you have Pro and keeps the balance of your Pro uses in the Keychain on your device."
+    ],
+    [
+      "What We Do NOT Do",
+      "No tracking, no advertising, no third-party analytics or SDKs, no selling or sharing of data, no profiling."
+    ],
+    [
+      "Diagnostic Logs",
+      "Logs stay on your device and contain no personal data or secrets. Nothing is uploaded."
+    ],
+    [
+      "Data Export and Deletion",
+      "Export and share keep your photo data. Recently Deleted keeps removed photos for 3 days. In Settings you can delete all data or reset preferences, and in Profile you can reset your profile."
+    ],
+    [
+      "Children",
+      "The app does not knowingly collect data from anyone, including children."
+    ],
+    [
+      "Security",
+      "Data stays in the app sandbox, the Keychain and your private iCloud, protected by Apple’s security."
+    ],
+    [
+      "This Website",
+      "This site is static. It has no tracking cookies and no analytics."
+    ],
+    [
+      "Contact",
+      "Questions about privacy: hakobghlijyan@gmail.com."
+    ]
+  ],
+  "footer": "© 2026 Hakob Ghlijyan · Noir Studio is built with Apple Core Image & SwiftData."
+}

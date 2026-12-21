@@ -1,0 +1,19 @@
+/* ==========================================================================
+   Noir Studio — Design Tokens & Theme Variables
+   ========================================================================== */
+:root {
+  --bg: #121316;
+  --bg-gradient: radial-gradient(circle at 18% 0%, rgba(187, 87, 86, 0.08) 0%, transparent 48%), linear-gradient(160deg, #121316 0%, #1a1b1f 50%, #0d0e10 100%);
+  --surface: rgba(24, 25, 29, 0.88);
+  --surface-2: #222429;
+  --surface-card: rgba(30, 32, 37, 0.78);
+  --surface-card-hover: rgba(42, 44, 50, 0.88);
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(187, 87, 86, 0.42);
+  --text: #F5F5F7;
+  --text-secondary: #A1A1AA;
+  --text-dim: #71717A;
+  --accent: #BB5756;
+  --accent-rgb: 187, 87, 86;
+  --accent-dim: rgba(187, 87, 86, 0.15);
+}

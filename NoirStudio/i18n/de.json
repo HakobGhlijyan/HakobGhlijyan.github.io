@@ -1,0 +1,228 @@
+{
+  "nav": [
+    "Funktionen",
+    "Screens",
+    "Überblick",
+    "Über",
+    "Support",
+    "Datenschutz"
+  ],
+  "badge": "Jetzt im App Store",
+  "tagline": "Ein ruhiges Fotostudio für iPhone und iPad: per Wischgeste fotografieren, mit Live-Filtern bearbeiten, jede Version behalten – in deinem eigenen Schwarz-Weiß-Stil.",
+  "features_title": "Alles für dein Foto",
+  "features": [
+    [
+      "Fotografieren per Wischgeste",
+      "Kamera",
+      "Wische im Tab „Editor“ nach rechts, und die Kamera öffnet sofort. Aufnahmen landen direkt in deiner Mediathek."
+    ],
+    [
+      "Filter mit Live-Vorschau",
+      "Core Image",
+      "Noir, Mono, Sepia, Chrome, Vivid und mehr – du siehst das Ergebnis auf deinem Foto, während du wischst."
+    ],
+    [
+      "Zuschneiden, Drehen, Spiegeln",
+      "Präzision",
+      "Seitenverhältnisse von 1:1 bis 16:9, präzises Rad, Drehen und Spiegeln horizontal oder vertikal."
+    ],
+    [
+      "Licht, Farbe und Wasserzeichen",
+      "Feinabstimmung",
+      "Helligkeit, Kontrast und Sättigung sowie ein Wasserzeichen mit Kamerainfos, Standort oder deiner Signatur."
+    ],
+    [
+      "Jede Bearbeitung ist eine Version",
+      "Versionen",
+      "Das Original bleibt unberührt. Jedes Sichern erzeugt eine Version, die du öffnen, vergleichen und teilen kannst."
+    ],
+    [
+      "Fotos und Sammlungen",
+      "Mediathek",
+      "Suchen, gruppieren, Favoriten. Alben und Statistiken zeigen, wie deine Mediathek wächst, Tag für Tag."
+    ],
+    [
+      "Profil und Erfolge",
+      "12 Abzeichen",
+      "Füge Namen und Foto hinzu und sammle Abzeichen von Bronze bis Gold beim Fotografieren, Bearbeiten und Ordnen."
+    ],
+    [
+      "Mit iCloud synchronisieren",
+      "CloudKit",
+      "Optional. Deine Fotos und dein Profil auf allen Geräten über deine private iCloud."
+    ],
+    [
+      "Widgets und Kontrollzentrum",
+      "Kurzbefehle",
+      "Widgets und Kontrollzentrum-Tasten öffnen Kamera oder Editor mit einem Tipp."
+    ],
+    [
+      "Gestalte es dir",
+      "Designs",
+      "Helles, dunkles oder automatisches Design, deine Akzentfarbe und alternative App-Symbole."
+    ]
+  ],
+  "screens_title": "Entdecke Noir Studio auf iPhone und iPad",
+  "screens_tabs": [
+    "Alle",
+    "Cover",
+    "Duo",
+    "iPhone",
+    "iPad",
+    "Videos"
+  ],
+  "overview_title": "Komplette Einführung",
+  "overview_lead": "Die vollständige Anleitung aus Einstellungen → Hilfe, Schritt für Schritt.",
+  "philosophy_title": "Ruhiger kreativer Fluss. Keine Kompromisse.",
+  "philosophy_lead": "Ein schnelles, privates Studio mit Core-Image-Live-Filtern, nicht-destruktiven Versionen und deinem eigenen Wasserzeichen – ohne Konto, Werbung und Tracking.",
+  "pillars": [
+    [
+      "Fotografieren und filtern",
+      "Kamera, Filter, Zuschnitt und Licht in einem ruhigen Editor."
+    ],
+    [
+      "Versionieren und behalten",
+      "Jede Bearbeitung ist eine Version; nichts wird überschrieben."
+    ],
+    [
+      "Erfolge und Synchronisierung",
+      "Abzeichen für deinen Fortschritt und optionale private iCloud."
+    ]
+  ],
+  "architecture_title": "Technische Eckpunkte",
+  "architecture": [
+    "Core-Image-Filter und eigene Kamera-Pipeline",
+    "Nicht-destruktive Versionen",
+    "SwiftData mit privater CloudKit-Datenbank",
+    "StoreKit 2 (Gratis und Pro), Widgets und Kontrollzentrum"
+  ],
+  "stats": [
+    [
+      "100 %",
+      "nativ, auf dem Gerät"
+    ],
+    [
+      "0",
+      "Daten-Tracker"
+    ]
+  ],
+  "about_title": "Über Noir Studio",
+  "about": [
+    "Noir Studio ist ein unabhängiges Fotostudio für iPhone und iPad von Hakob Ghlijyan. Es begann mit einer Idee: ein ruhiger Ort zum Fotografieren, Bearbeiten und Aufbewahren mit starkem Schwarz-Weiß-Charakter.",
+    "Fotografiere per Wischgeste, wende Live-Filter an, schneide zu, passe das Licht an und signiere deine Arbeit. Jedes Sichern ist eine eigene Version, das Original bleibt unberührt. Gesicherte Fotos findest du unter Fotos und Sammlungen, wo Statistiken das Wachstum deiner Mediathek zeigen.",
+    "Dein Profil besteht nur aus Name und Foto, um deine Erfolge zu behalten – es gibt kein Konto. Zwölf Abzeichen von Bronze bis Gold belohnen Fotografieren, Bearbeiten und Ordnen. Die iCloud-Synchronisierung ist optional und nutzt deine private iCloud.",
+    "Starte gratis mit den Filtern Original, Noir und Mono, Zuschnitt und bis zu 50 gesicherten Fotos. Pro schaltet alle Filter und Werkzeuge, Pro-Akzentfarben, iCloud und unbegrenzt Fotos frei – monatlich, jährlich, lebenslang oder mit einem Paket Pro-Nutzungen ohne Abo."
+  ],
+  "support_title": "Wie können wir helfen?",
+  "support_form": [
+    "Name",
+    "E-Mail",
+    "Nachricht",
+    "Nachricht senden →"
+  ],
+  "email": "hakobghlijyan@gmail.com",
+  "faq": [
+    [
+      "Was ist Noir Studio?",
+      "Ein Fotostudio für iPhone und iPad: Wisch-Kamera, Live-Filter, Zuschnitt, Licht- und Farbwerkzeuge, Wasserzeichen, Versionen, Sammlungen, Erfolge und optionale iCloud-Synchronisierung."
+    ],
+    [
+      "Werden meine Fotos auf externe Server hochgeladen?",
+      "Nein. Fotos werden auf deinem Gerät verarbeitet. Wenn du iCloud aktivierst, gehen Daten in deine private iCloud (CloudKit), auf die der Entwickler keinen Zugriff hat."
+    ],
+    [
+      "Brauche ich ein Konto?",
+      "Nein. Dein Profil besteht nur aus Name und Foto auf deinem Gerät (und in deiner iCloud, wenn du synchronisierst). Die Anmeldung mit Apple ist optional und füllt nur deine Angaben aus."
+    ],
+    [
+      "Wie funktionieren nicht-destruktive Versionen?",
+      "Das Original wird nie verändert. Jedes Sichern erzeugt eine neue Version mit Filter, Zuschnitt, Anpassungen und Wasserzeichen; jede Version kannst du öffnen, vergleichen und teilen."
+    ],
+    [
+      "Was ist gratis und was Pro?",
+      "Gratis: Kamera, Filter Original, Noir und Mono, Zuschneiden und Spiegeln, Fotos, Sammlungen, Widgets, Designs und bis zu 50 gesicherte Fotos. Pro: alle Filter, Helligkeit, Kontrast, Sättigung, Wasserzeichen, Pro-Akzentfarben, iCloud und unbegrenzt Fotos."
+    ],
+    [
+      "Was sind Pro-Nutzungen?",
+      "Ein Paket Pro-Nutzungen erlaubt Pro-Filter und -Werkzeuge ohne Abo: eine Nutzung = ein Pro-Filter oder -Werkzeug in einem gesicherten Foto. Pakete mit 25, 50 und 100 verfallen nie."
+    ],
+    [
+      "Wie kündige, stelle ich wieder her oder löse einen Code ein?",
+      "Kündigen unter Einstellungen → Apple-Account → Abonnements. Käufe wiederherstellen und App-Store-Angebotscodes einlösen in der App: Einstellungen → Käufe."
+    ],
+    [
+      "Welche Geräte und iOS-Versionen werden unterstützt?",
+      "iPhone und iPad mit iOS oder iPadOS 18.0 oder neuer. Die App läuft auch auf Macs mit Apple-Chip als iPad-App."
+    ],
+    [
+      "Wie wünsche ich mir eine Funktion oder melde einen Fehler?",
+      "Schreibe an hakobghlijyan@gmail.com oder nutze das Formular auf dieser Seite. Nenne Gerät, iOS-Version und was passiert ist."
+    ]
+  ],
+  "privacy_title": "Dein Datenschutz zählt",
+  "privacy_updated": "Zuletzt aktualisiert: Dezember 2026",
+  "privacy_headline": "Keine Erhebung personenbezogener Daten",
+  "privacy": [
+    [
+      "Kurzfassung",
+      "Noir Studio hat keine Konten, keine Werbung, keine Analyse und kein Tracking. Deine Fotos, Bearbeitungen und dein Profil bleiben auf deinem Gerät oder in deiner iCloud."
+    ],
+    [
+      "Wer wir sind",
+      "Noir Studio stammt von Hakob Ghlijyan, einem unabhängigen Entwickler. Kontakt: hakobghlijyan@gmail.com."
+    ],
+    [
+      "Was die App speichert",
+      "Auf deinem Gerät: gesicherte Fotos, ihre Versionen und Bearbeitungen, dein Profil (Name, Spitzname, Foto, optionale E-Mail aus „Mit Apple anmelden“), Erfolge, Einstellungen und ein Cache des Kaufstatus im Schlüsselbund. Der Entwickler erhält nichts davon."
+    ],
+    [
+      "iCloud",
+      "Wenn du iCloud wählst, werden diese Daten über deine private CloudKit-Datenbank synchronisiert. Sie ist an deinen Apple-Account gebunden und für den Entwickler nicht zugänglich."
+    ],
+    [
+      "Kamera und Fotos",
+      "Die Kamera dient nur dazu, die Fotos aufzunehmen, die du aufnehmen willst. Der Zugriff auf Fotos dient dem Import gewählter Fotos und dem Sichern deiner Bearbeitungen. Beides ist optional und in den Einstellungen änderbar."
+    ],
+    [
+      "Standort",
+      "Hat ein Foto Standortdaten, kann die App sie in den Infos und in einem Wasserzeichen anzeigen. Ortsnamen werden über Apples Geocoding-Dienst ermittelt. Der Standort wird nie an den Entwickler gesendet."
+    ],
+    [
+      "Mitteilungen",
+      "Die App kann vor Ende einer Testphase eine lokale Erinnerung senden. Sie entsteht auf deinem Gerät und lässt sich in den Einstellungen abschalten."
+    ],
+    [
+      "Käufe",
+      "Zahlungen werden von Apple abgewickelt. Die App erfährt nur, ob du Pro hast, und speichert das Guthaben deiner Pro-Nutzungen im Schlüsselbund deines Geräts."
+    ],
+    [
+      "Was wir NICHT tun",
+      "Kein Tracking, keine Werbung, keine Analyse oder SDKs von Dritten, kein Verkauf und keine Weitergabe von Daten, kein Profiling."
+    ],
+    [
+      "Diagnoseprotokolle",
+      "Protokolle bleiben auf deinem Gerät und enthalten keine personenbezogenen Daten oder Geheimnisse. Es wird nichts hochgeladen."
+    ],
+    [
+      "Export und Löschung",
+      "Export und Teilen behalten deine Fotodaten. „Zuletzt gelöscht“ behält Fotos 3 Tage. In den Einstellungen kannst du alle Daten löschen oder Einstellungen zurücksetzen, im Profil dein Profil zurücksetzen."
+    ],
+    [
+      "Kinder",
+      "Die App erhebt wissentlich keine Daten von irgendjemandem, auch nicht von Kindern."
+    ],
+    [
+      "Sicherheit",
+      "Daten bleiben in der App-Sandbox, im Schlüsselbund und in deiner privaten iCloud, geschützt durch Apples Sicherheit."
+    ],
+    [
+      "Diese Website",
+      "Diese Seite ist statisch. Sie nutzt keine Tracking-Cookies und keine Analyse."
+    ],
+    [
+      "Kontakt",
+      "Fragen zum Datenschutz: hakobghlijyan@gmail.com."
+    ]
+  ],
+  "footer": "© 2026 Hakob Ghlijyan · Noir Studio wurde mit Apple Core Image und SwiftData entwickelt."
+}
