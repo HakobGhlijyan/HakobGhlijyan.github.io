@@ -480,3 +480,24 @@ FilterStudio → App Store. When that happens: swap `#features` href → real Ap
      2. `loading="lazy"` on above-the-fold hero elements deferred QR image loading.
      3. Default WebKit `:focus` outlines produced blue focus frames around hash-targeted and anchor elements.
    - *The cure:* Implemented the industry-standard `body.preload` pattern. During initial paint, all CSS transitions are suspended (`transition: none !important`). A double-rAF hook in `DOMContentLoaded` lifts the preload state right after the DOM settles, ensuring immediate crisp rendering while preserving smooth interactive transitions for tab clicks. `:focus:not(:focus-visible)` cleanly prevents spurious focus boxes.
+
+---
+
+## Session — December 21, 2026 · Noir Studio Website & Portfolio Expansion
+
+**The goal:** Build the full showcase website for **Noir Studio** (`NoirStudio/`) as an architectural twin of `FilterStudio/` — neutral charcoal-grey palette with the signature `#BB5756` accent — and promote Noir Studio to slot #4 in the main portfolio (`index.html`).
+
+### What Was Built
+1. **Palette & Visual System (`NoirStudio/assets/split-style.css`):**
+   - Replaced Filter Studio's night-navy/yellow/blue tokens with neutral charcoal grey (`#121316`, `#18191d`, `#222429`) and Noir Crimson (`#BB5756`) across accents, hover highlights, borders, and canvas pedestals.
+   - Added a dedicated `.achievements-strip` grid (`4 columns` desktop, `3 columns` mobile) to showcase all 12 Noir Studio badges (`Collector`, `Curator`, `Favorites`, `Veteran`, `Retoucher`, `Explorer`, `Signature`, `Composition`, `Photographer`, `Streak`, `Night Owl`, `Supporter`).
+2. **Content & 6-Language Localization (`NoirStudio/index.html`, `NoirStudio/assets/main.js`):**
+   - Parsed `Marketing/v_1.0.0/site/texts.json` and `ONBOARDING_TEXTS.md` directly into 6 complete language dictionaries (`en`, `ru`, `fr`, `de`, `es`, `it`) so every tab, step, FAQ, and privacy clause switches cleanly.
+   - **Features:** 7-step Welcome Tour (`Noir Onboarding 1..7.png`) + 12 Achievements gallery.
+   - **Screens:** 24 device screenshots (`iPhone Duo`, `iPhone 18 Pro Max`, `iPad Pro`) with instant model filter tabs.
+   - **Overview:** Full 18-step guide (`Noir Guide 1..18.png`).
+   - **About, Support & Privacy:** Philosophy, 4 about paragraphs, 3 pillars, architecture cards, Web3Forms (`dcb5a37e-085c-4e1c-8ebc-bd7e29968098`), 9 FAQ items, and 15 privacy sections.
+3. **Portfolio & Template Cleanup (`index.html`, `Project-7/`):**
+   - Renamed `Project-4/` → `Project-7/` to keep templates intact without colliding with slot #4.
+   - Updated root `index.html` slot `04` (both work grid and Apps grid) to Noir Studio (`Coming soon` state) and incremented `Scaled Production Apps` from `3` to `4`.
+   - Left `CentSweep/`, `Nightwell/`, and `FilterStudio/` untouched.
