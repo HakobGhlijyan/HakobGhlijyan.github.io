@@ -9,14 +9,14 @@
 
 ---
 
-## Текущий статус (что уже лежит в `resource/banner/`)
+## Целевые файлы в `resource/banner/` (генерируются с нуля, старые черновики удалены)
 
-| Приложение | Уже сгенерировано (`5244×2950`) | Нужно доработать / сгенерировать |
-|---|---|---|
-| `CentSweep/` | `header-a-5244x2950.jpg`, `header-b-5244x2950.jpg` | Сделать объединённый **Header (A+B)** + **Search Results A & B** |
-| `Nightwell/` | `header-a-5244x2950.jpg`, `header-b-5244x2950.jpg` | Сделать объединённый **Header (A+B)** + **Search Results A & B** |
-| `FilterStudio/` | `header-a-5244x2950.jpg`, `header-b-5244x2950.jpg` | Убрать вариант A (линза/призма), развить **Header B (Before/After)** + **Search Results A & B** |
-| `NoirStudio/` | `header-a-5244x2950.jpg` | Заменить/дополнить **Header** (живой нуар 50–60-х с фотографом) + **Search Results A & B** |
+| Приложение | Что сгенерировать и сохранить |
+|---|---|
+| `CentSweep/` | `header-final-5244x2950.jpg` (объединённый A+B) + `search-a-3840x2560.jpg` + `search-b-3840x2560.jpg` |
+| `Nightwell/` | `header-final-5244x2950.jpg` (объединённый A+B) + `search-a-3840x2560.jpg` + `search-b-3840x2560.jpg` |
+| `FilterStudio/` | `header-final-5244x2950.jpg` (на базе B: RAW vs Graded, без призмы) + `search-a-3840x2560.jpg` + `search-b-3840x2560.jpg` |
+| `NoirStudio/` | `header-final-5244x2950.jpg` (живой нуар 50–60-х с фотографом) + `search-a-3840x2560.jpg` + `search-b-3840x2560.jpg` |
 
 ---
 
