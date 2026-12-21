@@ -597,7 +597,25 @@ do {
     drawFilterCarouselStrip(h5Ctx, in: CGRect(x: 1921, y: 1290, width: 1402, height: 790))
     drawFilterTitle(h5Ctx, fontSize: 126, at: CGPoint(x: 1921, y: 2265), align: .center, maxWidth: 1402)
     savePNG(h5Ctx, to: "\(repo)/resource/banner/FilterStudio/v4/header-5244x2950.png")
-    savePNG(h5Ctx, to: "\(repo)/resource/banner/FilterStudio/v4/search-results-5244x2950.png")
+
+    // Search Results 16:9 (5244x2950) -> Safe Area: x 1921..3323, y 1324..2286 with "Live Filters"
+    let s5Ctx = makeContext(width: 5244, height: 2950)
+    s5Ctx.setFillColor(nsColor(0x070A12).cgColor)
+    s5Ctx.fill(CGRect(x: 0, y: 0, width: 5244, height: 2950))
+    drawFilterCarouselStrip(s5Ctx, in: CGRect(x: 1921, y: 1290, width: 1402, height: 790))
+    let fsSearchTitle = NSMutableAttributedString(string: "Live ", attributes: [
+        .font: NSFont.systemFont(ofSize: 126, weight: .bold),
+        .foregroundColor: NSColor.white
+    ])
+    fsSearchTitle.append(NSAttributedString(string: "Filters", attributes: [
+        .font: NSFont.systemFont(ofSize: 126, weight: .bold),
+        .foregroundColor: nsColor(0xF6D743)
+    ]))
+    let fsSearchSt = NSMutableParagraphStyle()
+    fsSearchSt.alignment = .center
+    fsSearchTitle.addAttribute(.paragraphStyle, value: fsSearchSt, range: NSRange(location: 0, length: fsSearchTitle.length))
+    drawAttributedText(s5Ctx, fsSearchTitle, at: CGPoint(x: 1921, y: 2265), maxWidth: 1402)
+    savePNG(s5Ctx, to: "\(repo)/resource/banner/FilterStudio/v4/search-results-5244x2950.png")
 
     // 3B. Header 21:9 (3840x1646) -> Safe Area: x 1100..2740, y 494..1152
     let h21Ctx = makeContext(width: 3840, height: 1646)
@@ -666,7 +684,25 @@ do {
     drawNoirCarouselStrip(h5Ctx, in: CGRect(x: 1921, y: 1290, width: 1402, height: 790))
     drawNoirTitle(h5Ctx, fontSize: 126, at: CGPoint(x: 1921, y: 2265), align: .center, maxWidth: 1402)
     savePNG(h5Ctx, to: "\(repo)/resource/banner/NoirStudio/v4/header-5244x2950.png")
-    savePNG(h5Ctx, to: "\(repo)/resource/banner/NoirStudio/v4/search-results-5244x2950.png")
+
+    // Search Results 16:9 (5244x2950) -> Safe Area: x 1921..3323, y 1324..2286 with "Classic Noir"
+    let s5Ctx = makeContext(width: 5244, height: 2950)
+    s5Ctx.setFillColor(nsColor(0x121316).cgColor)
+    s5Ctx.fill(CGRect(x: 0, y: 0, width: 5244, height: 2950))
+    drawNoirCarouselStrip(s5Ctx, in: CGRect(x: 1921, y: 1290, width: 1402, height: 790))
+    let nrSearchTitle = NSMutableAttributedString(string: "Classic ", attributes: [
+        .font: NSFont.systemFont(ofSize: 126, weight: .bold),
+        .foregroundColor: NSColor.white
+    ])
+    nrSearchTitle.append(NSAttributedString(string: "Noir", attributes: [
+        .font: NSFont.systemFont(ofSize: 126, weight: .bold),
+        .foregroundColor: nsColor(0xBB5756)
+    ]))
+    let nrSearchSt = NSMutableParagraphStyle()
+    nrSearchSt.alignment = .center
+    nrSearchTitle.addAttribute(.paragraphStyle, value: nrSearchSt, range: NSRange(location: 0, length: nrSearchTitle.length))
+    drawAttributedText(s5Ctx, nrSearchTitle, at: CGPoint(x: 1921, y: 2265), maxWidth: 1402)
+    savePNG(s5Ctx, to: "\(repo)/resource/banner/NoirStudio/v4/search-results-5244x2950.png")
 
     // 4B. Header 21:9 (3840x1646) -> Safe Area: x 1100..2740, y 494..1152
     let h21Ctx = makeContext(width: 3840, height: 1646)
