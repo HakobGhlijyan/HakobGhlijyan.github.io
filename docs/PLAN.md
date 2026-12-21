@@ -20,11 +20,11 @@
 - [x] Перенести все корневые `.md` файлы (`HANDOFF.md`, `Journal.md`, `TEMPLATE.md`) в `docs/` и завести `docs/PLAN.md`.
 - [x] Удалить неиспользуемые скриншоты, дубликаты и старые заглушки по сайтам.
 - [x] Зафиксировать удаление `Project-7/`.
-- [x] Подготовить и утвердить креативы App Store Connect в `resource/banner/` (`Header 5244×2950`, `Search Results 3840×2560`): `CentSweep/v3`, `Nightwell/v3`, `FilterStudio/v2`, `NoirStudio/v2` + скрипт пересборки `resource/banner/render_banners.swift`.
+- [x] Подготовить креативы App Store Connect в `resource/banner/*/v4/` (в разработке / для App Store Connect: `5244×2950`, `3840×1646`, `3840×2560`, `1920×1280`, opaque PNG без альфы, строго в `ART SAFE AREA`); старые `v1`–`v3` удалены.
 
 ## 3. Следующие вехи и дорожная карта приложений
-- [ ] **Интеграция утверждённых баннеров (`resource/banner/`) на сайты (по будущему запросу)**:
-  - Сейчас финальные версии (`CentSweep/v3`, `Nightwell/v3`, `FilterStudio/v2`, `NoirStudio/v2`) используются в **App Store Connect**; позже при необходимости подключить их в промо-блоки / `og:image` / обложки соответствующих сайтов.
+- [ ] **Интеграция баннеров `v4/` (`resource/banner/*/v4/`) на сайты (в разработке, по будущему запросу)**:
+  - Сейчас `v4/` используется в **App Store Connect**; позже при необходимости подключить их в промо-блоки / `og:image` / обложки соответствующих сайтов.
 - [ ] **Релиз `NoirStudio/` в App Store**:
   - Выполнить Фазу 2 по чеклисту в `NoirStudio/PLAN.md`: подставить реальную ссылку App Store, живые бейджи и иконки App Store, кликабельный QR-код, `demo_video/`, обновить карточку `04: Noir Studio` в корневом `index.html` (`resource/assets/images/app-store-badge.svg`) и тексты в `resource/js/i18n.js`.
 - [ ] **Приложение №5 — `Music Player`** (сейчас слот `Project-5/`):

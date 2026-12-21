@@ -1,3 +1,5 @@
+// App Store Connect Banner Renderer (v4 — Apple Art Safe Areas, opaque PNG without alpha)
+// Note: v1, v2, v3 intermediate folders were removed after finalizing v4.
 import Foundation
 import AppKit
 import CoreGraphics
