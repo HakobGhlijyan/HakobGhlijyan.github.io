@@ -2,7 +2,7 @@
 
 **Date:** December 21, 2026  
 **Active Branch:** `dev/MyPortfolio2026_12_New_Noir_Studio_Realize`  
-**Current Status:** ✅ Repository restructured (`resource/`, `docs/`), unused assets cleaned, and **App Store Connect** creative assets (`v4/`, in development/active for App Store Connect) finalized in `resource/banner/*/v4/` as opaque RGB PNGs (no alpha) strictly aligned to Apple `ART SAFE AREA` (`5244×2950`, `3840×1646`, `3840×2560`, `1920×1280`). Obsolete `v1`–`v3` folders removed.
+**Current Status:** ✅ All 4 shipped apps (**CentSweep** `id6817294857`, **Nightwell** `id6823939137`, **Filter Studio** `id6825377434`, **Noir Studio** `id6825377142`) are now live and unified to `https://apps.apple.com/app/id<appleID>` (per `resource/MyApp.swift`) across `index.html`, `resource/js/i18n.js`, and all four app sites. `NoirStudio/` Coming Soon placeholders replaced with live App Store badges and clickable `images/qr-code.png`. App Store Connect `v4/` creative assets are in `resource/banner/*/v4/`.
 
 ---
 

@@ -60,7 +60,7 @@
       expSubtitle: 'A career trajectory shaped by complex mobile architecture, high-impact features, and clean code.',
       exp0Date: 'June 2026 — Present',
       exp0Role: 'Independent iOS Developer & Creator',
-      exp0Desc: 'Architecting and publishing proprietary native iOS applications. Engineered <strong>CentSweep</strong> (store-credit zeroing utility with StoreKit 2, SwiftData + CloudKit sync, WidgetKit), <strong>Nightwell</strong> (restorative sleep wellness ecosystem with AVAudioEngine generative audio, ActivityKit Dynamic Island, Swift Charts), <strong>Filter Studio</strong> (calm photo editor with live Core Image filters, non-destructive versioning, custom EXIF watermarks, and CloudKit sync), and <strong>Noir Studio</strong> (upcoming swipe-to-shoot camera & black-and-white photo studio with 12 achievements, StoreKit 2, and zero-tracking privacy).',
+      exp0Desc: 'Architecting and publishing proprietary native iOS applications. Engineered <strong>CentSweep</strong> (store-credit zeroing utility with StoreKit 2, SwiftData + CloudKit sync, WidgetKit), <strong>Nightwell</strong> (restorative sleep wellness ecosystem with AVAudioEngine generative audio, ActivityKit Dynamic Island, Swift Charts), <strong>Filter Studio</strong> (calm photo editor with live Core Image filters, non-destructive versioning, custom EXIF watermarks, and CloudKit sync), and <strong>Noir Studio</strong> (swipe-to-shoot camera & black-and-white photo studio with 12 achievements, StoreKit 2, and zero-tracking privacy).',
       exp1Date: 'November 2023 — June 2026',
       exp1Role: 'iOS Developer',
       exp1Company: 'CDEK (СДЭК) · Moscow',
@@ -76,7 +76,7 @@
 
       appsLabel: 'Apple Ecosystem & Distribution',
       appsTitle: 'Apps on the <em>App Store</em>',
-      appsSubtitle: 'Native iOS and watchOS software engineered with Swift, Clean Architecture, and fluid performance. CentSweep, Nightwell, and Filter Studio are live on the App Store, more releases are coming soon — explore the interactive web showcases for each app.',
+      appsSubtitle: 'Native iOS and watchOS software engineered with Swift, Clean Architecture, and fluid performance. CentSweep, Nightwell, Filter Studio, and Noir Studio are live on the App Store, more releases are coming soon — explore the interactive web showcases for each app.',
       app1Cat: 'Apple ID Balance Utility',
       app2Cat: 'Sleep Tracking & Generative Audio',
       app3Cat: 'Photo Filters & Editor',
@@ -185,7 +185,7 @@
 
       appsLabel: 'Экосистема Apple и дистрибуция',
       appsTitle: 'Приложения в <em>App Store</em>',
-      appsSubtitle: 'Нативные приложения для iOS и watchOS на Swift с чистой архитектурой и высокой плавностью. CentSweep, Nightwell и Filter Studio уже в App Store, новые релизы скоро — откройте интерактивные витрины каждого приложения.',
+      appsSubtitle: 'Нативные приложения для iOS и watchOS на Swift с чистой архитектурой и высокой плавностью. CentSweep, Nightwell, Filter Studio и Noir Studio уже в App Store, новые релизы скоро — откройте интерактивные витрины каждого приложения.',
       app1Cat: 'Утилита баланса Apple ID',
       app2Cat: 'Трекер сна и генеративное аудио',
       app3Cat: 'Фотофильтры и редактор',
@@ -294,7 +294,7 @@
 
       appsLabel: 'Écosystème Apple & Distribution',
       appsTitle: 'Apps sur l’<em>App Store</em>',
-      appsSubtitle: 'Logiciels natifs iOS et watchOS en Swift. CentSweep, Nightwell et Filter Studio sont disponibles sur l’App Store, d’autres arrivent bientôt.',
+      appsSubtitle: 'Logiciels natifs iOS et watchOS en Swift. CentSweep, Nightwell, Filter Studio et Noir Studio sont disponibles sur l’App Store, d’autres arrivent bientôt.',
       app1Cat: 'Utilitaire solde Apple ID',
       app2Cat: 'Suivi du sommeil & Audio génératif',
       app3Cat: 'Filtres photo & Éditeur',
@@ -403,7 +403,7 @@
 
       appsLabel: 'Apple-Ökosystem & Distribution',
       appsTitle: 'Apps im <em>App Store</em>',
-      appsSubtitle: 'Native iOS- und watchOS-Software mit Swift und Clean Architecture. CentSweep, Nightwell und Filter Studio sind bereits im App Store verfügbar.',
+      appsSubtitle: 'Native iOS- und watchOS-Software mit Swift und Clean Architecture. CentSweep, Nightwell, Filter Studio und Noir Studio sind bereits im App Store verfügbar.',
       app1Cat: 'Apple-ID-Guthaben-Tool',
       app2Cat: 'Schlaftracking & Generatives Audio',
       app3Cat: 'Fotofilter & Editor',
@@ -512,7 +512,7 @@
 
       appsLabel: 'Ecosistema Apple y distribución',
       appsTitle: 'Apps en el <em>App Store</em>',
-      appsSubtitle: 'Software nativo para iOS y watchOS con Swift y Clean Architecture. CentSweep, Nightwell y Filter Studio ya están en el App Store.',
+      appsSubtitle: 'Software nativo para iOS y watchOS con Swift y Clean Architecture. CentSweep, Nightwell, Filter Studio y Noir Studio ya están en el App Store.',
       app1Cat: 'Utilidad de saldo Apple ID',
       app2Cat: 'Seguimiento del sueño y audio generativo',
       app3Cat: 'Filtros y editor de fotos',
@@ -621,7 +621,7 @@
 
       appsLabel: 'Ecosistema Apple e distribuzione',
       appsTitle: 'App su <em>App Store</em>',
-      appsSubtitle: 'Software nativo per iOS e watchOS in Swift con Clean Architecture. CentSweep, Nightwell e Filter Studio sono già su App Store.',
+      appsSubtitle: 'Software nativo per iOS e watchOS in Swift con Clean Architecture. CentSweep, Nightwell, Filter Studio e Noir Studio sono già su App Store.',
       app1Cat: 'Utility saldo Apple ID',
       app2Cat: 'Monitoraggio sonno e audio generativo',
       app3Cat: 'Filtri e editor fotografico',
