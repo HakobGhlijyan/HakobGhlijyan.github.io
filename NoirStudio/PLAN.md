@@ -25,27 +25,15 @@
 ## Фаза 2 — Будущие задачи после релиза в App Store и добавления медиа
 
 ### 1. Подключение живой ссылки App Store (как в `FilterStudio/`)
-Когда появится реальная ссылка (например, `https://apple.co/...` и Apple ID):
-- [ ] **Верхний хедер (`NoirStudio/index.html`)**: заменить `href="#features"` на реальный URL App Store (`target="_blank" rel="noopener noreferrer"`), текст `Coming Soon` → `App Store`.
-- [ ] **Карточка баннера `.live-card` (`NoirStudio/index.html`)**:
-  - Заменить кнопку `Coming Soon` на официальный SVG-бейдж `assets/app-store-badge.svg` (`.live-badge`), ведущий на App Store.
-  - Заменить заголовок `Coming Soon on the App Store` → `Now available on the App Store`.
-- [ ] **Мобильное бургер-меню (`NoirStudio/index.html`)**: обновить `.mobile-nav-soon` на рабочую ссылку `Download on the App Store` (`data-i18n="getOnAppStore"`).
-- [ ] **Нижний футер панели Features (`.panel-footer`)**: перевести кнопку с `#features` на реальную ссылку App Store с текстом `Download on the App Store`.
-- [ ] **SEO / Smart App Banner (`NoirStudio/index.html`)**: добавить `<meta name="apple-itunes-app" content="app-id=<APPLE_ID>">` в `<head>`.
-- [ ] **Конфиг (`NoirStudio/js/config.js`)**: прописать реальный `appStoreUrl`.
-- [ ] **QR-код и иконки App Store (`NoirStudio/images/qr-code.png` или `assets/`)**:
-  - Заменить `assets/qr-placeholder.svg` на настоящий QR-код приложения (`72×72px` в карточке, на мобильном `48×48px`).
-  - Обернуть `<img>` QR-кода в кликабельную ссылку `<a href="<APP_STORE_URL>" target="_blank" rel="noopener noreferrer">` с hover-масштабированием.
-  - При необходимости обновить/подставить финальные иконки приложения и кнопки App Store (`assets/app-store-badge.svg`, `assets/apple.logo@1x.png`).
-- [ ] **Локализация (`NoirStudio/assets/main.js` и `NoirStudio/js/split-script.js`)**:
-  - Во всех 6 языках (`en`, `ru`, `fr`, `de`, `es`, `it`) обновить ключи:
-    - `comingSoon`: `'App Store'`
-    - `getOnAppStore`: `'Download on the App Store'` / `'Скачать в App Store'` / и т.д.
-    - `liveTitle`: `'Now available on the App Store'` / `'Уже доступно в App Store'` / и т.д.
-- [ ] **Главное портфолио (`../index.html`)**:
-  - В карточке `04: Noir Studio` заменить `<span class="app-store-soon">Coming soon</span>` на кликабельный `<a href="<APP_STORE_URL>" class="app-store-badge-link"><img src="resource/assets/images/app-store-badge.svg" ...></a>` (как у `CentSweep`, `Nightwell` и `Filter Studio`).
-  - Обновить иконку/обложку и перевод подзаголовка в `resource/js/i18n.js` (что Noir Studio уже доступен в App Store).
+- [x] **Верхний хедер (`NoirStudio/index.html`)**: ссылка обновлена на `https://apps.apple.com/app/id6825377142` (`target="_blank" rel="noopener noreferrer"`), текст `Coming Soon` → `App Store`.
+- [x] **Карточка баннера `.live-card` (`NoirStudio/index.html`)**: кнопка `Coming Soon` заменена на официальный SVG-бейдж `assets/app-store-badge.svg` (`.live-badge`), заголовок обновлён на `Now available on the App Store`.
+- [x] **Мобильное бургер-меню (`NoirStudio/index.html`)**: `.mobile-nav-soon` переведена на `https://apps.apple.com/app/id6825377142` (`Download on the App Store`).
+- [x] **Нижний футер панели Features (`.panel-footer`)**: кнопка переведена на `https://apps.apple.com/app/id6825377142` (`Download on the App Store`).
+- [x] **SEO / Smart App Banner (`NoirStudio/index.html`)**: добавлен `<meta name="apple-itunes-app" content="app-id=6825377142">` в `<head>`.
+- [x] **Конфиг (`NoirStudio/js/config.js`)**: прописан `appStoreUrl: 'https://apps.apple.com/app/id6825377142'`.
+- [x] **QR-код (`NoirStudio/images/qr-code.png`)**: `assets/qr-placeholder.svg` заменён на `images/qr-code.png` внутри кликабельной ссылки на App Store.
+- [x] **Локализация (`NoirStudio/assets/main.js`)**: обновлены `comingSoon`, `getOnAppStore`, `liveTitle` во всех 6 языках (`en`, `ru`, `fr`, `de`, `es`, `it`).
+- [x] **Главное портфолио (`../index.html`, `../resource/js/i18n.js`)**: в карточке `04: Noir Studio` бейдж `Coming soon` заменён на кликабельный `resource/assets/images/app-store-badge.svg` со ссылкой `https://apps.apple.com/app/id6825377142`.
 
 ### 2. Добавление демо-видео (`NoirStudio/demo_video/`)
 - [ ] Добавить файлы видео (`iPhone_18_Pro_Max_0.mp4`, `iPhone_Duo_0.mp4`, `iPad_Pro_13_0.mp4`) в `NoirStudio/demo_video/`.

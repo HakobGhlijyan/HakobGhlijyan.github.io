@@ -6,9 +6,9 @@ window.PROJECT_CONFIG = {
   tagline: "Photo filters & editor for iPhone & iPad",
   platforms: "iPhone & iPad · iOS 18+",
   bundleId: "com.hakobghlijyan.FilterStudioApp",
-  appStoreUrl: "https://apps.apple.com/app/filter-studio/id",
-  appStoreId: "",
-  isLive: false, // Coming soon
+  appStoreUrl: "https://apps.apple.com/app/id6825377434",
+  appStoreId: "6825377434",
+  isLive: true, // Live on App Store
   supportEmail: "hakobghlijyan@gmail.com",
   copyrightYear: 2026,
   lastUpdated: "November 2026",
